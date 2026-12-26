@@ -1643,6 +1643,7 @@ STAGES = (('gravedigger', 'after the Gravedigger'), ('overseer', 'after the Over
           ('firwood_key', 'with the key of the Wood Wicket'), ('shatun', 'after the Shatun'), ('elder', 'after the Elder'),
           ('shore_key', 'with the key of the Sea Gate'), ('helmsman', 'after the Helmsman'), ('capsized', 'after the Capsized'),
           ('stubble_key', "with the key of the Reapers' Gate"), ('scorched_warden', 'after the Scorched Warden'), ('hollow_miller', 'after the Hollow Miller'),
+          ('old_key', 'with the key of the old grates, in the drift'), ('old_key_grove', 'with the key of the old grates, in the grove'),
           ('depths_key', 'with the key of the Lower Grate'), ('bolt', 'after the Bolt'), ('coming', 'after the Coming'))
 
 

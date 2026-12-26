@@ -417,6 +417,18 @@ final class WorldTest {
             finishes = Charm.finishing(player, hangman) == 1.0F;
             hangman.setHealth(hangman.getMaxHealth() * 0.2F);
             finishes &= Charm.finishing(player, hangman) == Charm.HANGING_ROPE.more(player);
+            // the first chisel wants the opposite: nothing for one already hurt, its share for one still whole
+            soul.charm = Charm.FIRST_CHISEL.id;
+            finishes &= Charm.opening(player, hangman) == 1.0F;
+            hangman.setHealth(hangman.getMaxHealth());
+            finishes &= Charm.opening(player, hangman) == Charm.FIRST_CHISEL.more(player);
+            soul.charm = Charm.BOG_HEART.id;
+            float health = player.getHealth();
+            player.setHealth(player.getMaxHealth());
+            finishes &= Charm.enduring(player) == 1.0F;
+            player.setHealth(player.getMaxHealth() * 0.2F);
+            finishes &= Charm.enduring(player) == Charm.BOG_HEART.less(player);
+            player.setHealth(health);
             soul.charm = worn;
             hangman.discard();
         }
@@ -1099,7 +1111,8 @@ final class WorldTest {
                 }
             }
             boolean other = charm == Charm.COFFIN_NAIL || charm == Charm.ASH_KNOT || charm == Charm.FETTER_LINK || charm == Charm.SHATUN_CLAW || charm == Charm.TIDE_PEARL
-                    || charm == Charm.TWIN_EAR || charm == Charm.HANGING_ROPE || charm == Charm.SPARE_SECOND;
+                    || charm == Charm.TWIN_EAR || charm == Charm.HANGING_ROPE || charm == Charm.SPARE_SECOND
+                    || charm == Charm.FIRST_CHISEL || charm == Charm.BOG_HEART;
             each &= changed == (other ? 0 : 1);
         }
         soul.charm = Charm.COFFIN_NAIL.id;

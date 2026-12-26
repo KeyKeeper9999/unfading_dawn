@@ -15,7 +15,7 @@ Behind the grate a passage turns twice, and in the leg from which neither mouth 
     does not reach under; a seal behind it) -> the threshing yard (a hearth in the drying barn) -> the floor where
     they threshed, the barns, the standing corn north of the mill -> the Great Mill (the Hollow Miller, on the
     grinding floor, with the stone going round the post; a seal behind him) -> the granary (a hearth), and a way on
-    that is barred.
+    down into the rock.
 
 A door in the fence between the fields and the corn behind the Warden, opened from the corn's side, is the short way back.
 
@@ -816,7 +816,7 @@ class Stubble:
 
     def granary(self, height):
         """Against the rock behind the mill, the granary: a house of field stone under straw, which has no door but the
-        mill's. Bins, a hearth, a chest - and a way on, into the rock, that is barred."""
+        mill's. Bins, a hearth, a chest - and a way on, down into the rock."""
         b, g = self.b, self.g
         b.zone = 'great_mill'
         cx, cz = MILL
@@ -848,13 +848,7 @@ class Stubble:
         b.set(x0 + 4, g + 1, z1 - 1, CLOTH)
         for x, z in ((x0 + 3, cz - 3), (x0 + 8, cz + 3)):
             b.set(x, g + 4, z, LANTERN)
-        # the way on, barred (a gate nothing in the map opens): east out of the granary, into the rock
-        for y in (g + 1, g + 2, g + 3):
-            b.set(x1, y, cz, f'{MOD}:locked_gate[axis=z,lock=none]')
-        b.fill(x1 + 1, g + 1, cz, x1 + 2, g + 3, cz, AIR)       # a little of the way behind it, to be seen through the bars
-        b.fill(x1 + 1, g, cz, x1 + 2, g, cz, lining)
-        b.fill(x1 + 1, g + 4, cz, x1 + 2, g + 4, cz, lining)
-        self.barred = (x1, cz)
+        # the way on, east out of the granary into the rock (the doorway and the road under the fields: gen_ways.reapers_road)
 
     def windmill(self, x, z, turn=0):
         """A post mill, such as stand all along the edge of the fields: a box of boards on one great post, under a

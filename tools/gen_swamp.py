@@ -18,7 +18,7 @@ with it, so one can always climb back out; the plank walk of the Drowned End sta
 floored and covered with the mod's `shallows`, which looks like water and is a floor.
 
 Two basins: the marsh in the west, the wood in the east, and between them a ridge of the plateau that only the Weir
-and one door pass. For what comes later: a barred path leaves the grove southwards."""
+and one door pass. The barred path southwards out of the grove goes on in gen_ways.py."""
 import math
 
 import gen_village
@@ -666,11 +666,7 @@ class Swamp:
         b.loot(gx - 3, g + 1, gz + 1, 'mire_grove', 'east')
         b.shard(gx + 3, g + 1, gz + 1)
         self.taken |= {(gx + dx, gz + 1 + dz) for dx in (-4, -3, -2, 2, 3, 4) for dz in (-1, 0, 1)}
-        for y in (g + 1, g + 2, g + 3):                         # the way on, barred (a gate nothing in the map opens)
-            b.set(gx, y, gz + 6, f'{MOD}:locked_gate[axis=x,lock=none]')
-        for x in (gx - 1, gx + 1):
-            b.fill(x, g + 1, gz + 6, x, g + 4, gz + 6, WOOD)
-        b.set(gx, g + 4, gz + 6, BARK % 'x')
+        # the way on, barred (the grate and what is behind it: gen_ways.hollow)
         self.taken |= {(gx + dx, gz + 6 + dz) for dx in (-1, 0, 1) for dz in (-1, 0, 1)}
 
     # ------------------------------------------------------------------ what grows

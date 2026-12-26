@@ -153,6 +153,37 @@ def make():
     return p.tex, p.glow
 
 
+def first_hewn(tex, glow):
+    """The First-Hewn (FirstHewnEntity): the same statue in older, darker stone, and in its cracks what came up out of the
+    sky under the drift. Returns its texture and its glow."""
+    import random
+    r = random.Random(77)
+    old, light = tex.copy(), glow.copy()
+    a, g = old.load(), light.load()
+    w, h = old.size
+    for x in range(w):
+        for y in range(h):
+            red, green, blue, alpha = a[x, y]
+            if alpha:
+                grey = (red + green + blue) / 3 * 0.56
+                a[x, y] = (int(grey * 0.94), int(grey * 0.96), int(grey * 1.14), alpha)
+            if g[x, y][3]:
+                shine = max(g[x, y][:3])
+                g[x, y] = (int(shine * 0.72), int(shine * 0.56), shine, g[x, y][3])
+                a[x, y] = g[x, y]
+    for _ in range(w * h // 260):                                 # cracks, each a few pixels long, wandering downwards
+        x, y = r.randrange(w), r.randrange(h)
+        for i in range(r.randrange(4, 11)):
+            if not (0 <= x < w and 0 <= y < h) or not a[x, y][3]:
+                break
+            colour = (150, 112, 236, 255) if i % 3 else (206, 186, 255, 255)
+            a[x, y] = colour
+            g[x, y] = colour
+            x += r.choice((-1, 0, 1))
+            y += r.choice((0, 1, 1))
+    return old, light
+
+
 REST = {}
 ROCK = {'base': (0, 0, 0.13), 'torso': (0, 0, -0.1), 'left_arm': (0.3, 0, 0), 'right_arm': (0.2, 0, 0), 'head': (0, 0.3, 0)}
 SMASH_UP = {'left_arm': (-2.85, 0, 0.1), 'torso': (-0.25, 0.2, 0), 'head': (-0.2, 0, 0), 'right_arm': (0.5, 0, 0)}
@@ -164,8 +195,12 @@ if __name__ == '__main__':
     tex, glow = make()
     tex.save(f'{A}/textures/entity/unhewn.png')
     glow.save(f'{A}/textures/entity/unhewn_glow.png')
+    old, old_glow = first_hewn(tex, glow)
+    old.save(f'{A}/textures/entity/first_hewn.png')
+    old_glow.save(f'{A}/textures/entity/first_hewn_glow.png')
     if len(sys.argv) > 1:
         shots = [M.render(tex, yaw=yaw, pose=pose, size=(300, 400), zoom=7.2, centre=(0, 2), glow=g)
                  for yaw, pose, g in ((-0.5, REST, None), (0.0, REST, None), (0.8, REST, glow), (3.0, REST, None), (-0.4, ROCK, glow), (-0.9, SMASH_UP, glow),
                                       (-0.9, SMASH_DOWN, glow), (0.9, SHOVE, glow))]
         sheet(shots, 4).save(sys.argv[1])
+        sheet([M.render(old, yaw=yaw, pose=pose, size=(300, 400), zoom=7.2, centre=(0, 2), glow=old_glow) for yaw, pose in ((-0.5, REST), (0.0, REST), (0.8, REST), (-0.9, SMASH_UP))], 4).save(sys.argv[1].replace('.png', '_first.png'))

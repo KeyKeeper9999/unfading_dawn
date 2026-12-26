@@ -55,6 +55,8 @@ public final class DushiClient {
         event.registerEntityRenderer(Dushi.WEDGE_ENTITY.get(), context -> new ThrownItemRenderer<>(context, 1.3F, false));
         event.registerEntityRenderer(Dushi.BLIND_CRAWLER.get(),
                 context -> new QuarryRenderer<>(context, new BlindCrawlerModel(context.bakeLayer(BlindCrawlerModel.LAYER)), "blind_crawler", 0.5F, false, false));
+        event.registerEntityRenderer(Dushi.FIRST_HEWN.get(),
+                context -> new QuarryRenderer<>(context, new UnhewnModel(context.bakeLayer(UnhewnModel.LAYER)), "first_hewn", 1.1F, false, true));
         event.registerEntityRenderer(Dushi.UNHEWN.get(),
                 context -> new QuarryRenderer<>(context, new UnhewnModel(context.bakeLayer(UnhewnModel.LAYER)), "unhewn", 0.8F, false, true));
         event.registerEntityRenderer(Dushi.TASKMASTER.get(),
@@ -65,6 +67,8 @@ public final class DushiClient {
         event.registerEntityRenderer(Dushi.ROOT.get(), RootRenderer::new);
         event.registerEntityRenderer(Dushi.BONE_PIKE.get(),
                 context -> new QuarryRenderer<>(context, new BonePikeModel(context.bakeLayer(BonePikeModel.LAYER)), "bone_pike", 0.5F, true, true));
+        event.registerEntityRenderer(Dushi.OLD_LANKY.get(),
+                context -> new QuarryRenderer<>(context, new LankyModel(context.bakeLayer(LankyModel.LAYER)), "old_lanky", 0.7F, true, true));
         event.registerEntityRenderer(Dushi.LANKY.get(),
                 context -> new QuarryRenderer<>(context, new LankyModel(context.bakeLayer(LankyModel.LAYER)), "lanky", 0.5F, true, true));
         event.registerEntityRenderer(Dushi.WISP.get(),

@@ -109,6 +109,28 @@ def make():
     return p.tex, p.glow
 
 
+def old_one(tex, glow):
+    """The Old Lanky One (OldLankyEntity): bog oak gone nearly black, moss on it wherever it has stood longest, and an
+    amber light in the pits of its face instead of the others'. Returns its texture and its glow."""
+    old, light = tex.copy(), glow.copy()
+    a, g = old.load(), light.load()
+    for x in range(old.size[0]):
+        for y in range(old.size[1]):
+            red, green, blue, alpha = a[x, y]
+            if g[x, y][3]:
+                shine = max(g[x, y][:3])
+                g[x, y] = (shine, int(shine * 0.62), int(shine * 0.2), g[x, y][3])
+                a[x, y] = g[x, y]
+            elif alpha:
+                moss = blotch('old', x, y, 3.0) * 0.7 + blotch('older', x, y, 1.2) * 0.3
+                if moss > 0.58:
+                    lit = 0.6 + (red + green + blue) / 3 / 255
+                    a[x, y] = (int(70 * lit), int(98 * lit), int(44 * lit), alpha)
+                else:
+                    a[x, y] = (int(red * 0.56), int(green * 0.54), int(blue * 0.52), alpha)
+    return old, light
+
+
 STAND = {}
 WALK = {'right_leg': (-0.55, 0, 0), 'right_shin': (0.35, 0, 0), 'left_leg': (0.45, 0, 0), 'left_shin': (0.3, 0, 0), 'right_arm': (0.3, 0, 0), 'left_arm': (-0.3, 0, 0)}
 REACH_BACK = {'torso': (0.1, 0.5, 0), 'right_arm': (0.9, 0, 0.2), 'right_forearm': (-1.6, 0, 0), 'head': (0, -0.4, 0)}
@@ -123,7 +145,11 @@ if __name__ == '__main__':
     tex, glow = make()
     tex.save(f'{A}/textures/entity/lanky.png')
     glow.save(f'{A}/textures/entity/lanky_glow.png')
+    old, old_glow = old_one(tex, glow)
+    old.save(f'{A}/textures/entity/old_lanky.png')
+    old_glow.save(f'{A}/textures/entity/old_lanky_glow.png')
     if len(sys.argv) > 1:
         shots = [M.render(tex, yaw=yaw, pose=pose, size=(300, 460), zoom=7.0, centre=(0, -3), glow=glow)
                  for yaw, pose in ((-0.5, STAND), (0.0, STAND), (1.5, WALK), (2.7, STAND), (-1.2, REACH_BACK), (-1.3, REACH), (-1.2, SLAM_UP), (-1.3, SLAM_DOWN), (-0.5, SWEEP))]
         sheet(shots, 5).save(sys.argv[1])
+        sheet([M.render(old, yaw=yaw, pose=pose, size=(300, 460), zoom=7.0, centre=(0, -3), glow=old_glow) for yaw, pose in ((-0.5, STAND), (0.0, STAND), (2.7, STAND), (-1.2, SLAM_UP))], 4).save(sys.argv[1].replace('.png', '_old.png'))

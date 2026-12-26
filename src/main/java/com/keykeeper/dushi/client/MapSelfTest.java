@@ -43,7 +43,7 @@ public final class MapSelfTest {
     private static final String WORLD = "High_Stockade";
     /** What to photograph: empty for everything, or words of {@code .ci/mapshots} - a place ("depths", "borough", "lords") or the beginning of a view's name. */
     private static final String ONLY = System.getenv("DUSHI_MAPONLY") == null ? "" : System.getenv("DUSHI_MAPONLY").trim();
-    private static final String[] PLACED = {"quarry", "mire", "firwood", "skete", "shore", "stubble", "depths", "near_the", "after_the", "clock"};
+    private static final String[] PLACED = {"quarry", "mire", "firwood", "skete", "shore", "stubble", "depths", "ways", "near_the", "after_the", "clock"};
 
     /** The same sorting as the sheets' (tools/ci_sheets.py): a view without a place's word is the borough's or the stockade's by its number. */
     private static boolean wanted(String name, int number) {
