@@ -8,7 +8,8 @@ anything a player can see. `tools/rename_mod.py OLD NEW` is how the id was chang
 The owner writes in Russian; texts exist in Russian and English.
 
 The mod is a souls-like "in the spirit of", with its own world, names and designs: it does not copy the characters, bosses,
-items or names of any existing game, and every sound is synthesised from scratch. Keep it that way when adding content.
+items or names of any existing game. Voices, magic, drones and music are synthesised; iron, swings, wood, water and great bells
+stand on field recordings under CC0 (the owner asked for it: synthesised ones came out poor). Keep it that way when adding content.
 
 The story the map tells, the traders and items agreed for the next round, and the places thought of after that are in
 `docs/story.md` (in Russian). Read it before adding content or writing any text of the game, and keep it up to date.
@@ -227,6 +228,12 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
     given its `parent=`, or the left shin hangs from the right leg - which the preview shows only if one looks, and the
     game refuses outright;
   - `gen_items.py` (icons), `gen_mask.py` (the mask of the Coming, worn as a box model), `gen_shields.py` and `gen_blocks.py` (box models), `gen_sounds.py`, `gen_lang.py` (all texts);
+  - `recorded.py` - the recorded side of `gen_sounds.py`: `clang`, `plate`, `rattle`, `chain`, `whoosh` (a swing; `gust` is air nobody
+    swings), `wood_knock`, `splash` and `recorded.church` play clips of `tools/recordings/` (origin of each in `SOURCES.md`), sized and
+    drawn out to what is asked. A swing is never slowed down to make it longer (it turns into a thud): `stretch` keeps its pitch.
+    `recorded.take(k)` gives a second version of a sound; what is heard at every blow has two to five. `levels.json` holds how loud
+    each sound was when the game's volumes were set. `SOUNDS_RECORDED=1` writes only these sounds, `SOUNDS_NEW=1` only missing ones.
+    `cut_recordings.py LIBRARY` cuts the clips anew from the library of the sound-effects skill (needed only to add a clip);
   - `gen_armor.py` - worn textures (64x32, the game's armour layout), icons and equipment definitions of the suits;
   - `gen_structures.py` - the buildings, block by block, with top-down and isometric previews; bars, fences and walls
     are written already joined to their neighbours, because nothing joins them during world generation;
