@@ -37,7 +37,7 @@ public enum Charm {
     HANGING_ROPE("hanging_rope", 20);
 
     /** Below this share of its health the rope counts a thing as nearly done for. */
-    public static final float NEARLY = 0.3F;
+    public static final float NEARLY = 1.0F / 3.0F;
 
     public final String id;
     /** What it gives, as its tooltip says it: a percentage for most, a number for the link and the claw. */
