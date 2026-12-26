@@ -1,0 +1,3 @@
+items_player_01.jpg: 34_shop_screen
+mobs_folk_01.jpg: n1_folk n2_folk_side n3_shop_candlewife n3_shop_carver n3_shop_cellarer n3_shop_debtor n3_shop_ferryman n4_shop_candlewife_all n4_shop_carver_all
+mobs_folk_02.jpg: n4_shop_cellarer_all n4_shop_debtor_all n4_shop_ferryman_all
