@@ -184,8 +184,8 @@ if __name__ == '__main__':
                 ('broadsword', 'cargo_hook', 'harpoon', 'oar', 'bear_spear', 'great_candle', 'ship_anchor'),
                 ('broadsword', 'reaper_sickle', 'scythe', 'thresh_flail', 'oar', 'ship_anchor', 'capsized_claw'),
                 ('broadsword', 'reaper_sickle', 'scythe', 'thresh_flail', 'ship_anchor', 'capsized_claw', 'warden_pole'),
-                ('broadsword', 'reaper_sickle', 'scythe', 'thresh_flail', 'ship_anchor', 'capsized_claw', 'warden_pole'),
-                ('broadsword', 'reaper_sickle', 'scythe', 'thresh_flail', 'ship_anchor', 'capsized_claw', 'warden_pole'))[i]
+                ('broadsword', 'minute_hand', 'usher_nail', 'scythe', 'ship_anchor', 'warden_pole'),
+                ('broadsword', 'minute_hand', 'usher_nail', 'scythe', 'ship_anchor', 'warden_pole', 'bolt_bob'))[i]
         for wname in arms:
             n, blow = hits(WPN[wname], st, 0, boss_mob)
             print(f'    {wname}: {blow:.1f} a blow, {n} blows, {n / WPN[wname]["speed"]:.0f} s of pure striking')

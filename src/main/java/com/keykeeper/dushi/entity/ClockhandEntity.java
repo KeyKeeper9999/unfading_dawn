@@ -173,6 +173,9 @@ public class ClockhandEntity extends SoulsMob {
         this.leaveMaybe(level, Dushi.NAMELESS_SOUL.get(), 0.3F);
         this.leaveMaybe(level, Dushi.GREAT_SOUL.get(), 0.1F);
         this.leaveMaybe(level, Dushi.RUST_SCRAP.get(), 0.4F);
+        this.leaveMaybe(level, Dushi.CLOCK_BRASS.get(), 0.5F);
+        this.leaveMaybe(level, Dushi.MINUTE_HAND.get(), 0.05F);
+        this.leavePiece(level, com.keykeeper.dushi.ArmorSet.WINDER, 0.08F);
     }
 
     @Override

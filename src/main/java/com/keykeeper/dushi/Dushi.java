@@ -376,6 +376,15 @@ public class Dushi {
     public static final DeferredItem<WeaponItem> THRESH_FLAIL = weapon("thresh_flail", 13.0F, 1.1F, 0.75F, 23.0F, 0.9F, 0.2F, 1.5F, 600, Rarity.UNCOMMON);
     public static final DeferredItem<WeaponItem> WARDEN_POLE = weapon("warden_pole", 18.0F, 0.95F, 1.75F, 30.0F, 0.6F, 0.6F, 1.5F, 900, Rarity.EPIC);
 
+    /**
+     * The Sky Beneath: a hand of the clock taken off a clockhand (thin, quick, for one hand), a nail of an usher's finger
+     * bound for a grip (at its best in a back), and the bob of the Bolt on what is left of its rod (two hands; it tolls, and
+     * whoever stands beside the one struck feels it: {@link Gear#TOLL_SHARE}).
+     */
+    public static final DeferredItem<WeaponItem> MINUTE_HAND = weapon("minute_hand", 14.5F, 1.7F, 0.5F, 16.0F, 0.4F, 0.8F, 1.75F, 600, Rarity.UNCOMMON);
+    public static final DeferredItem<WeaponItem> USHER_NAIL = weapon("usher_nail", 13.0F, 2.4F, -0.5F, 9.0F, 0.1F, 0.95F, 3.0F, 600, Rarity.UNCOMMON);
+    public static final DeferredItem<WeaponItem> BOLT_BOB = weapon("bolt_bob", 21.0F, 0.7F, 1.25F, 42.0F, 1.0F, 0.0F, 1.5F, 900, Rarity.EPIC);
+
     public static final DeferredItem<ShortBowItem> SHORT_BOW = ITEMS.registerItem("short_bow", props -> new ShortBowItem(props.stacksTo(1)));
 
     // ------------------------------------------------------------------ shields
@@ -420,6 +429,21 @@ public class Dushi {
     public static final DeferredItem<Item> KILN_DOOR = shield("kiln_door", 0.95F, 0.7F, -1.0F, "door", Rarity.UNCOMMON);
     /** The runner stone of the Great Mill, carried as a shield: nothing gets through it, and it weighs what it weighs. */
     public static final DeferredItem<Item> MILLSTONE_SHIELD = shield("millstone_shield", 1.0F, 0.92F, -1.0F, "stone", Rarity.EPIC);
+    /** The Wharf's: the back of a sand crab, spines and all. Whoever strikes it is pricked by it. */
+    public static final DeferredItem<Item> SHELL_SHIELD = shield("shell_shield", 0.9F, 0.66F, 7.0F, "shell", Rarity.UNCOMMON);
+    /** The Wharf's: the blade of a karbas's rudder. What is thrown or shot sticks in it, and costs the arm nothing. */
+    public static final DeferredItem<Item> RUDDER_SHIELD = shield("rudder_shield", 1.0F, 0.72F, -1.0F, "rudder", Rarity.UNCOMMON);
+    /** The Sky Beneath's: a dial off the great clock. A blow caught in the first moment of raising it costs nothing. */
+    public static final DeferredItem<Item> DIAL_SHIELD = shield("dial_shield", 0.95F, 0.75F, -1.0F, "dial", Rarity.RARE);
+
+    /**
+     * The mask with the black sun in it, made of the Coming's soul: worn on the head as the thing it is, a box model and not
+     * a painted helmet (no equipment asset: the game then draws the item itself on the head).
+     */
+    public static final DeferredItem<Item> COMING_MASK = ITEMS.registerItem("coming_mask", props -> new Item(props.stacksTo(1).rarity(Rarity.EPIC).fireResistant()
+            .equippable(net.minecraft.world.entity.EquipmentSlot.HEAD)
+            .attributes(ItemAttributeModifiers.builder().add(Attributes.ARMOR, new AttributeModifier(id("coming_mask"), 3.0, AttributeModifier.Operation.ADD_VALUE),
+                    EquipmentSlotGroup.HEAD).build())));
 
     // ------------------------------------------------------------------ armour
 
@@ -449,6 +473,9 @@ public class Dushi {
             props -> new com.keykeeper.dushi.item.FlourSackItem(props.stacksTo(16)));
     public static final DeferredItem<Item> TARRED_ROPE = ITEMS.registerSimpleItem("tarred_rope");
     public static final DeferredItem<Item> CRAB_SHELL = ITEMS.registerSimpleItem("crab_shell");
+    /** The Sky Beneath's: brass of the clock's works, and a splinter of the dark itself. */
+    public static final DeferredItem<Item> CLOCK_BRASS = ITEMS.registerSimpleItem("clock_brass");
+    public static final DeferredItem<Item> DUSK_SLIVER = ITEMS.registerSimpleItem("dusk_sliver");
     /** Only the picture of what the Wallower spits; not in the creative tab. */
     public static final DeferredItem<Item> MUD_GLOB = ITEMS.registerSimpleItem("mud_glob");
 
@@ -683,6 +710,8 @@ public class Dushi {
             "thrown_flour_sack", com.keykeeper.dushi.entity.FlourSackEntity::new, MobCategory.MISC, b -> b.sized(0.4F, 0.4F).clientTrackingRange(8).updateInterval(3));
     public static final DeferredHolder<EntityType<?>, EntityType<com.keykeeper.dushi.entity.SunPatchEntity>> SUN_PATCH = ENTITIES.registerEntityType(
             "sun_patch", com.keykeeper.dushi.entity.SunPatchEntity::new, MobCategory.MISC, b -> b.sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(20).fireImmune());
+    public static final DeferredHolder<EntityType<?>, EntityType<com.keykeeper.dushi.entity.WaveEntity>> WAVE = ENTITIES.registerEntityType(
+            "wave", com.keykeeper.dushi.entity.WaveEntity::new, MobCategory.MISC, b -> b.sized(0.5F, 0.5F).clientTrackingRange(8).updateInterval(20).fireImmune());
     public static final DeferredHolder<EntityType<?>, EntityType<com.keykeeper.dushi.entity.SunShaftEntity>> SUN_SHAFT = ENTITIES.registerEntityType(
             "sun_shaft", com.keykeeper.dushi.entity.SunShaftEntity::new, MobCategory.MISC, b -> b.sized(0.5F, 48.0F).clientTrackingRange(10).updateInterval(40).fireImmune());
     public static final DeferredHolder<EntityType<?>, EntityType<com.keykeeper.dushi.entity.FlourCloudEntity>> FLOUR_CLOUD = ENTITIES.registerEntityType(
@@ -839,6 +868,7 @@ public class Dushi {
                 for (ArmorSet set : ArmorSet.values()) {
                     set.pieces().forEach(item -> output.accept(item.get()));
                 }
+                output.accept(COMING_MASK.get());
                 output.accept(TATTERED_CLOTH.get());
                 output.accept(RUST_SCRAP.get());
                 output.accept(BONE_SCALE.get());
@@ -851,6 +881,8 @@ public class Dushi {
                 output.accept(FLOUR_SACK.get());
                 output.accept(TARRED_ROPE.get());
                 output.accept(CRAB_SHELL.get());
+                output.accept(CLOCK_BRASS.get());
+                output.accept(DUSK_SLIVER.get());
                 output.accept(SCHOLAR_STAFF.get());
                 output.accept(PRAYER_BEADS.get());
                 output.accept(EMBER_GLOVE.get());

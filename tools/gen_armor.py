@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The eight suits of armour: the textures worn on the body (in the layout the game's own armour uses), the icons,
+"""The ten suits of armour: the textures worn on the body (in the layout the game's own armour uses), the icons,
 the item models and the equipment definitions. Run from the repo root; pass a file name for a preview sheet."""
 import json
 import math
@@ -26,6 +26,7 @@ SUITS = {
     'scale': ('scale_hood', 'scale_coat', 'scale_leggings', 'scale_waders'),
     'oilskin': ('oilskin_souwester', 'oilskin_smock', 'oilskin_trousers', 'oilskin_boots'),
     'reaper': ('reaper_hat', 'reaper_shirt', 'reaper_breeches', 'reaper_bast'),
+    'winder': ('winder_cap', 'winder_coat', 'winder_breeches', 'winder_boots'),
 }
 
 # ---------------------------------------------------------------------------------------------------- the worn textures
@@ -686,8 +687,68 @@ def reaper():
     return one, two
 
 
+CURED, CURED_D, CURED_L = (52, 46, 54), (34, 30, 38), (78, 70, 82)
+WOUND, WOUND_D, WOUND_L = (166, 134, 64), (106, 82, 40), (222, 190, 104)
+DUSKY, DUSKY_D = (58, 56, 84), (40, 38, 60)
+GLASS, GLASS_L = (150, 112, 232), (206, 190, 255)
+
+
+def winder():
+    """The coat of those who wound the clock: black cured leather buttoned across, brass along every seam, a wheel of the
+    clock on the breast for a badge; a cap with a glass over one eye; breeches of the colour of that sky; boots capped with brass."""
+    one, two = Worn(), Worn()
+    hide = weave(CURED, CURED_D, 'winder', 2.8, 0.6)
+    sky = weave(DUSKY, DUSKY_D, 'winderbr', 2.4, 0.5)
+    # the cap: down to the ears, a band of brass, and the glass on its arm over the left eye
+    one.fill('head', hide, faces=('top',))
+    one.fill('head', hide, faces=SIDES, rows=(0, 3))
+    one.fill('head', hide, faces=('right', 'left', 'back'), rows=(4, 6))
+    for face in SIDES:
+        for px in range(8):
+            one.put('head', face, px, 2, WOUND if px % 3 else WOUND_D)
+    for px, py, c in ((4, 3, WOUND), (5, 3, WOUND_L), (6, 3, WOUND), (4, 4, WOUND), (5, 4, GLASS_L), (6, 4, GLASS), (7, 4, WOUND_D), (4, 5, WOUND_D),
+                      (5, 5, GLASS), (6, 5, GLASS), (5, 6, WOUND_D), (6, 6, WOUND_D), (7, 3, WOUND_D), (7, 5, WOUND_D)):
+        one.put('hat', 'front', px, py, c)
+    # the coat
+    one.fill('body', hide)
+    one.fill('arm', hide, faces=('top',) + SIDES, rows=(0, 10))
+    for py in range(12):
+        one.put('body', 'front', 5, py, WOUND if py % 3 else WOUND_L)        # the seam it closes along, off the middle
+        one.put('body', 'back', 3, py, CURED_D)
+        one.put('body', 'back', 4, py, CURED_L)
+    for x, y, c in ((2, 2, WOUND_L), (1, 3, WOUND), (3, 3, WOUND), (2, 4, WOUND_D), (2, 3, (255, 206, 98)), (1, 2, CURED_L), (3, 4, CURED_D)):
+        one.put('body', 'front', x, y, c)                                    # the badge
+    for face, w in (('front', 8), ('back', 8), ('right', 4), ('left', 4)):
+        for px in range(w):
+            one.put('body', face, px, 0, CURED_L)
+            one.put('body', face, px, 8, shade(WOUND_D, 0.8) if px % 2 else (30, 26, 28))     # the belt
+            one.put('body', face, px, 11, WOUND_D if px % 2 else CURED_D)
+    one.put('body', 'front', 4, 8, WOUND_L)
+    for face in SIDES:
+        for px in range(4):
+            one.put('arm', face, px, 0, WOUND if face != 'left' else WOUND_D)
+            one.put('arm', face, px, 9, WOUND_D if px % 2 else WOUND)
+            one.put('arm', face, px, 10, CURED_L)
+    # the boots
+    one.fill('leg', hide, faces=SIDES, rows=(6, 11))
+    one.fill('leg', lambda face, px, py, w, h: (24, 22, 26), faces=('bottom',))
+    for face in SIDES:
+        for px in range(4):
+            one.put('leg', face, px, 6, CURED_L)
+            one.put('leg', face, px, 8, WOUND_D if px % 2 else WOUND)
+    for px in range(4):
+        one.put('leg', 'front', px, 10, WOUND)
+        one.put('leg', 'front', px, 11, WOUND_D)
+    # the breeches, with a stripe of brass thread down the side
+    two.fill('body', sky, faces=SIDES, rows=(7, 11))
+    two.fill('leg', sky, faces=SIDES, rows=(0, 8))
+    for py in range(9):
+        two.put('leg', 'right', 1, py, WOUND_D if py % 2 else WOUND)
+    return one, two
+
+
 WORN = {'prisoner': prisoner, 'guard': guard, 'rust': rust, 'chaplain': chaplain, 'vigil': vigil, 'mason': mason, 'scale': scale, 'oilskin': oilskin,
-        'reaper': reaper}
+        'reaper': reaper, 'winder': winder}
 
 # ---------------------------------------------------------------------------------------------------- the icons
 
@@ -847,6 +908,23 @@ HELMETS = {
         "...o............",
         "................",
         "................"], dict(L=OIL_L, B=OIL, D=OIL_D, H=HEMP, h=shade(HEMP, 0.74))),
+    'winder': ([
+        "................",
+        "................",
+        ".....oooooo.....",
+        "...ooLLBBBBoo...",
+        "..oLLBBBBBBBDo..",
+        "..oLBBBBBBBBDo..",
+        "..oGgGgGgGgGgo..",
+        "..oBBBBooooBDo..",
+        "..oBBBoGGGgoDo..",
+        "..oBDooGVvgoDo..",
+        "..oBDoogvvgoDo..",
+        "..oBDo.oggo.oo..",
+        "..oDDo..oo......",
+        "..oooo..........",
+        "................",
+        "................"], dict(L=CURED_L, B=CURED, D=CURED_D, G=WOUND_L, g=WOUND, V=GLASS_L, v=GLASS)),
 }
 
 CHEST = [
@@ -918,6 +996,9 @@ OVER = {
     'reaper_shirt': [(7, 3, ["N", "n", "N"]), (8, 3, ["n", "N", "n"]), (3, 9, ["SsSsSsSsS"]), (3, 12, ["NnNnNnNnN"]), (2, 5, ["N"]), (13, 5, ["N"])],
     'reaper_breeches': [(4, 9, ["CC"]), (10, 9, ["CC"])],
     'reaper_bast': [(3, 6, ["LC"]), (11, 6, ["CL"]), (3, 8, ["LL"]), (11, 8, ["LL"]), (2, 10, ["SsS"]), (10, 10, ["sSs"])],
+    'winder_coat': [(9, 3, ["G", "g", "G", "g", "G", "g", "G", "g", "G"]), (5, 4, [".G.", "gAg", ".g."]), (3, 10, ["llllllGll"]), (2, 3, ["Gg"]), (12, 3, ["gG"])],
+    'winder_breeches': [(4, 2, ["lllGlll"]), (4, 4, ["g", "G", "g", "G", "g", "G", "g", "G"]), (11, 4, ["g", "G", "g", "G", "g", "G", "g", "G"])],
+    'winder_boots': [(3, 7, ["Gg"]), (11, 7, ["gG"]), (2, 11, ["GG"]), (11, 11, ["GG"])],
     'vigil_shift': [(7, 4, ["N", "N", ".", "N", "N", ".", "N", "N"]), (3, 9, ["CRCRCRCRC"]), (5, 10, ["R"]), (2, 5, ["N"]), (13, 5, ["N"])],
     'vigil_skirt': [(4, 11, ["Nn"]), (10, 11, ["nN"]), (4, 2, ["CRCRCRCR"])],
     'vigil_wraps': [(3, 6, ["CC"]), (11, 6, ["CC"]), (2, 10, ["CAC"]), (10, 10, ["ACA"]), (3, 8, ["CC"]), (11, 8, ["CC"])],
@@ -944,6 +1025,7 @@ PALETTES = {
     'scale': dict(A=HIDE_L, B=HIDE, C=HIDE_D, L=BONE_L, E=BONE, D=BONE_D, V=WITHE, v=shade(WITHE, 0.72), P=(36, 36, 32)),
     'oilskin': dict(A=OIL_L, B=OIL, C=OIL_D, H=HEMP, h=shade(HEMP, 0.74), P=(26, 24, 24), L=PITCH_L, l=PITCH),
     'reaper': dict(A=LINEN_L, B=LINEN, C=LINEN_D, N=THREAD, n=THREAD_D, S=STRAW, s=STRAW_D, L=LINEN),
+    'winder': dict(A=CURED_L, B=CURED, C=CURED_D, G=WOUND_L, g=WOUND, l=(30, 26, 28)),
 }
 # pieces whose base colours differ from the suit's
 PIECE_PALETTE = {
@@ -956,6 +1038,7 @@ PIECE_PALETTE = {
     'oilskin_boots': dict(A=PITCH_L, B=PITCH, C=(28, 26, 26)),
     'reaper_breeches': dict(A=shade(HOMESPUN, 1.15), B=HOMESPUN, C=HOMESPUN_D),
     'reaper_bast': dict(A=STRAW_L, B=STRAW, C=STRAW_D),
+    'winder_breeches': dict(A=shade(DUSKY, 1.3), B=DUSKY, C=DUSKY_D),
 }
 
 

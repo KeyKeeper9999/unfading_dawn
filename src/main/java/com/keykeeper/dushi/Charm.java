@@ -34,7 +34,9 @@ public enum Charm {
     /** The Stubble: two ears on one stalk, which is luck, and plenty. Now and then a gulp of the flask is not spent. */
     TWIN_EAR("twin_ear", 25),
     /** The gallows island: what the hangman cut off his rope when the hanging was over. Whoever is nearly done for is struck harder. */
-    HANGING_ROPE("hanging_rope", 20);
+    HANGING_ROPE("hanging_rope", 20),
+    /** The Sky Beneath: a second the great clock counted twice. A roll lets blows through for longer. */
+    SPARE_SECOND("spare_second", 25);
 
     /** Below this share of its health the rope counts a thing as nearly done for. */
     public static final float NEARLY = 1.0F / 3.0F;

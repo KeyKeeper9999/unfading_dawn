@@ -809,6 +809,10 @@ GLYPHS = {
     'hot_wax': ((176, 130, 60), [".####.", ".####.", "..##..", ".#.#..", ".#..#.", "....#."]),
     'dry_wind': ((206, 184, 120), ["###.#.", "....#.", "#####.", "......", "####.#", "....##"]),
     'sun_patch': ((255, 206, 90), ["#.##.#", ".#++#.", "#++++#", "#++++#", ".#++#.", "#.##.#"]),
+    'ninth_wave': ((52, 120, 140), ["..###.", ".##.##", "##...#", "##....", "+###..", "######"]),
+    'ebb': ((86, 134, 150), ["....##", "..##..", "##..##", "..##..", "##..##", "..##.."]),
+    'dusk_ray': ((112, 72, 200), [".###..", "##+##.", "#+..#.", "##.##+", ".###+.", "....++"]),
+    'still_hour': ((150, 112, 44), [".####.", "#.#..#", "#.#..#", "#.##.#", "#....#", ".####."]),
 }
 for name, (col, glyph) in GLYPHS.items():
     scroll(name, col, glyph)
@@ -1819,6 +1823,126 @@ ascii_icon('tide_pearl', [
     "................",
     "................"], {'1': (236, 240, 244), '2': (176, 186, 204), '3': (96, 104, 122), 'W': (255, 255, 255)}, lock='W')
 
+# ---- the Sky Beneath: brass of the clock, and the dark itself
+BR, BRM, BRD = (222, 190, 104), (166, 134, 64), (104, 80, 38)
+NG, NGM, NGL = (16, 16, 32), (34, 32, 62), (66, 58, 112)
+VI, VIL, STARC = (126, 90, 214), (184, 158, 255), (232, 236, 255)
+PALE, PALEM, PALED = (196, 186, 200), (150, 140, 160), (98, 90, 112)
+
+# a hand of the clock: a long tapering blade of brass with the open ring near its point that the hands of old clocks have
+sp = icon('minute_hand', handheld=True)
+for i in range(4):                                       # the tail it was hung by, wrapped for a grip
+    sp.pts([(1 + i, 14 - i)], (58, 48, 44) if i % 2 else (84, 66, 52))
+    sp.pts([(2 + i, 14 - i)], (40, 32, 32))
+for xx, yy in ((4, 9), (5, 10), (6, 11), (5, 9), (6, 10)):   # the boss it turned on
+    sp.px(xx, yy, BRM)
+sp.px(5, 10, BR, lock=True)
+for i in range(6):
+    sp.px(6 + i, 9 - i, BR)
+    sp.px(7 + i, 9 - i, BRM)
+for xx, yy, col in ((10, 3, BR), (11, 3, BR), (12, 4, BRM), (12, 5, BRD), (11, 5, BRD), (10, 4, BR), (12, 3, BR), (13, 2, BR), (14, 1, BR), (13, 3, BRM)):
+    sp.px(xx, yy, col)
+sp.clear(11, 4)
+sp.outline(0.5, inner=False)
+
+ascii_icon('usher_nail', [
+    "............ooo.",
+    "..........ooSSo.",
+    ".........oSSso..",
+    "........oSSso...",
+    ".......oSSso....",
+    "......oSssdo....",
+    "......oSsdo.....",
+    ".....oSssdo.....",
+    ".....oSsdo......",
+    "....ooSsdo......",
+    "...o12odo.......",
+    "...o212o........",
+    "..o121o.........",
+    ".o212o..........",
+    ".o12o...........",
+    "..oo............"], {'S': PALE, 's': PALEM, 'd': PALED, '1': NGL, '2': NGM}, handheld=True)
+
+# the bob of the Bolt on a length of its rod: a disc of brass as wide as a shield, a rim of iron, and the amber still alight in it
+sp = icon('bolt_bob', 32, big=True)
+for i in range(18):
+    xx, yy = 2 + i, 29 - i
+    sp.px(xx, yy, M if i % 4 else s)
+    sp.px(xx + 1, yy, m)
+    sp.px(xx + 1, yy + 1, (40, 40, 48))
+for i in range(5):                                       # what the hands hold it by
+    sp.px(5 + i, 26 - i, R if i % 2 else r)
+    sp.px(6 + i, 26 - i, q)
+for xx in range(32):
+    for yy in range(32):
+        far = math.hypot(xx - 22.5, yy - 8.5)
+        lit = (22.5 - xx + 8.5 - yy) / 12.0
+        if far < 8.3:
+            if far > 6.9:
+                col = shade(M, 1.0 + 0.3 * lit)
+            elif far > 5.6:
+                col = shade(BRM, 0.8 + 0.3 * lit)
+            elif far > 2.9:
+                col = shade(BR, 0.9 + 0.22 * lit)
+                if int(math.degrees(math.atan2(yy - 8.5, xx - 22.5)) // 30) % 3 == 0 and far > 4.2:
+                    col = BRD                           # the marks of the hours, worn
+            elif far > 1.9:
+                col = BRD
+            else:
+                col = f if far > 1.0 else F
+            sp.px(xx, yy, col, lock=far <= 1.9)
+sp.outline(0.5, inner=False)
+
+# a broken wheel of the clock's: brass, with a third of its teeth gone
+sp = icon('clock_brass')
+for xx in range(16):
+    for yy in range(16):
+        far = math.hypot(xx - 7.5, yy - 7.5)
+        ang = math.degrees(math.atan2(yy - 7.5, xx - 7.5)) % 360
+        if 285 < ang < 340 and far > 2.4 + (ang % 9) * 0.12:
+            continue
+        rim = 6.6 if (ang + 11) % 45 < 23 else 5.2
+        if far > rim or far < 1.5 or (2.7 < far < 3.7 and (ang % 90) > 24):
+            continue
+        sp.px(xx, yy, BR if (xx + yy) < 13 else (BRM if (xx + yy) < 18 else BRD))
+sp.pts([(4, 5), (10, 11)], (90, 132, 108))              # and the green that comes on it
+sp.outline(0.5, inner=False)
+
+ascii_icon('dusk_sliver', [
+    "................",
+    "..........oo....",
+    ".........oLo....",
+    "........oLvo....",
+    ".......oL2vo....",
+    ".......oL22vo...",
+    "......oL2W2vo...",
+    "......oL122vo...",
+    ".....ov2212vo...",
+    ".....ov12v2o....",
+    "....ov2v12vo....",
+    "....ov2W12o.....",
+    ".....ov12vo.....",
+    "......ov2o......",
+    ".......oo.......",
+    "................"], {'1': NG, '2': NGM, 'v': VI, 'L': VIL, 'W': STARC}, lock='WL')
+ascii_icon('spare_second', [
+    "................",
+    "......ollo......",
+    ".....ol..lo.....",
+    ".....o....o.....",
+    "......ollo......",
+    ".....oBBBBo.....",
+    "...ooB1111Boo...",
+    "...oB11k111Bo...",
+    "..oB111k1111Bo..",
+    "..oBk11k111kBo..",
+    "..oB111kww11Bo..",
+    "...oB111111Bo...",
+    "...ooB11k1Boo...",
+    ".....oBBBBo.....",
+    "......oooo......",
+    "................"], {'B': BRM, '1': C, 'k': O, 'w': (150, 50, 40)}, lock='kw')
+
 EGG = [
     "................",
     "......1111......",
@@ -1976,7 +2100,7 @@ def big_display(grip):
 
 BIG_GRIP = {'rust_greatsword': 5.5, 'great_key': 10.5, 'grave_spade': 8.0, 'pitchfork': 10.0, 'quarry_pick': 9.0, 'great_maul': 8.0, 'boat_hook': 10.0,
             'vigil_staff': 10.0, 'bear_spear': 10.0, 'great_candle': 9.0,
-            'oar': 9.0, 'harpoon': 10.0, 'ship_anchor': 6.0, 'scythe': 9.0, 'warden_pole': 9.0}
+            'oar': 9.0, 'harpoon': 10.0, 'ship_anchor': 6.0, 'scythe': 9.0, 'warden_pole': 9.0, 'bolt_bob': 8.0}
 
 if __name__ == '__main__':
     os.makedirs(f'{A}/textures/item', exist_ok=True)

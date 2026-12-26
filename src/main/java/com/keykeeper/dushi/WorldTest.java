@@ -59,6 +59,7 @@ final class WorldTest {
 
     static void run(ServerLevel level) {
         gear(level);
+        lateGear(level);
         try {
             charms(level);
         } catch (RuntimeException e) {
@@ -835,6 +836,101 @@ final class WorldTest {
         wear(player, null, null, null, null, null, null);
     }
 
+    /** The things of the Wharf and of the Sky Beneath made last: four spells on a row of golems, the shields' rules, the coat, the mask, the charm. */
+    private static void lateGear(ServerLevel level) {
+        BlockPos at = new BlockPos(0, 270, 0);
+        for (BlockPos pos : BlockPos.betweenClosed(at.offset(-10, -1, -10), at.offset(10, -1, 26))) {
+            level.setBlock(pos, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
+        }
+        FakePlayer player = FakePlayerFactory.getMinecraft(level);
+        PlayerSoul soul = PlayerSoul.of(player);
+        String charm = soul.charm;
+        wear(player, null, null, null, null, null, null);
+        player.snapTo(at.getX() + 0.5, at.getY(), at.getZ() + 0.5, 0.0F, 0.0F);
+        var spawn = net.minecraft.world.entity.EntitySpawnReason.COMMAND;
+        var first = net.minecraft.world.entity.EntityTypes.IRON_GOLEM.spawn(level, at.offset(0, 0, 4), spawn);
+        var second = net.minecraft.world.entity.EntityTypes.IRON_GOLEM.spawn(level, at.offset(0, 0, 8), spawn);
+        var beside = net.minecraft.world.entity.EntityTypes.IRON_GOLEM.spawn(level, at.offset(6, 0, 4), spawn);
+        if (first == null || second == null || beside == null) {
+            say("late gear: something did not spawn FAILED");
+            return;
+        }
+        net.minecraft.world.entity.Mob[] golems = {first, second, beside};
+        for (var golem : golems) {
+            golem.setNoAi(true);
+        }
+        float whole = first.getMaxHealth();
+        Spell.DUSK_RAY.cast(level, player, 1.0F);
+        boolean ray = first.getHealth() == whole - 15.0F && second.getHealth() == whole - 15.0F && beside.getHealth() == whole;
+        mend(golems);
+        level.setBlock(at.offset(0, 1, 6), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
+        level.setBlock(at.offset(0, 0, 6), net.minecraft.world.level.block.Blocks.STONE.defaultBlockState(), 3);
+        Spell.DUSK_RAY.cast(level, player, 1.0F);
+        ray &= first.getHealth() < whole && second.getHealth() == whole;                      // (a wall stops it)
+        level.setBlock(at.offset(0, 1, 6), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+        level.setBlock(at.offset(0, 0, 6), net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+        mend(golems);
+        com.keykeeper.dushi.entity.WaveEntity wave = com.keykeeper.dushi.entity.WaveEntity.run(level, player, player.getLookAngle(), 14.0F);
+        for (int i = 0; i < 40 && wave.isAlive(); i++) {
+            wave.tick();
+        }
+        boolean ran = first.getHealth() == whole - 14.0F && second.getHealth() == whole - 14.0F && beside.getHealth() == whole && !wave.isAlive();
+        mend(golems);
+        first.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        Spell.EBB.cast(level, player, 1.0F);
+        boolean ebb = first.getHealth() == whole - 6.0F && second.getHealth() == whole - 6.0F && beside.getHealth() == whole
+                && first.hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS);
+        for (var golem : golems) {
+            golem.removeAllEffects();
+        }
+        Spell.STILL_HOUR.cast(level, player, 1.0F);
+        var held = first.getEffect(net.minecraft.world.effect.MobEffects.SLOWNESS);
+        boolean still = held != null && held.getAmplifier() == 5 && !second.hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS)
+                && !player.hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS);
+        say("late gear: the ray goes through two and not through a wall=" + ray + ", the wave runs over both once and is gone=" + ran + ", the ebb takes both=" + ebb
+                + ", the hour stands still for the near one only=" + still + (ray && ran && ebb && still ? "" : " FAILED"));
+        for (var golem : golems) {
+            golem.discard();
+        }
+        // the shields
+        ItemStack dial = new ItemStack(Dushi.DIAL_SHIELD.get());
+        ItemStack rudder = new ItemStack(Dushi.RUDDER_SHIELD.get());
+        boolean shields = Gear.caughtFree(dial, false, Gear.DIAL_MOMENT) && !Gear.caughtFree(dial, false, Gear.DIAL_MOMENT + 1) && Gear.caughtFree(rudder, true, 100)
+                && !Gear.caughtFree(rudder, false, 1) && !Gear.caughtFree(new ItemStack(Dushi.GUARD_SHIELD.get()), true, 1) && !Gear.caughtFree(null, true, 1);
+        // the coat of the clock's winders, the mask, the second counted twice
+        var quick = net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_SPEED;
+        double bare = player.getAttributeValue(quick);
+        float plain = Gear.spellBonus(player);
+        ArmorSet winder = ArmorSet.WINDER;
+        wear(player, winder.piece(0), winder.piece(1), winder.piece(2), winder.piece(3), null, null);
+        SoulMechanics.wind(player);
+        double wound = player.getAttributeValue(quick);
+        wear(player, Dushi.COMING_MASK.get(), null, null, null, null, null);
+        SoulMechanics.wind(player);
+        boolean coat = Math.abs(wound / bare - (1.0 + 4.0 * winder.bonus)) < 1.0E-4 && player.getAttributeValue(quick) == bare;
+        boolean mask = Gear.masked(player) && Math.abs(Gear.spellBonus(player) / plain - 1.0F - Gear.MASK_SPELLS) < 1.0E-4
+                && Gear.weight(new ItemStack(Dushi.COMING_MASK.get())) == 4.0F && new ItemStack(Dushi.COMING_MASK.get())
+                        .getOrDefault(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS, net.minecraft.world.item.component.ItemAttributeModifiers.EMPTY)
+                        .compute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR, 0.0, EquipmentSlot.HEAD) == 3.0;
+        wear(player, null, null, null, null, null, null);
+        soul.charm = "";
+        int safe = Gear.safeTicks(player);
+        soul.charm = Charm.SPARE_SECOND.id;
+        int safer = Gear.safeTicks(player);
+        soul.charm = charm;
+        boolean second2 = safer > safe && safer <= Net.ROLL_TICKS;
+        say("late gear: the dial and the rudder catch for nothing what they should=" + shields + ", a swing in the winder's coat comes x" + rounded((float) (wound / bare))
+                + "=" + coat + ", the mask=" + mask + ", a roll lets blows through for " + safe + " ticks, with the charm " + safer
+                + (shields && coat && mask && second2 ? "" : " FAILED"));
+    }
+
+    private static void mend(net.minecraft.world.entity.Mob[] golems) {
+        for (var golem : golems) {
+            golem.setHealth(golem.getMaxHealth());
+            golem.damageCooldownTime = 0;
+        }
+    }
+
     /** The Stubble: what stands in the field until it is struck, the lords' hides, the Warden catching, the Miller's stone, and flour meeting fire. */
     private static void stubble(ServerLevel level) {
         BlockPos at = new BlockPos(40, 240, -40);
@@ -1003,7 +1099,7 @@ final class WorldTest {
                 }
             }
             boolean other = charm == Charm.COFFIN_NAIL || charm == Charm.ASH_KNOT || charm == Charm.FETTER_LINK || charm == Charm.SHATUN_CLAW || charm == Charm.TIDE_PEARL
-                    || charm == Charm.TWIN_EAR || charm == Charm.HANGING_ROPE;
+                    || charm == Charm.TWIN_EAR || charm == Charm.HANGING_ROPE || charm == Charm.SPARE_SECOND;
             each &= changed == (other ? 0 : 1);
         }
         soul.charm = Charm.COFFIN_NAIL.id;

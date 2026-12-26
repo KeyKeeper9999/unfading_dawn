@@ -196,6 +196,8 @@ public class UsherEntity extends SoulsMob {
         super.dropCustomDeathLoot(level, source, killedByPlayer);
         this.leave(level, Dushi.GREAT_SOUL.get(), 1, 2);
         this.leaveMaybe(level, Dushi.RETURN_EMBER.get(), 0.3F);
+        this.leave(level, Dushi.DUSK_SLIVER.get(), 1, 2);
+        this.leaveMaybe(level, Dushi.USHER_NAIL.get(), 0.1F);
     }
 
     @Override

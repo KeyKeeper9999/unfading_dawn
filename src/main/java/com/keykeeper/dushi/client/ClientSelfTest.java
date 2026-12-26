@@ -1661,7 +1661,8 @@ public final class ClientSelfTest {
                 {"waker_mallet", "round_shield"}, {"stone_hammer", "carver_buckler"}, {"fish_knife", "scale_shield"}, {"longsword", "waker_board"},
                 {"cargo_hook", "round_shield"}, {"harpoon", "guard_shield"}, {"oar", "plank_shield"}, {"lead_line", "carver_buckler"},
                 {"ship_anchor", "tower_shield"}, {"capsized_claw", "scale_shield"},
-                {"reaper_sickle", "kiln_door"}, {"scythe", "round_shield"}, {"thresh_flail", "millstone_shield"}, {"warden_pole", "kiln_door"}}) {
+                {"reaper_sickle", "kiln_door"}, {"scythe", "round_shield"}, {"thresh_flail", "millstone_shield"}, {"warden_pole", "kiln_door"},
+                {"minute_hand", "dial_shield"}, {"usher_nail", "shell_shield"}, {"bolt_bob", "rudder_shield"}}) {
             command("item replace entity @p weapon.mainhand with unfading_dawn:" + set[0], "item replace entity @p weapon.offhand with unfading_dawn:" + set[1]);
             camera(CameraType.THIRD_PERSON_FRONT);
             shot("31_held_" + set[0] + "_front", 20);
@@ -1687,6 +1688,17 @@ public final class ClientSelfTest {
             camera(CameraType.THIRD_PERSON_BACK);
             shot("31_armour_" + set.id + "_back", 10);
         }
+        // the mask of the Coming, which is worn as the thing it is: over the coat of those who wound the clock
+        command("item replace entity @p armor.head with unfading_dawn:coming_mask", "item replace entity @p armor.chest with unfading_dawn:winder_coat",
+                "item replace entity @p armor.legs with unfading_dawn:winder_breeches", "item replace entity @p armor.feet with unfading_dawn:winder_boots");
+        camera(CameraType.THIRD_PERSON_FRONT);
+        shot("31_mask_front", 20);
+        camera(CameraType.THIRD_PERSON_BACK);
+        shot("31_mask_back", 10);
+        camera(CameraType.FIRST_PERSON);
+        command("summon unfading_dawn:wave 0.5 " + GROUND + " 9.5", "summon unfading_dawn:sun_shaft -3.5 " + (GROUND + 2) + " 11.5 {Width10:3,Rise:1,Strike:400,Life:600,Hue:1,FromX10:60,FromY10:0,FromZ10:-60}");
+        shot("31_spells_wave_and_ray", 30);
+        command("kill @e[type=unfading_dawn:wave]", "kill @e[type=unfading_dawn:sun_shaft]");
         client(() -> {
             LocalPlayer player = Minecraft.getInstance().player;
             for (ItemStack stack : new ItemStack[] {new ItemStack(Items.IRON_SWORD), new ItemStack(Items.DIAMOND_AXE), new ItemStack(Items.BOW),

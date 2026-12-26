@@ -134,6 +134,7 @@ public class OarsmanEntity extends ShoremanEntity {
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean killedByPlayer) {
         super.dropCustomDeathLoot(level, source, killedByPlayer);
         this.leaveMaybe(level, Dushi.OAR.get(), 0.06F);
+        this.leaveMaybe(level, Dushi.RUDDER_SHIELD.get(), 0.04F);
         this.leaveMaybe(level, Dushi.GREAT_SOUL.get(), 0.1F);
     }
 

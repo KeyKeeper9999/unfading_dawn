@@ -469,12 +469,117 @@ def millstone_shield():
     return m
 
 
+def shell_shield():
+    m = JsonModel(64, 'shell_shield')
+    # the back of a sand crab: a wide low dome in three steps, spines along its upper edge, a loop of tarred rope behind
+    m.add(1, 3, 6.8, 15, 12, 8.0, 'shell', 'rim')
+    m.add(3, 2, 6.7, 13, 14, 8.2, 'shell', 'rim_tall')
+    m.add(3, 4, 8.0, 13, 12, 9.2, 'shell', 'dome')
+    m.add(5, 6, 9.2, 11, 11, 10.2, 'shell', 'crest')
+    for i, (x, y) in enumerate(((0, 10), (2.5, 13), (7.5, 14), (12.5, 13), (15, 10))):
+        m.add(x, y, 7.0, x + 1, y + 2.5, 8.0, 'spine', f'spine{i}')
+    for i, (x, y) in enumerate(((4, 5), (11, 5), (7.5, 8))):
+        m.add(x, y, 9.2 if i < 2 else 10.2, x + 1, y + 1, 10.6 if i < 2 else 11.8, 'spine', f'stud{i}')
+    m.add(7, 5, 5.6, 9, 10, 6.8, 'leather', 'grip')
+    m.pack()
+
+    def paint(e, d, px, py, w, h, rnd):
+        if e.mat == 'shell':
+            gx, gy = whole(e, d, px, py) if d in ('south', 'north') else (px, py)
+            if d == 'north':
+                return shade((206, 170, 140), 0.9 if blotch('inshell', gx, gy, 2.0) > 0.6 else 1.0)
+            far = math.hypot((gx - 7.5) / 1.3, gy - 8)
+            c = (190, 88, 60) if int(far * 1.1) % 3 else (150, 62, 46)
+            if blotch('shellspots', gx, gy, 1.3) > 0.74:
+                c = (222, 150, 104)
+            if d not in ('south', 'up'):
+                c = shade(c, 0.72)
+            return shade(c, 1.08 - 0.2 * gy / 15)
+        if e.mat == 'spine':
+            return (236, 214, 178) if py == 0 or d == 'south' and px == 0 else (190, 150, 116)
+        return (58, 48, 44) if (px + py) % 2 else (40, 34, 34)
+    m.paint(paint, 31)
+    return m
+
+
+def rudder_shield():
+    m = JsonModel(64, 'rudder_shield')
+    # the blade of a karbas's rudder: three tarred planks, narrower at the head, the irons it hung on, weed where the water stood
+    m.add(4, -4, 7.4, 13, 8, 8.6, 'plank', 'blade')
+    m.add(4, 8, 7.4, 11, 14, 8.6, 'plank', 'neck')
+    m.add(4, 14, 7.4, 8, 20, 8.6, 'plank', 'stock')
+    m.add(3.4, -1.5, 7.1, 13.3, 0.5, 8.9, 'iron', 'strap_a')
+    m.add(3.4, 9.5, 7.1, 11.3, 11.5, 8.9, 'iron', 'strap_b')
+    m.add(2.2, -1.5, 7.4, 3.4, 0.5, 8.6, 'iron', 'pintle_a')
+    m.add(2.2, 9.5, 7.4, 3.4, 11.5, 8.6, 'iron', 'pintle_b')
+    m.add(7, 4, 6.2, 9, 10, 7.4, 'leather', 'grip')
+    m.pack()
+
+    def paint(e, d, px, py, w, h, rnd):
+        if e.mat == 'plank':
+            if d not in ('south', 'north'):
+                return shade(WOOD_D, 0.7)
+            gx, gy = whole(e, d, px, py)
+            c = (52, 42, 38) if gx % 3 == 0 else ((112, 88, 66) if (gx * 5 + gy * 3) % 11 == 0 else (90, 70, 54))
+            if gy > 13 and blotch('weed', gx, gy, 1.7) > 0.55:
+                c = (70, 98, 74)
+            if d == 'south' and (gx, gy) in ((6, 9), (9, 12), (10, 6), (5, 14)):
+                c = (214, 200, 170)                              # where something stuck in it and was pulled out
+            return shade(c, 1.1 - 0.012 * gy)
+        if e.mat == 'iron':
+            return iron(e, d, px, py, w, h, rnd)
+        return LEATHER
+    m.paint(paint, 32)
+    return m
+
+
+BRASS, BRASS_D, BRASS_L = (176, 142, 68), (112, 86, 40), (226, 194, 108)
+
+
+def dial_shield():
+    m = JsonModel(128, 'dial_shield')
+    # a dial off the great clock: a round plate of pale enamel in a rim of brass, twelve marks, and its two hands stopped
+    m.add(5, 0, 7.2, 11, 16, 8.4, 'dial', 'tall')
+    m.add(2, 2, 7.2, 14, 14, 8.4, 'dial', 'mid')
+    m.add(0, 5, 7.2, 16, 11, 8.4, 'dial', 'wide')
+    m.add(7.5, 7.5, 8.4, 8.5, 13, 8.9, 'hand', 'long')
+    m.add(8, 7.5, 8.4, 12, 8.5, 8.8, 'hand', 'short')
+    m.add(7, 7, 8.4, 9, 9, 9.4, 'boss', 'boss')
+    m.add(7, 5, 6.0, 9, 11, 7.2, 'leather', 'grip')
+    m.pack()
+
+    def paint(e, d, px, py, w, h, rnd):
+        if e.mat == 'dial':
+            if d not in ('south', 'north'):
+                return BRASS_D if (px + py) % 3 else BRASS
+            gx, gy = whole(e, d, px, py)
+            far = math.hypot(gx - 7.5, gy - 7.5)
+            ang = math.degrees(math.atan2(gy - 7.5, gx - 7.5)) % 360
+            if far > 6.4:
+                return shade(BRASS_L if (gx + gy) < 13 else BRASS, 1.0)
+            if d == 'north':
+                return shade((62, 64, 74), 1.0 if blotch('dialback', gx, gy, 2.0) < 0.6 else 0.8)
+            if far > 4.9 and min(ang % 30, 30 - ang % 30) < 7:
+                return (40, 34, 40)
+            c = (214, 206, 188) if blotch('enamel', gx, gy, 2.4) < 0.68 else (188, 178, 160)
+            if (gx, gy) in ((3, 9), (4, 10), (4, 11), (5, 11), (11, 4), (12, 5)):
+                c = (112, 104, 100)                              # the enamel is cracked
+            return c
+        if e.mat == 'hand':
+            return (44, 40, 50) if (px + py) % 4 else (74, 70, 84)
+        if e.mat == 'boss':
+            return (255, 196, 90) if d == 'south' and 0 < px < w and 0 < py < h else BRASS
+        return LEATHER
+    m.paint(paint, 33)
+    return m
+
+
 if __name__ == '__main__':
     shots = []
     held = []
     for name, build in (('plank_shield', plank_shield), ('round_shield', round_shield), ('guard_shield', guard_shield), ('tower_shield', tower_shield),
                         ('carver_buckler', carver_buckler), ('scale_shield', scale_shield), ('waker_board', waker_board), ('kiln_door', kiln_door),
-                        ('millstone_shield', millstone_shield)):
+                        ('millstone_shield', millstone_shield), ('shell_shield', shell_shield), ('rudder_shield', rudder_shield), ('dial_shield', dial_shield)):
         m = build()
         m.display = DISPLAY
         m.gui_light = 'front'

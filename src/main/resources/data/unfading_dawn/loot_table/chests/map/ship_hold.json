@@ -70,6 +70,16 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "unfading_dawn:rudder_shield",
+          "weight": 1
+        }
+      ]
     }
   ]
 }

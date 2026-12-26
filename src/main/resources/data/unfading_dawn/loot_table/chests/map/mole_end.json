@@ -50,6 +50,16 @@
           "weight": 1
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "unfading_dawn:ebb",
+          "weight": 1
+        }
+      ]
     }
   ]
 }

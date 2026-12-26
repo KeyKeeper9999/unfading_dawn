@@ -44,6 +44,7 @@ python3 tools/gen_clock.py ${P:+$P/clock.png}
 python3 tools/gen_coming.py ${P:+$P/coming.png}
 python3 tools/gen_items.py ${P:+$P/items.png}
 python3 tools/gen_shields.py ${P:+$P/shields.png}
+python3 tools/gen_mask.py ${P:+$P/mask.png}
 python3 tools/gen_armor.py ${P:+$P/armor.png}
 python3 tools/gen_blocks.py ${P:+$P/blocks.png}
 python3 tools/gen_structures.py ${P:+$P/structures}

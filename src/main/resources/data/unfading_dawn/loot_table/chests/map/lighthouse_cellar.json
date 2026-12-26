@@ -80,6 +80,16 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "unfading_dawn:ninth_wave",
+          "weight": 1
+        }
+      ]
     }
   ]
 }

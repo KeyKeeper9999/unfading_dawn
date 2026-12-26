@@ -145,6 +145,7 @@ public final class DushiClient {
         event.registerEntityRenderer(Dushi.FLOUR_SACK_ENTITY.get(), context -> new ThrownItemRenderer<>(context, 1.4F, false));
         event.registerEntityRenderer(Dushi.FLOUR_CLOUD.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(Dushi.SUN_PATCH.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
+        event.registerEntityRenderer(Dushi.WAVE.get(), net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(Dushi.SUN_SHAFT.get(), SunShaftRenderer::new);
         event.registerEntityRenderer(Dushi.GEAR.get(), GearRenderer::new);
         event.registerEntityRenderer(Dushi.TENDRIL.get(), TendrilRenderer::new);

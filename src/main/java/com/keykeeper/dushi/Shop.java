@@ -146,6 +146,8 @@ public final class Shop {
         add(list, Dushi.SPELLS.get(Spell.MARSH_FIRE), 1, 5500, "weeping_mother");
         add(list, Dushi.TARRED_ROPE, 3, 1800, "helmsman");
         add(list, Dushi.SAILCLOTH, 3, 1800, "helmsman");
+        add(list, Dushi.SHELL_SHIELD, 1, 8000, "capsized");
+        add(list, Dushi.SPELLS.get(Spell.EBB), 1, 8500, "capsized");
         return List.copyOf(list);
     }
 

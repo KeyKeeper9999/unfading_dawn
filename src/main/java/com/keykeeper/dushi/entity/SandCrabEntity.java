@@ -214,6 +214,7 @@ public class SandCrabEntity extends SoulsMob {
         super.dropCustomDeathLoot(level, source, killedByPlayer);
         if (!this.called) {
             this.leaveMaybe(level, Dushi.CRAB_SHELL.get(), 0.5F);
+            this.leaveMaybe(level, Dushi.SHELL_SHIELD.get(), 0.02F);
             this.leaveMaybe(level, Dushi.NAMELESS_SOUL.get(), 0.08F);
         }
     }

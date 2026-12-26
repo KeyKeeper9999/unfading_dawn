@@ -1172,6 +1172,7 @@ public class ComingEntity extends SoulsMob {
         this.spawnAtLocation(level, new ItemStack(Dushi.COMING_SOUL.get()));
         this.spawnAtLocation(level, new ItemStack(Dushi.FLASK_SHARD.get()));
         this.leave(level, Dushi.GREAT_SOUL.get(), 3, 4);
+        this.leave(level, Dushi.DUSK_SLIVER.get(), 4, 6);
     }
 
     @Override

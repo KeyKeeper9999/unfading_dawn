@@ -182,25 +182,25 @@ MAP_CHESTS = {
     'wharf_office': [(GREAT, 3), (M + 'return_ember', 3), (M + 'sailcloth', 4), (M + 'oilskin_smock', 1)],
     'wharf_loft': [(M + 'harpoon', 1), (M + 'tarred_rope', 4), (GREAT, 2)],                        # the net loft: what the whalers hung up to dry
     'wharf_shed': [(M + 'cargo_hook', 1), (M + 'tarred_rope', 3), (M + 'tar_pot', 4)],
-    'ship_hold': [(GREAT, 5), (M + 'oilskin_souwester', 1), (M + 'sailcloth', 6), (M + 'return_ember', 2)],
-    'mole_end': [(GREAT, 3), (M + 'crab_shell', 3), (M + 'oar', 1)],
+    'ship_hold': [(GREAT, 5), (M + 'oilskin_souwester', 1), (M + 'sailcloth', 6), (M + 'return_ember', 2), (M + 'rudder_shield', 1)],
+    'mole_end': [(GREAT, 3), (M + 'crab_shell', 3), (M + 'oar', 1), (M + 'ebb', 1)],
     'spit_wreck': [(GREAT, 3), (M + 'oilskin_boots', 1), (M + 'crab_shell', 3), (M + 'tarred_rope', 2)],
-    'boulders_cache': [(GREAT, 4), (M + 'return_ember', 3), (M + 'oilskin_trousers', 1)],
-    'lighthouse_cellar': [(GREAT, 4), (M + 'sailcloth', 4), (M + 'tarred_rope', 4), (M + 'crab_shell', 4)],
+    'boulders_cache': [(GREAT, 4), (M + 'return_ember', 3), (M + 'oilskin_trousers', 1), (M + 'shell_shield', 1)],
+    'lighthouse_cellar': [(GREAT, 4), (M + 'sailcloth', 4), (M + 'tarred_rope', 4), (M + 'crab_shell', 4), (M + 'ninth_wave', 1)],
     'lighthouse_lamp': [(GREAT, 6), (M + 'sea_knot', 1), (M + 'return_ember', 3), (M + 'stubble_key', 1)],          # the key of the Reapers' Gate
     # the Stubble (tools/gen_stubble.py)
     'stubble_field': [(GREAT, 3), (M + 'rye_straw', 4), (M + 'return_ember', 2), (M + 'reaper_sickle', 1), (M + 'reaper_hat', 1)],   # what somebody left in the corn
     'stubble_barn': [(GREAT, 4), (M + 'flour_sack', 4), (M + 'rye_straw', 4), (M + 'thresh_flail', 1), (M + 'reaper_shirt', 1)],
     'stubble_mill': [(GREAT, 7), (M + 'return_ember', 3), (M + 'flour_sack', 6), (M + 'twin_ear', 1), (M + 'dry_wind', 1),
                      (M + 'depths_key', 1)],                                                       # the Miller's own; and the key of the Lower Grate
-    # the Sky Beneath (tools/gen_depths.py): nothing of its own is made yet - what lies there is souls and what gets one out
-    'depths_brink': [(GREAT, 4), (M + 'return_ember', 3)],
-    'depths_water': [(GREAT, 5), (M + 'return_ember', 2), (M + 'tar_pot', 4)],
-    'depths_island': [(GREAT, 6), (M + 'powder_pot', 4)],
-    'depths_works': [(GREAT, 5), (M + 'return_ember', 3), (M + 'rust_scrap', 6)],
-    'depths_causeway': [(GREAT, 5), (M + 'return_ember', 2)],
-    'depths_ledge': [(GREAT, 4), (M + 'powder_pot', 4), (M + 'tar_pot', 4)],
-    'depths_tear': [(GREAT, 12), (M + 'return_ember', 4)],
+    # the Sky Beneath (tools/gen_depths.py): what those who wound the clock left on their way down, and what has settled there since
+    'depths_brink': [(GREAT, 4), (M + 'return_ember', 3), (M + 'winder_cap', 1), (M + 'dusk_sliver', 2)],
+    'depths_water': [(GREAT, 5), (M + 'return_ember', 2), (M + 'tar_pot', 4), (M + 'winder_boots', 1), (M + 'dusk_sliver', 3)],
+    'depths_island': [(GREAT, 6), (M + 'powder_pot', 4), (M + 'still_hour', 1), (M + 'clock_brass', 3)],
+    'depths_works': [(GREAT, 5), (M + 'return_ember', 3), (M + 'rust_scrap', 6), (M + 'winder_coat', 1), (M + 'dial_shield', 1), (M + 'clock_brass', 4)],
+    'depths_causeway': [(GREAT, 5), (M + 'return_ember', 2), (M + 'winder_breeches', 1), (M + 'usher_nail', 1)],
+    'depths_ledge': [(GREAT, 4), (M + 'powder_pot', 4), (M + 'tar_pot', 4), (M + 'spare_second', 1), (M + 'dusk_sliver', 4)],
+    'depths_tear': [(GREAT, 12), (M + 'return_ember', 4), (M + 'dusk_ray', 1), (M + 'dusk_sliver', 4)],
 }
 for _name, _items in MAP_CHESTS.items():
     CHESTS['map/' + _name] = [pool(item(_id, count=(_n, _n)) if _n > 1 else item(_id)) for _id, _n in _items]
@@ -212,10 +212,10 @@ TAGS = {
     f'{MOD}/tags/item/repairs_scrap': [SCRAP],
     # where the buildings may stand: any land of the overworld (water and cliffs are ruled out by the structure itself)
     f'{MOD}/tags/worldgen/biome/has_structure': ['#minecraft:is_overworld'],
-    'minecraft/tags/item/head_armor': [M + n for n in ('prisoner_hood', 'guard_hat', 'rust_helm', 'chaplain_mitre', 'vigil_cowl', 'mason_cap', 'scale_hood', 'oilskin_souwester')],
-    'minecraft/tags/item/chest_armor': [M + n for n in ('prisoner_rags', 'guard_hauberk', 'rust_cuirass', 'chaplain_cassock', 'vigil_shift', 'mason_apron', 'scale_coat', 'oilskin_smock')],
-    'minecraft/tags/item/leg_armor': [M + n for n in ('prisoner_breeches', 'guard_leggings', 'rust_tassets', 'chaplain_skirt', 'vigil_skirt', 'mason_breeches', 'scale_leggings', 'oilskin_trousers')],
-    'minecraft/tags/item/foot_armor': [M + n for n in ('prisoner_wraps', 'guard_boots', 'rust_sabatons', 'chaplain_shoes', 'vigil_wraps', 'mason_boots', 'scale_waders', 'oilskin_boots')],
+    'minecraft/tags/item/head_armor': [M + n for n in ('prisoner_hood', 'guard_hat', 'rust_helm', 'chaplain_mitre', 'vigil_cowl', 'mason_cap', 'scale_hood', 'oilskin_souwester', 'reaper_hat', 'winder_cap', 'coming_mask')],
+    'minecraft/tags/item/chest_armor': [M + n for n in ('prisoner_rags', 'guard_hauberk', 'rust_cuirass', 'chaplain_cassock', 'vigil_shift', 'mason_apron', 'scale_coat', 'oilskin_smock', 'reaper_shirt', 'winder_coat')],
+    'minecraft/tags/item/leg_armor': [M + n for n in ('prisoner_breeches', 'guard_leggings', 'rust_tassets', 'chaplain_skirt', 'vigil_skirt', 'mason_breeches', 'scale_leggings', 'oilskin_trousers', 'reaper_breeches', 'winder_breeches')],
+    'minecraft/tags/item/foot_armor': [M + n for n in ('prisoner_wraps', 'guard_boots', 'rust_sabatons', 'chaplain_shoes', 'vigil_wraps', 'mason_boots', 'scale_waders', 'oilskin_boots', 'reaper_bast', 'winder_boots')],
 }
 
 

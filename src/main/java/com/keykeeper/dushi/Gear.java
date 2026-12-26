@@ -117,6 +117,7 @@ public final class Gear {
             for (ArmorSet set : ArmorSet.values()) {
                 suit(map, set.weight, set.piece(0), set.piece(1), set.piece(2), set.piece(3));
             }
+            map.put(Dushi.COMING_MASK.get(), 4.0F);
             armourWeights = map;
         }
         return armourWeights;
@@ -222,7 +223,15 @@ public final class Gear {
 
     /** The chaplain's vestments strengthen every spell; so does the stub of a candle from his cathedral. */
     public static float spellBonus(Player player) {
-        return (1.0F + ArmorSet.CHAPLAIN.bonus * worn(player, ArmorSet.CHAPLAIN)) * Charm.CANDLE_STUB.more(player);
+        return (1.0F + ArmorSet.CHAPLAIN.bonus * worn(player, ArmorSet.CHAPLAIN)) * Charm.CANDLE_STUB.more(player)
+                * (masked(player) ? 1.0F + MASK_SPELLS : 1.0F);
+    }
+
+    /** What the mask of the Coming adds to every spell; and no darkness stays on the eyes behind it (SoulMechanics). */
+    public static final float MASK_SPELLS = 0.15F;
+
+    public static boolean masked(Player player) {
+        return player.getItemBySlot(EquipmentSlot.HEAD).is(Dushi.COMING_MASK.get());
     }
 
     /** The guard's armour makes a blocked blow cheaper; so does a quarryman's wedge on a cord. */
@@ -237,6 +246,26 @@ public final class Gear {
 
     /** How hard a waker's board throws back whoever struck it. */
     public static final double BOARD_THROWS = 0.9;
+
+    /** The share of a blocked blow that comes back at whoever struck a crab's shell with their own hands. */
+    public static final float SHELL_PRICKS = 0.35F;
+    /** For so many ticks after it is raised a dial of the clock catches a blow for nothing. */
+    public static final int DIAL_MOMENT = 12;
+    /** The bob of the Bolt tolls: the share of its blow that everyone within {@link #TOLL_REACH} of the one struck feels. */
+    public static final float TOLL_SHARE = 0.35F;
+    public static final double TOLL_REACH = 3.0;
+    /** A tap of the bob, weaker than this, does not toll. */
+    public static final float TOLL_LEAST = 10.0F;
+
+    /** Whether a shield catches this blow for nothing: a thing thrown at a rudder's blade, or any blow at a dial just raised. */
+    public static boolean caughtFree(ItemStack shield, boolean thrown, int raisedFor) {
+        return shield != null && (thrown && shield.is(Dushi.RUDDER_SHIELD.get()) || raisedFor <= DIAL_MOMENT && shield.is(Dushi.DIAL_SHIELD.get()));
+    }
+
+    /** Ticks of a roll during which blows pass through: the burden decides, and a second counted twice adds a share. */
+    public static int safeTicks(Player player) {
+        return Math.round(burden(player).safeTicks * Charm.SPARE_SECOND.more(player));
+    }
 
     /** The share of a blast, or of rock coming down, that reaches somebody in a stonecutter's felt and leather. */
     public static float blastShare(Player player) {

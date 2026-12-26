@@ -253,6 +253,7 @@ public class GutEntity extends SoulsMob {
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean killedByPlayer) {
         super.dropCustomDeathLoot(level, source, killedByPlayer);
         this.leave(level, Dushi.GREAT_SOUL.get(), 1, 2);
+        this.leave(level, Dushi.DUSK_SLIVER.get(), 1, 3);
     }
 
     @Override

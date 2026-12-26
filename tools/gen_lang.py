@@ -35,6 +35,7 @@ for key, ru, en in (
         ('carver_buckler', 'Кулачный щит тёсчика', "Carver's Buckler"), ('scale_shield', 'Щит из чешуи', 'Scale Shield'),
         ('waker_board', 'Било будильщика', "Waker's Board"), ('kiln_door', 'Заслонка овина', 'Kiln Door'),
         ('millstone_shield', 'Жёрнов Пустомола', "The Hollow Miller's Stone"),
+        ('shell_shield', 'Щит из панциря', 'Shell Shield'), ('rudder_shield', 'Перо руля', 'Rudder Blade'), ('dial_shield', 'Циферблат', 'The Dial'),
         ('scholar_staff', 'Посох школяра', "Scholar's Staff"), ('prayer_beads', 'Чётки', 'Prayer Beads'),
         ('ember_glove', 'Тлеющая рукавица', 'Ember Glove'),
         ('soul_shard', 'Осколок души', 'Soul Shard'), ('heavy_soul_shard', 'Тяжёлый осколок души', 'Heavy Soul Shard'), ('mend', 'Исцеление', 'Mend'),
@@ -42,6 +43,8 @@ for key, ru, en in (
         ('soul_scatter', 'Россыпь душ', 'Soul Scatter'), ('root_snare', 'Корень из-под ног', 'Root from Underfoot'),
         ('marsh_fire', 'Болотный огонь', 'Marsh Fire'), ('hot_wax', 'Горячий воск', 'Hot Wax'),
         ('dry_wind', 'Суховей', 'Dry Wind'), ('sun_patch', 'Солнечное пятно', 'Patch of Sun'),
+        ('ninth_wave', 'Девятый вал', 'The Ninth Wave'), ('ebb', 'Отлив', 'Ebb'),
+        ('dusk_ray', 'Сумеречный луч', 'Ray of Dusk'), ('still_hour', 'Стоячий час', 'The Still Hour'),
         ('warmth_flask', 'Фляга тепла', 'Flask of Warmth'), ('flask_shard', 'Осколок фляги', 'Flask Shard'),
         ('nameless_soul', 'Душа безымянного', 'Soul of a Nameless One'), ('great_soul', 'Большая душа', 'Great Soul'),
         ('overseer_soul', 'Душа Надзирателя', 'Soul of the Overseer'), ('chaplain_soul', 'Душа Капеллана', 'Soul of the Chaplain'),
@@ -96,6 +99,11 @@ for key, ru, en in (
         ('bolt_soul', 'Душа Затвора', 'Soul of the Bolt'), ('coming_soul', 'Душа Грядущего', 'Soul of the Coming'),
         ('depths_key', 'Ключ от Нижней решётки', 'Key to the Lower Grate'),
         ('clock_key', 'Ключ часов', 'Key of the Clock'),
+        ('clock_brass', 'Часовая латунь', 'Brass of the Clock'), ('dusk_sliver', 'Осколок Исподнего неба', 'Sliver of the Sky Beneath'),
+        ('minute_hand', 'Минутная стрелка', 'Minute Hand'), ('usher_nail', 'Ноготь Провожатого', "Usher's Nail"), ('bolt_bob', 'Маятник Затвора', 'Bob of the Bolt'),
+        ('coming_mask', 'Лик Грядущего', 'Face of the Coming'),
+        ('winder_cap', 'Шапка часовщика', "Clock-Winder's Cap"), ('winder_coat', 'Кожан часовщика', "Clock-Winder's Coat"),
+        ('winder_breeches', 'Порты часовщика', "Clock-Winder's Breeches"), ('winder_boots', 'Сапоги часовщика', "Clock-Winder's Boots"),
         ('oilskin_souwester', 'Зюйдвестка', "Sou'wester"), ('oilskin_smock', 'Промасленная роба', 'Oilskin Smock'),
         ('oilskin_trousers', 'Промасленные порты', 'Oilskin Trousers'), ('oilskin_boots', 'Бахилы', 'Sea Boots'),
         ('tattered_cloth', 'Ветошь', 'Tattered Cloth'), ('rust_scrap', 'Ржавый лом', 'Rust Scrap')):
@@ -116,7 +124,8 @@ CHARMS = (('coffin_nail', 'Гробовой гвоздь', 'Coffin Nail', 'Мё�
            'Health comes back by itself: half a heart every %s s'),
           ('twin_ear', 'Двойной колос', 'Twin Ear', 'Глоток из фляги не тратится в %s%% случаев', 'A gulp of the flask is not spent %s%% of the time'),
           ('hanging_rope', 'Обрывок верёвки', "Hangman's Rope", 'Кому осталось меньше трети жизни, того бьёшь на %s%% сильнее',
-           'Whoever has less than a third of its life left is struck %s%% harder'))
+           'Whoever has less than a third of its life left is struck %s%% harder'),
+          ('spare_second', 'Лишняя секунда', 'The Spare Second', 'В перекате тебя не достать на %s%% дольше', 'A roll lets blows through for %s%% longer'))
 for key, ru, en, ru_d, en_d in CHARMS:
     t(f'item.{M}.{key}', ru, en)
     t(f'tooltip.{M}.charm.{key}', ru_d, en_d)
@@ -373,6 +382,7 @@ t(f'entity.{M}.thrown_wedge', 'Железный клин', 'Iron Wedge')
 t(f'entity.{M}.thrown_harpoon', 'Гарпун', 'Harpoon')
 t(f'entity.{M}.thrown_anchor', 'Якорь «Зари»', 'Anchor of the Daybreak')
 t(f'entity.{M}.gear', 'Шестерня', 'Clock Wheel')
+t(f'entity.{M}.wave', 'Девятый вал', 'The Ninth Wave')
 t(f'entity.{M}.tendril', 'Рука Грядущего', 'Arm of the Coming')
 t(f'entity.{M}.coming_face', 'Лик Грядущего', 'Face of the Coming')
 t(f'entity.{M}.colossus', 'Явившееся над морем', 'What Stood Up Out of the Sea')
@@ -388,6 +398,9 @@ t(f'tooltip.{M}.shield.light', 'Лёгкий: вдвое легче щита с�
 t(f'tooltip.{M}.shield.board', 'Отбрасывает того, кто по нему ударил', 'Throws back whoever strikes it')
 t(f'tooltip.{M}.shield.door', 'Поднятая, держит огонь: за ней не горят', 'Held up, it keeps fire off: nobody burns behind it')
 t(f'tooltip.{M}.shield.stone', 'Камень: держит любой удар и весит, как жёрнов', 'Stone: it holds any blow, and weighs what a millstone weighs')
+t(f'tooltip.{M}.shield.shell', 'Колется: треть удара достаётся тому, кто ударил', 'It pricks: a third of the blow goes back to whoever struck')
+t(f'tooltip.{M}.shield.rudder', 'Стрелы и всё, что бросают, вязнут в нём даром', 'Arrows and whatever is thrown stick in it at no cost')
+t(f'tooltip.{M}.shield.dial', 'Удар, пойманный в первый миг, не стоит сил', 'A blow caught in the first moment costs nothing')
 t(f'tooltip.{M}.catalyst.sorcery', 'Катализатор чародейства', 'Catalyst of sorcery')
 t(f'tooltip.{M}.catalyst.miracle', 'Катализатор чудес', 'Catalyst of miracles')
 t(f'tooltip.{M}.catalyst.pyromancy', 'Катализатор пиромантии', 'Catalyst of pyromancy')
@@ -414,6 +427,9 @@ t(f'tooltip.{M}.set.mason', 'Взрыв и падающий камень бью�
 t(f'tooltip.{M}.set.scale', 'Вода меньше держит ноги: −%s%% за вещь', 'Water holds the legs less: −%s%% per piece')
 t(f'tooltip.{M}.set.oilskin', 'Удар отбрасывает слабее: −%s%% за вещь', 'A blow throws you less far: −%s%% per piece')
 t(f'tooltip.{M}.set.reaper', 'Огонь жжёт слабее: −%s%% за вещь', 'Fire hurts less: −%s%% per piece')
+t(f'tooltip.{M}.set.winder', 'Оружие бьёт чаще: +%s%% за вещь', 'Weapons swing faster: +%s%% per piece')
+t(f'tooltip.{M}.bolt_bob', 'Гудит: рядом с тем, кого ударил, достаётся всем (%s%% удара)', 'It tolls: everyone beside the one struck feels %s%% of the blow')
+t(f'tooltip.{M}.coming_mask', 'Заклинания сильнее на %s%%; тьма не застит глаз', 'Spells are %s%% stronger; no darkness stays on the eyes')
 t(f'tooltip.{M}.great_candle', 'Горит: кого ударит, тот в огне %s с', 'It is alight: what it strikes burns for %s s')
 
 t(f'spell.{M}.soul_shard.desc', 'Быстрый сгусток бледного света', 'A quick bolt of pale light')
@@ -428,6 +444,10 @@ t(f'spell.{M}.marsh_fire.desc', 'Медленный огонёк: сам сво�
 t(f'spell.{M}.dry_wind.desc', 'Сухой ветер из ладони: бьёт слабо, зато отбрасывает и раздувает то, что горит', 'A dry wind from the palm: it hurts little, but it throws back what it meets and fans what burns')
 t(f'spell.{M}.sun_patch.desc', 'Пятно света там, куда смотришь: миг собирается и жжёт всех, кто в нём остался', 'A patch of light where you look: it gathers for a moment, and burns whoever is still in it')
 t(f'spell.{M}.hot_wax.desc', 'Струя воска из ладони: жжёт слабо, зато схватывается на ногах', 'A gush of wax from the palm: it burns little, but sets on the legs')
+t(f'spell.{M}.ninth_wave.desc', 'Волна бежит по земле от твоих ног: сбивает и отбрасывает всех на пути', 'A wave runs along the ground from your feet: it strikes and throws back all in its way')
+t(f'spell.{M}.ebb.desc', 'Вода уходит к тебе и тащит за собой всех, кто впереди; дальше они бредут', 'The water draws back to you and drags along whoever is ahead; after that they wade')
+t(f'spell.{M}.dusk_ray.desc', 'Луч на двадцать шагов: проходит сквозь всех, кто на нём стоит', 'A ray twenty paces long, through everyone who stands on it')
+t(f'spell.{M}.still_hour.desc', 'После короткой молитвы день останавливается: все вокруг едва ползут, а ты нет', 'After a short prayer the day stands still: everyone around barely crawls, and you do not')
 
 t(f'message.{M}.need_catalyst.sorcery', 'Нужен посох в другой руке', 'You need a staff in the other hand')
 t(f'message.{M}.need_catalyst.miracle', 'Нужны чётки в другой руке', 'You need prayer beads in the other hand')

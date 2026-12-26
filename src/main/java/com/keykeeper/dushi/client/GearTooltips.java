@@ -63,6 +63,12 @@ public final class GearTooltips {
         if (stack.is(com.keykeeper.dushi.Dushi.WARDEN_POLE.get())) {
             lines.add(Component.translatable("tooltip.unfading_dawn.great_candle", Math.round(Gear.POLE_BURNS)).withStyle(ChatFormatting.DARK_AQUA));
         }
+        if (stack.is(com.keykeeper.dushi.Dushi.BOLT_BOB.get())) {
+            lines.add(Component.translatable("tooltip.unfading_dawn.bolt_bob", Math.round(Gear.TOLL_SHARE * 100.0F)).withStyle(ChatFormatting.DARK_AQUA));
+        }
+        if (stack.is(com.keykeeper.dushi.Dushi.COMING_MASK.get())) {
+            lines.add(Component.translatable("tooltip.unfading_dawn.coming_mask", Math.round(Gear.MASK_SPELLS * 100.0F)).withStyle(ChatFormatting.DARK_AQUA));
+        }
         if (Gear.isBow(stack)) {
             lines.add(Component.translatable("tooltip.unfading_dawn.bow", WeaponItem.grade(Gear.BOW_SCALING)).withStyle(ChatFormatting.GRAY));
             if (player != null) {

@@ -40,7 +40,15 @@ public enum Spell {
     /** The Stubble's: a dry wind out of the palm. It hurts little; it throws back what it meets, and fans whatever is alight. */
     DRY_WIND("dry_wind", SpellSchool.PYROMANCY, 14, 14.0F, 24, 0),
     /** The Stubble's: a patch of its sun on the ground where the caster looks - a second to gather, and then it burns. */
-    SUN_PATCH("sun_patch", SpellSchool.PYROMANCY, 10, 14.0F, 30, 0);
+    SUN_PATCH("sun_patch", SpellSchool.PYROMANCY, 10, 14.0F, 30, 0),
+    /** The Wharf's: a wave gets up at the caster's feet and runs away along the ground, over everybody in its way. */
+    NINTH_WAVE("ninth_wave", SpellSchool.SORCERY, 10, 16.0F, 30, 0),
+    /** The Wharf's: the tide that never went out goes out: everything before the caster is dragged to them, and wades. */
+    EBB("ebb", SpellSchool.MIRACLE, 12, 12.0F, 26, 0),
+    /** The Sky Beneath's: a ray of the Coming's own light, through everybody on the line of it. */
+    DUSK_RAY("dusk_ray", SpellSchool.SORCERY, 10, 18.0F, 28, 0),
+    /** The Sky Beneath's: for the space of a breath the day is stopped again, for everyone near but the caster. */
+    STILL_HOUR("still_hour", SpellSchool.MIRACLE, 4, 18.0F, 40, 16);
 
     /** How far the flare reaches, measured to the nearest of its prey, not to the middle of it. */
     public static final double FLARE_REACH = 3.5;
@@ -48,6 +56,11 @@ public enum Spell {
     public static final double WIND_REACH = 6.0;
     /** How far off the sun can be called down. */
     public static final double SUN_RANGE = 16.0;
+    public static final double EBB_REACH = 9.0;
+    public static final double RAY_REACH = 20.0;
+    public static final double STILL_RADIUS = 7.0;
+    /** How long the day stands still for whoever is near, in ticks. */
+    public static final int STILL_FOR = 90;
     /** How far off somebody can be picked out for a root. */
     public static final double SNARE_RANGE = 14.0;
     public static final int SNARE_WARNING = 12;
@@ -186,6 +199,73 @@ public enum Spell {
                 } else {
                     sound(level, caster, "item.spell.fizzle", 1.0F, 1.0F);
                 }
+            }
+            case NINTH_WAVE -> com.keykeeper.dushi.entity.WaveEntity.run(level, caster, look, 14.0F * power);
+            case EBB -> {
+                DamageSource source = caster.damageSources().indirectMagic(caster, caster);
+                for (LivingEntity target : inJet(level, caster, EBB_REACH)) {
+                    lick(target);
+                    target.hurtServer(level, source, 6.0F * power);
+                    if (target.distanceToSqr(caster) > 4.0) {                  // (whoever is at arm's length already is not thrown through the caster)
+                        target.knockback(1.5, target.getX() - caster.getX(), target.getZ() - caster.getZ(), source, 3.0F);
+                    }
+                    target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 1, false, true, true), caster);
+                }
+                Vec3 along = new Vec3(look.x, 0.0, look.z);
+                along = along.lengthSqr() < 1.0E-4 ? new Vec3(0.0, 0.0, 1.0) : along.normalize();
+                for (int i = 1; i <= 14; i++) {
+                    // the water comes back along the ground, towards the caster (a count of none: the numbers after it are a speed)
+                    Vec3 at = caster.position().add(along.scale(0.6 * i));
+                    for (int side = -1; side <= 1; side++) {
+                        double off = side * 0.13 * i;
+                        level.sendParticles(ParticleTypes.CLOUD, at.x - along.z * off, at.y + 0.25, at.z + along.x * off, 0, -along.x, 0.0, -along.z, 0.35);
+                        level.sendParticles(ParticleTypes.SPLASH, at.x - along.z * off, at.y + 0.2, at.z + along.x * off, 5, 0.25, 0.05, 0.25, 0.0);
+                    }
+                }
+                sound(level, caster, "player.undertow", 1.0F, 1.3F);
+            }
+            case DUSK_RAY -> {
+                Vec3 end = eye.add(look.scale(RAY_REACH));
+                net.minecraft.world.phys.HitResult wall = level.clip(new net.minecraft.world.level.ClipContext(eye, end,
+                        net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, caster));
+                if (wall.getType() != net.minecraft.world.phys.HitResult.Type.MISS) {
+                    end = wall.getLocation();
+                }
+                DamageSource source = caster.damageSources().indirectMagic(caster, caster);
+                Vec3 to = end;
+                for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(eye, end).inflate(1.0),
+                        e -> e != caster && e.isAlive() && !(e instanceof ArmorStand) && !(e instanceof Player other && !caster.canHarmPlayer(other))
+                                && (e.getBoundingBox().inflate(0.35).contains(eye) || e.getBoundingBox().inflate(0.35).clip(eye, to).isPresent()))) {
+                    target.hurtServer(level, source, 15.0F * power);
+                }
+                // it starts at the caster's hand, not between their eyes
+                Vec3 hand = eye.add(look.scale(0.8)).add(-look.z * 0.3, -0.35, look.x * 0.3);
+                com.keykeeper.dushi.entity.SunShaftEntity.ray(level, end, hand, 0.3F, 1, 3, 12, com.keykeeper.dushi.entity.SunShaftEntity.DUSK);
+                level.sendParticles(ParticleTypes.END_ROD, end.x, end.y, end.z, 10, 0.15, 0.15, 0.15, 0.06);
+                sound(level, caster, "entity.coming.gaze", 0.8F, 1.7F);
+            }
+            case STILL_HOUR -> {
+                for (LivingEntity target : nearby(level, caster, STILL_RADIUS)) {
+                    // a lord is of the clock's own making, or older than it: it only drags its feet
+                    boolean lord = target instanceof com.keykeeper.dushi.entity.SoulsMob dead && dead.isBoss();
+                    target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, STILL_FOR, lord ? 1 : 5, false, true, true), caster);
+                    level.sendParticles(ParticleTypes.WAX_OFF, target.getX(), target.getY() + target.getBbHeight() * 0.6, target.getZ(), 8, 0.4, 0.5, 0.4, 0.0);
+                }
+                // a dial on the ground: twelve marks, and the two hands at the hour the day was stopped at
+                for (int hour = 0; hour < 12; hour++) {
+                    double angle = hour * Math.PI / 6.0;
+                    for (int i = 0; i < (hour % 3 == 0 ? 4 : 2); i++) {
+                        double r = STILL_RADIUS - 0.35 * i;
+                        level.sendParticles(ParticleTypes.END_ROD, caster.getX() + Math.cos(angle) * r, caster.getY() + 0.15, caster.getZ() + Math.sin(angle) * r, 1, 0.0, 0.0, 0.0, 0.0);
+                    }
+                }
+                for (double r = 0.8; r < STILL_RADIUS - 1.5; r += 0.4) {
+                    level.sendParticles(ParticleTypes.END_ROD, caster.getX() + r, caster.getY() + 0.15, caster.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
+                    if (r < STILL_RADIUS - 3.5) {
+                        level.sendParticles(ParticleTypes.END_ROD, caster.getX() + r * 0.5, caster.getY() + 0.15, caster.getZ() + r * 0.87, 1, 0.0, 0.0, 0.0, 0.0);
+                    }
+                }
+                sound(level, caster, "entity.bolt.toll", 0.8F, 1.3F);
             }
         }
     }

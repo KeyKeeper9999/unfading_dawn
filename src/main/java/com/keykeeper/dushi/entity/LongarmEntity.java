@@ -181,6 +181,7 @@ public class LongarmEntity extends SoulsMob {
         super.dropCustomDeathLoot(level, source, killedByPlayer);
         this.leaveMaybe(level, Dushi.NAMELESS_SOUL.get(), 0.3F);
         this.leaveMaybe(level, Dushi.GREAT_SOUL.get(), 0.08F);
+        this.leaveMaybe(level, Dushi.DUSK_SLIVER.get(), 0.3F);
     }
 
     @Override

@@ -65,6 +65,8 @@ public final class SoulMechanics {
     private static final Identifier OVERBURDENED = Dushi.id("overburdened");
     /** One for every number of pieces of the scale coat that can be worn: at most one of them is on a player. */
     private static final Identifier[] WADING = {Dushi.id("wading_1"), Dushi.id("wading_2"), Dushi.id("wading_3"), Dushi.id("wading_4")};
+    /** One modifier for every number of pieces of a clock-winder's coat worn. */
+    private static final Identifier[] WINDING = {Dushi.id("winding_1"), Dushi.id("winding_2"), Dushi.id("winding_3"), Dushi.id("winding_4")};
 
     private SoulMechanics() {}
 
@@ -308,6 +310,10 @@ public final class SoulMechanics {
             if (player.tickCount % 10 == 0) {
                 weighDown(serverPlayer);
                 wade(serverPlayer);
+                wind(serverPlayer);
+                if (Gear.masked(player)) {
+                    player.removeEffect(net.minecraft.world.effect.MobEffects.DARKNESS);
+                }
             }
             ground(serverPlayer, soul);
             undertow(serverPlayer, soul);
@@ -490,6 +496,39 @@ public final class SoulMechanics {
         }
     }
 
+    /** The coat of those who wound the clock: with every piece worn, a swing comes round sooner. */
+    static void wind(ServerPlayer player) {
+        AttributeInstance speed = player.getAttribute(Attributes.ATTACK_SPEED);
+        if (speed == null) {
+            return;
+        }
+        int worn = plays(player) ? Gear.worn(player, ArmorSet.WINDER) : 0;
+        for (int pieces = 1; pieces <= WINDING.length; pieces++) {
+            Identifier id = WINDING[pieces - 1];
+            if ((pieces == worn) != speed.hasModifier(id)) {
+                speed.removeModifier(id);
+                if (pieces == worn) {
+                    speed.addTransientModifier(new AttributeModifier(id, ArmorSet.WINDER.bonus * pieces, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+                }
+            }
+        }
+    }
+
+    /** The bob of the Bolt has struck {@code victim}: it tolls, and the dead who stand close by feel a share of it. */
+    static void toll(ServerLevel level, Player striker, LivingEntity victim, float amount) {
+        for (LivingEntity near : level.getEntitiesOfClass(LivingEntity.class, victim.getBoundingBox().inflate(Gear.TOLL_REACH),
+                e -> e != victim && e != striker && e.isAlive() && e instanceof Enemy)) {
+            near.hurtServer(level, level.damageSources().indirectMagic(striker, striker), amount * Gear.TOLL_SHARE);
+            near.knockback(0.5, striker.getX() - near.getX(), striker.getZ() - near.getZ(), level.damageSources().indirectMagic(striker, striker), 1.0F);
+        }
+        for (int i = 0; i < 20; i++) {
+            double angle = i * Math.PI / 10.0;
+            level.sendParticles(ParticleTypes.WAX_ON, victim.getX() + Math.cos(angle) * Gear.TOLL_REACH * 0.8, victim.getY() + 0.3,
+                    victim.getZ() + Math.sin(angle) * Gear.TOLL_REACH * 0.8, 1, 0.1, 0.1, 0.1, 0.0);
+        }
+        level.playSound(null, victim.getX(), victim.getY(), victim.getZ(), Dushi.sound("entity.bolt.strike"), SoundSource.PLAYERS, 0.7F, 1.4F);
+    }
+
     /** Every swing at something costs stamina; a swing without any is feeble. */
     @SubscribeEvent
     static void onAttack(AttackEntityEvent event) {
@@ -536,7 +575,7 @@ public final class SoulMechanics {
             event.setAmount(event.getAmount() * share);
         }
         // Rolling through a blow.
-        if (victim instanceof Player player && PlayerSoul.of(player).rollTicks > Net.ROLL_TICKS - Gear.burden(player).safeTicks
+        if (victim instanceof Player player && PlayerSoul.of(player).rollTicks > Net.ROLL_TICKS - Gear.safeTicks(player)
                 && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             event.setCanceled(true);
             return;
@@ -565,6 +604,10 @@ public final class SoulMechanics {
             if (attacker.getMainHandItem().is(Dushi.WARDEN_POLE.get()) && !victim.fireImmune()) {
                 victim.igniteForSeconds(Gear.POLE_BURNS);
                 com.keykeeper.dushi.entity.FlourCloudEntity.kindle(level, victim.position(), 1.0);
+            }
+            // The bob of the Bolt tolls; a tap of it does not.
+            if (attacker.getMainHandItem().is(Dushi.BOLT_BOB.get()) && amount >= Gear.TOLL_LEAST) {
+                toll(level, attacker, victim, amount);
             }
             event.setAmount(amount);
         } else if (event.getSource().getEntity() instanceof Player archer && event.getSource().getDirectEntity() instanceof AbstractArrow) {
@@ -597,7 +640,18 @@ public final class SoulMechanics {
         float stability = shield != null ? Math.max(0.0F, Gear.stability(shield)) : Gear.DEFAULT_STABILITY;
         PlayerSoul soul = PlayerSoul.of(player);
         float cost = Math.max(4.0F, event.getBlockedDamage() * 5.0F * (1.0F - stability) * Gear.blockCost(player));
-        boolean held = soul.spend(cost);
+        net.minecraft.world.entity.Entity struckBy = event.getDamageSource().getDirectEntity();
+        boolean thrown = event.getDamageSource().is(DamageTypeTags.IS_PROJECTILE) || struckBy instanceof net.minecraft.world.entity.projectile.Projectile;
+        boolean free = Gear.caughtFree(shield, thrown, player.getTicksUsingItem());
+        boolean held = free || soul.spend(cost);
+        if (free && shield.is(Dushi.DIAL_SHIELD.get())) {
+            player.level().playSound(null, player.getX(), player.getY(), player.getZ(), Dushi.sound("entity.bolt.tock"), SoundSource.PLAYERS, 0.8F, 1.6F);
+        }
+        // A crab's shell is as sharp as it was on the crab.
+        if (held && shield != null && shield.is(Dushi.SHELL_SHIELD.get()) && !thrown && struckBy instanceof LivingEntity pricked && pricked != player
+                && pricked.distanceToSqr(player) < 25.0) {
+            pricked.hurtServer(player.level(), player.damageSources().thorns(player), event.getBlockedDamage() * Gear.SHELL_PRICKS);
+        }
         player.syncData(Dushi.PLAYER_SOUL);
         // A waker's board answers a blow: whoever struck it is thrown back.
         if (held && shield != null && shield.is(Dushi.WAKER_BOARD.get()) && event.getDamageSource().getDirectEntity() instanceof LivingEntity striker

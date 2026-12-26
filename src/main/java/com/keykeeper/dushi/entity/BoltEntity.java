@@ -731,6 +731,7 @@ public class BoltEntity extends SoulsMob {
         this.spawnAtLocation(level, new ItemStack(Dushi.BOLT_SOUL.get()));
         this.spawnAtLocation(level, new ItemStack(Dushi.FLASK_SHARD.get()));
         this.leave(level, Dushi.GREAT_SOUL.get(), 2, 3);
+        this.leave(level, Dushi.CLOCK_BRASS.get(), 4, 6);
     }
 
     @Override

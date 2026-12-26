@@ -22,7 +22,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
- * The nine suits of armour of the mod. Besides protection every suit has a weight (see {@link Gear}) and a small gift of its
+ * The ten suits of armour of the mod. Besides protection every suit has a weight (see {@link Gear}) and a small gift of its
  * own that grows with every piece worn.
  */
 public enum ArmorSet {
@@ -66,7 +66,13 @@ public enum ArmorSet {
      * to whoever wears them.
      */
     REAPER("reaper", new String[] {"reaper_hat", "reaper_shirt", "reaper_breeches", "reaper_bast"}, 9.0F, 0.12F,
-            12, new int[] {2, 4, 3, 2}, 0.0F, 0.0F, SoundEvents.ARMOR_EQUIP_LEATHER, "repairs_cloth", Rarity.UNCOMMON);
+            12, new int[] {2, 4, 3, 2}, 0.0F, 0.0F, SoundEvents.ARMOR_EQUIP_LEATHER, "repairs_cloth", Rarity.UNCOMMON),
+    /**
+     * The coat of those who wound the clock under the hill - dark leather, brass at the seams, a cap with a glass over one eye:
+     * a little better than mail and no heavier; whoever wears it keeps a quicker time, and every swing comes round sooner.
+     */
+    WINDER("winder", new String[] {"winder_cap", "winder_coat", "winder_breeches", "winder_boots"}, 25.0F, 0.04F,
+            16, new int[] {2, 6, 5, 2}, 0.0F, 0.0F, SoundEvents.ARMOR_EQUIP_LEATHER, "repairs_cloth", Rarity.RARE);
 
     public static final EquipmentSlot[] SLOTS = {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
     private static final ArmorType[] TYPES = {ArmorType.HELMET, ArmorType.CHESTPLATE, ArmorType.LEGGINGS, ArmorType.BOOTS};
