@@ -193,9 +193,19 @@ What was set (amber and brass on them: the Founder's):
 - Learnt: a thing that stands in a wall must not turn with the mob's yaw - everything of it that is in the wall
   swings out of it. Fix the yaw and turn a part.
 
-Left for later: the gear of the place (weapons, a shield, a spell, a charm, armour; the mask from the Coming's soul),
-anyone to talk to, the mechanism on the ledge beyond the Tear and the tower it raises. The souls of the two lords
-have no recipes yet.
+Left for later: anyone to talk to.
+
+## Its things (2026-12-26)
+
+- `clock_brass` (the clockhands, the Bolt) and `dusk_sliver` (all the others, the Coming). `minute_hand`, `usher_nail` (a dagger),
+  `bolt_bob` (of the Bolt's soul, two hands: a full blow tolls - `SoulMechanics.toll`, `Gear.TOLL_SHARE` of it to the enemies beside).
+- `dial_shield`: a blow caught within `Gear.DIAL_MOMENT` ticks of raising it costs no stamina (`Gear.caughtFree`).
+- The clock-winders' coat (`ArmorSet.WINDER`): attack speed, 4% a piece (`SoulMechanics.wind`, a modifier like `wade`'s).
+- `coming_mask` (of the Coming's soul, `tools/gen_mask.py`): an equippable without an asset, so the game draws the item's own box
+  model on the head by its `head` display. Spells are stronger (`Gear.MASK_SPELLS`), and darkness is taken off the wearer.
+- Spells: `DUSK_RAY` (a line through everybody up to a wall, drawn as `SunShaftEntity.ray`), `STILL_HOUR` (heavy slowness round the
+  caster; a lord only drags its feet). The charm `spare_second`: more safe ticks in a roll (`Gear.safeTicks`).
+- Tested by `WorldTest.lateGear`.
 
 ## The hall of the clock (2026-10-18)
 

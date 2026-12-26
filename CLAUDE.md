@@ -157,12 +157,12 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
 - `MapBuilder` (build only) and `client/MapSelfTest` (build only) - see "The map".
 - `Gear` - what the rules know about any piece of gear, the game's own included: stamina cost, scaling and backstab of
   a weapon (by item tag for vanilla ones), stability of a shield, weight of everything worn or held, and the burden that
-  follows from the weight (it decides the roll). `ArmorSet` - the mod's nine suits (the last a reaper's harvest clothes) and the gift of each (the prisoner's,
+  follows from the weight (it decides the roll). `ArmorSet` - the mod's ten suits (the last the coat of those who wound the clock) and the gift of each (the prisoner's,
   the guard's, the rusted plate, the chaplain's, the linen of the Unsleeping, a stonecutter's felt and leather, the
   Mire's coat of scales, a seaman's oilskins). A gift is a function of `Gear` asked where the thing happens (`staminaRegen`,
   `blockCost`, `drowse`, `blastShare`, `wading`, `fireShare`, `thrown`: how far a blow throws - asked by `SoulsMob.shove` and by both
   of its hits); a blow that must be known for what it is says so while it lands (`SoulsMob.rockfall`).
-- `Charm` + `item/CharmItem` - the charms: thirteen small things, one or two to a place, one worn at a time (`PlayerSoul.charm`,
+- `Charm` + `item/CharmItem` - the charms: fourteen small things, one or two to a place, one worn at a time (`PlayerSoul.charm`,
   kept through death). A charm is put on by using it and the one worn before comes back into the hand; it is taken off at
   a hearth (`HearthScreen`) and shown beside the flask (`SoulsHud`). What each gives is asked of the enum where the thing
   happens (`Charm.X.more(player)`, `.less(player)`, `.on(player)`). A new charm is an entry there, an icon, its two texts
@@ -177,7 +177,7 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
 - Shields are `item/GuardShieldItem` (`Dushi.shield`): how much of a blow they take, how much of it costs no stamina, and,
   for those that are more than their numbers, a weight of their own and a trait - the carver's buckler does not slow the
   return of stamina while it is up (`Gear.tiresTheArm`), the scale shield weighs half of what its stability would make
-  it, a waker's board throws back whoever struck it (`SoulMechanics.onShieldBlock`).
+  it, a waker's board throws back whoever struck it (`SoulMechanics.onShieldBlock`), a shell pricks, a rudder's blade and a dial catch some blows free (`Gear.caughtFree`).
 - `block/MobMarkBlock` + `MobMarkBlockEntity` - a ring of ash where a mob of a building rises: when a player comes near,
   and again after any rest at a hearth or death within 96 blocks. A slain boss stays slain; a living one goes back and heals.
   A mark has a `tier` (0-3): the same mob with more health, harder blows and more souls (`SoulsMob.TIER_*`), so that a
@@ -226,7 +226,7 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
     source with "right" turned to "left" in the name: a part whose parent is named otherwise (`leg_r1`, `wing_r`) must be
     given its `parent=`, or the left shin hangs from the right leg - which the preview shows only if one looks, and the
     game refuses outright;
-  - `gen_items.py` (icons), `gen_shields.py` and `gen_blocks.py` (box models), `gen_sounds.py`, `gen_lang.py` (all texts);
+  - `gen_items.py` (icons), `gen_mask.py` (the mask of the Coming, worn as a box model), `gen_shields.py` and `gen_blocks.py` (box models), `gen_sounds.py`, `gen_lang.py` (all texts);
   - `gen_armor.py` - worn textures (64x32, the game's armour layout), icons and equipment definitions of the suits;
   - `gen_structures.py` - the buildings, block by block, with top-down and isometric previews; bars, fences and walls
     are written already joined to their neighbours, because nothing joins them during world generation;

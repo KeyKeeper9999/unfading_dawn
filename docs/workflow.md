@@ -59,4 +59,4 @@ Limits go on what is read and written, not on time spent waiting. One long chat 
 - Report: what was done, what was checked and with what, what was not checked. The author cannot be played for: the feel of combat,
   sound by ear and balance in practice are always "not checked".
 - The author likes options and details thought out for him. Big forks (a new place, a new mechanic): propose a list first.
-- Where to go next is in `docs/story.md` (now: the items of the Sky Beneath, the Wharf shields and spells, the barred ways), not here.
+- Where to go next is in `docs/story.md` (now: the barred ways), not here.

@@ -44,3 +44,10 @@ Part of the map "Вышний Острог". What is common to the whole map is 
   living lord: it does not follow anybody onto the Daybreak or into the shoal.
 - The Helmsman's cast anchor is drawn as the anchor itself (`AnchorRenderer`, `tools/gen_anchor.py`: the anchor of his
   hand, its crown leading the way it flies, turning slowly over its shank).
+
+## Its shields and spells (2026-12-26)
+
+- `shell_shield`: a third of a blow blocked goes back to whoever struck by hand (`Gear.SHELL_PRICKS`). `rudder_shield`: what is
+  thrown or shot costs no stamina to block (`Gear.caughtFree`).
+- `NINTH_WAVE` (`WaveEntity`: runs along the ground, strikes each in its way once, breaks on what it cannot climb; summoned by hand
+  it stands and strikes nobody) and `EBB` (a jet that drags towards the caster and slows).
