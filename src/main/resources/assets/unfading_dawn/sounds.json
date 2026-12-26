@@ -30,7 +30,8 @@
   "entity.rust_knight.hurt": {
     "subtitle": "subtitles.unfading_dawn.entity.rust_knight.hurt",
     "sounds": [
-      "unfading_dawn:rust_knight/hurt"
+      "unfading_dawn:rust_knight/hurt1",
+      "unfading_dawn:rust_knight/hurt2"
     ]
   },
   "entity.rust_knight.death": {
@@ -80,13 +81,15 @@
   "entity.overseer.swing": {
     "subtitle": "subtitles.unfading_dawn.entity.overseer.swing",
     "sounds": [
-      "unfading_dawn:overseer/swing"
+      "unfading_dawn:overseer/swing1",
+      "unfading_dawn:overseer/swing2"
     ]
   },
   "entity.overseer.chain": {
     "subtitle": "subtitles.unfading_dawn.entity.overseer.chain",
     "sounds": [
-      "unfading_dawn:overseer/chain"
+      "unfading_dawn:overseer/chain1",
+      "unfading_dawn:overseer/chain2"
     ]
   },
   "entity.chaplain.ambient": {
@@ -310,13 +313,15 @@
   "entity.taskmaster.maul": {
     "subtitle": "subtitles.unfading_dawn.entity.taskmaster.maul",
     "sounds": [
-      "unfading_dawn:taskmaster/maul"
+      "unfading_dawn:taskmaster/maul1",
+      "unfading_dawn:taskmaster/maul2"
     ]
   },
   "entity.taskmaster.wedge": {
     "subtitle": "subtitles.unfading_dawn.entity.taskmaster.wedge",
     "sounds": [
-      "unfading_dawn:taskmaster/wedge"
+      "unfading_dawn:taskmaster/wedge1",
+      "unfading_dawn:taskmaster/wedge2"
     ]
   },
   "entity.taskmaster.crack": {
@@ -730,7 +735,8 @@
   "entity.shatun.swipe": {
     "subtitle": "subtitles.unfading_dawn.entity.shatun.swipe",
     "sounds": [
-      "unfading_dawn:shatun/swipe"
+      "unfading_dawn:shatun/swipe1",
+      "unfading_dawn:shatun/swipe2"
     ]
   },
   "entity.shatun.slam": {
@@ -779,7 +785,8 @@
   "entity.elder.sweep": {
     "subtitle": "subtitles.unfading_dawn.entity.elder.sweep",
     "sounds": [
-      "unfading_dawn:elder/sweep"
+      "unfading_dawn:elder/sweep1",
+      "unfading_dawn:elder/sweep2"
     ]
   },
   "entity.elder.chant": {
@@ -841,7 +848,8 @@
   "entity.sailor.hook": {
     "subtitle": "subtitles.unfading_dawn.entity.sailor.hook",
     "sounds": [
-      "unfading_dawn:sailor/hook"
+      "unfading_dawn:sailor/hook1",
+      "unfading_dawn:sailor/hook2"
     ]
   },
   "entity.sailor.throw": {
@@ -853,13 +861,15 @@
   "entity.sailor.oar": {
     "subtitle": "subtitles.unfading_dawn.entity.sailor.oar",
     "sounds": [
-      "unfading_dawn:sailor/oar"
+      "unfading_dawn:sailor/oar1",
+      "unfading_dawn:sailor/oar2"
     ]
   },
   "entity.harpoon.hit": {
     "subtitle": "subtitles.unfading_dawn.entity.harpoon.hit",
     "sounds": [
-      "unfading_dawn:harpoon/hit"
+      "unfading_dawn:harpoon/hit1",
+      "unfading_dawn:harpoon/hit2"
     ]
   },
   "entity.pilot.whirl": {
@@ -953,7 +963,8 @@
   "entity.helmsman.swing": {
     "subtitle": "subtitles.unfading_dawn.entity.helmsman.swing",
     "sounds": [
-      "unfading_dawn:helmsman/swing"
+      "unfading_dawn:helmsman/swing1",
+      "unfading_dawn:helmsman/swing2"
     ]
   },
   "entity.helmsman.anchor": {
@@ -1089,13 +1100,15 @@
   "entity.fieldhand.sickle": {
     "subtitle": "subtitles.unfading_dawn.entity.fieldhand.sickle",
     "sounds": [
-      "unfading_dawn:fieldhand/sickle"
+      "unfading_dawn:fieldhand/sickle1",
+      "unfading_dawn:fieldhand/sickle2"
     ]
   },
   "entity.fieldhand.scythe": {
     "subtitle": "subtitles.unfading_dawn.entity.fieldhand.scythe",
     "sounds": [
-      "unfading_dawn:fieldhand/scythe"
+      "unfading_dawn:fieldhand/scythe1",
+      "unfading_dawn:fieldhand/scythe2"
     ]
   },
   "entity.fieldhand.sack": {
@@ -1157,7 +1170,8 @@
   "entity.scarecrow.spin": {
     "subtitle": "subtitles.unfading_dawn.entity.scarecrow.spin",
     "sounds": [
-      "unfading_dawn:scarecrow/spin"
+      "unfading_dawn:scarecrow/spin1",
+      "unfading_dawn:scarecrow/spin2"
     ]
   },
   "entity.stook.rustle": {
@@ -1244,7 +1258,8 @@
   "entity.warden.sweep": {
     "subtitle": "subtitles.unfading_dawn.entity.warden.sweep",
     "sounds": [
-      "unfading_dawn:warden/sweep"
+      "unfading_dawn:warden/sweep1",
+      "unfading_dawn:warden/sweep2"
     ]
   },
   "entity.warden.slam": {
@@ -1299,7 +1314,8 @@
   "entity.miller.swing": {
     "subtitle": "subtitles.unfading_dawn.entity.miller.swing",
     "sounds": [
-      "unfading_dawn:miller/swing"
+      "unfading_dawn:miller/swing1",
+      "unfading_dawn:miller/swing2"
     ]
   },
   "entity.miller.slam": {
@@ -1615,13 +1631,15 @@
   "entity.clockhand.stab": {
     "subtitle": "subtitles.unfading_dawn.entity.clockhand.stab",
     "sounds": [
-      "unfading_dawn:clockhand/stab"
+      "unfading_dawn:clockhand/stab1",
+      "unfading_dawn:clockhand/stab2"
     ]
   },
   "entity.clockhand.sweep": {
     "subtitle": "subtitles.unfading_dawn.entity.clockhand.sweep",
     "sounds": [
-      "unfading_dawn:clockhand/sweep"
+      "unfading_dawn:clockhand/sweep1",
+      "unfading_dawn:clockhand/sweep2"
     ]
   },
   "entity.clockhand.wind": {
@@ -1659,7 +1677,8 @@
   "entity.bolt.strike": {
     "subtitle": "subtitles.unfading_dawn.entity.bolt.strike",
     "sounds": [
-      "unfading_dawn:bolt/strike"
+      "unfading_dawn:bolt/strike1",
+      "unfading_dawn:bolt/strike2"
     ]
   },
   "entity.bolt.toll": {
@@ -1702,7 +1721,8 @@
   "entity.bolt.sweep": {
     "subtitle": "subtitles.unfading_dawn.entity.bolt.sweep",
     "sounds": [
-      "unfading_dawn:bolt/sweep"
+      "unfading_dawn:bolt/sweep1",
+      "unfading_dawn:bolt/sweep2"
     ]
   },
   "entity.bolt.land": {
@@ -2073,19 +2093,27 @@
   "player.backstab": {
     "subtitle": "subtitles.unfading_dawn.player.backstab",
     "sounds": [
-      "unfading_dawn:player/backstab"
+      "unfading_dawn:player/backstab1",
+      "unfading_dawn:player/backstab2",
+      "unfading_dawn:player/backstab3"
     ]
   },
   "player.guard_break": {
     "subtitle": "subtitles.unfading_dawn.player.guard_break",
     "sounds": [
-      "unfading_dawn:player/guard_break"
+      "unfading_dawn:player/guard_break1",
+      "unfading_dawn:player/guard_break2",
+      "unfading_dawn:player/guard_break3"
     ]
   },
   "player.weapon_swing_heavy": {
     "subtitle": "subtitles.unfading_dawn.player.weapon_swing_heavy",
     "sounds": [
-      "unfading_dawn:player/weapon_swing_heavy"
+      "unfading_dawn:player/weapon_swing_heavy1",
+      "unfading_dawn:player/weapon_swing_heavy2",
+      "unfading_dawn:player/weapon_swing_heavy3",
+      "unfading_dawn:player/weapon_swing_heavy4",
+      "unfading_dawn:player/weapon_swing_heavy5"
     ]
   },
   "music.boss": {
