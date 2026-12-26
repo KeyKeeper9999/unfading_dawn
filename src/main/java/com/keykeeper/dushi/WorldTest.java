@@ -384,7 +384,7 @@ final class WorldTest {
                     ok &= first.contains(i) || !Net.Buy.apply(player, folk.getId(), i);
                 }
                 clock.slain.addAll(List.of("gravedigger", "overseer", "chaplain", "taskmaster", "stone_eater", "wallower", "weeping_mother", "shatun",
-                        "elder", "helmsman"));
+                        "elder", "helmsman", "capsized"));
                 for (int i = 0; i < wares.size(); i++) {
                     player.getInventory().clearContent();
                     int purse = soul.souls;
