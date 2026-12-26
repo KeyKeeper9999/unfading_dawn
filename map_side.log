@@ -1,0 +1,30 @@
+/home/runner/work/_temp/ws2
+CLAUDE.md
+apt.log
+build.gradle
+build.log
+client.log
+docs
+gradle
+gradle.properties
+gradlew
+gradlew.bat
+map
+map_side.log
+server.log
+settings.gradle
+src
+times.log
+tools
+-rw-r--r-- 1 runner runner 11338179 Dec 26 15:15 High_Stockade.zip
+
+run/High_Stockade:
+total 40
+drwxr-xr-x 5 runner runner 4096 Dec 26 15:15 .
+drwxr-xr-x 8 runner runner 4096 Dec 26 15:14 ..
+drwxr-xr-x 3 runner runner 4096 Dec 26 15:14 data
+drwxr-xr-x 2 runner runner 4096 Dec 26 15:14 datapacks
+drwxr-xr-x 3 runner runner 4096 Dec 26 15:14 dimensions
+-rw-r--r-- 1 runner runner 5986 Dec 26 15:15 icon.png
+-rw------- 1 runner runner  561 Dec 26 15:15 level.dat
+-rw-r--r-- 1 runner runner 5739 Dec 26 15:15 readme.txt

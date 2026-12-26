@@ -1,0 +1,110 @@
+commit 25006e09655a610dfc2317b5cbba97e7221011b0
+switches: client map mapshots
+RESULT: LOOK (2)
+  - server: 1 suspicious test lines
+  - server: what the checks say changed (see the end)
+
+== BUILD
+ok, unfading_dawn.jar 12971 KB
+
+== SERVER
+193 test lines
+reached its end: yes
+spawned 66 of 66 mobs
+spawn eggs: 67, weapons: 42, shields: 12, spells: 16, sounds: 334
+mobs fought: 66; dead after the fight: withered_prisoner, withered_guard, withered_archer, withered_acolyte, withered_townsman, withered_butcher, withered_watchman, withered_digger, withered_barrowman, withered_sapper, withered_drowned, rust_knight, carrion_hound, gravedigger, blind_crawler, unhewn, bone_pike, lanky, wisp, waker, sleeper, sleep_moth, dockhand, sand_crab, skua, reaper, scorched, scarecrow, sungazer, stray_shadow, longarm, handwalker, deepling, clockhand, overseer, chaplain; made no move: withered_guard, withered_archer, carrion_hound
+drills: 53; moves not finished: withered_sapper 1/2
+suspicious lines:
+  clock: a wrong key refused=true, seven keys went in and stayed=true, the clock runs=true, the keys are used up=true
+game errors: none
+
+== CLIENT
+637 test lines, 613 pictures
+reached its end: yes
+missing resources: none
+  sludge: 21 pools
+  burden in chaplain: 24.0/70.0 medium
+  burden in netherite with the great key and the tower shield: 75.4/70.0 over
+  roll, 4 ticks in: pose=SWIMMING rollTicks=8
+  roll: moved 6.17 blocks, pose=STANDING forced=null rollTicks=0 stamina 100.0 -> 100.0
+  roll, server side: pose=STANDING forced=null rollTicks=0
+  after death: souls=0 lost=777 main hand=unfading_dawn:longsword off hand=unfading_dawn:guard_shield flask=unfading_dawn:warmth_flask
+  after walking into the stain: souls=777 lost=0
+  outpost: found at 40, 66, -168 turned 180
+  stockade: found at -168, 68, 40 turned 180
+  rest near the stockade: 14 marks reset
+game errors: none
+
+== MAP
+saved: yes
+High_Stockade.zip: 11072 KB
+  plan 492x194x1012, box BoundingBox{minX=-552, minY=9, minZ=-273, maxX=459, maxY=130, maxZ=218}, the world's ground under the origin is Block{minecraft:grass_block}, over it Block{minecraft:air}
+  cleared 852761 blocks of forest in 36818 ms
+  blocks set in 51808 ms
+  biomes: 326 boxes, 1514040 cells changed, 0 failed
+  rules set: time 18000, regeneration false, game type ADVENTURE, spawn RespawnData[globalPos=ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=0, y=10, z=0}, yaw=90.0, pitch=0.0]
+  what stands in the world: {BannerBlockEntity=20, BarrelBlockEntity=268, BellBlockEntity=1, BlastFurnaceBlockEntity=1, CampfireBlockEntity=44, ChestBlockEntity=69, DecoratedPotBlockEntity=9, LecternBlockEntity=2, MobMarkBlockEntity=396, SkullBlockEntity=32, S ...
+  saved=true, done
+light probes: 79
+game errors: none
+
+== MAPCLIENT
+684 test lines, 291 pictures
+reached its end: yes
+missing resources: none
+  menu reached, 331 views, opening High_Stockade
+  the world is called "Вышний Острог"
+  after a while: at 0, 10, 0, health 20.0, on the ground true
+  on the server: game mode ADVENTURE, respawn RespawnData[globalPos=ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=0, y=10, z=0}, yaw=90.0, pitch=0.0]
+  lever at -25, 11, -1 is Block{minecraft:lever}, thrown: Success; the door at -24, 10, 0 was Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=true,powered=true]
+  lever at -317, 19, 15 is Block{minecraft:lever}, thrown: Success; the door at -316, 18, 16 was Block{minecraft:iron_door}[facing=east,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=east,half=lower,hinge=left,open=true,powered=true]
+  lever at -434, 36, 9 is Block{minecraft:lever}, thrown: Success; the door at -433, 35, 10 was Block{minecraft:iron_door}[facing=east,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=east,half=lower,hinge=left,open=true,powered=true]
+  lever at -441, 36, 38 is Block{minecraft:lever}, thrown: Success; the door at -440, 35, 39 was Block{minecraft:iron_door}[facing=south,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=south,half=lower,hinge=left,open=true,powered=true]
+  lever at -455, 33, 59 is Block{minecraft:lever}, thrown: Success; the door at -454, 32, 60 was Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=true,powered=true]
+  lever at -21, 5, 155 is Block{minecraft:lever}, thrown: Success; the door at -20, 4, 156 was Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=true,powered=true]
+  lever at 19, 11, -186 is Block{minecraft:lever}, thrown: Success; the door at 20, 10, -185 was Block{minecraft:iron_door}[facing=south,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=south,half=lower,hinge=left,open=true,powered=true]
+  lever at -153, 11, 117 is Block{minecraft:lever}, thrown: Success; the door at -154, 10, 118 was Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=true,powered=true]
+  killed unfading_dawn:gravedigger: the seal at -143, 10, 1 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:overseer: the seal at -393, 26, 18 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:chaplain: the seal at -496, 35, -8 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:taskmaster: the seal at -18, -3, 189 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:stone_eater: the seal at -94, -3, 180 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:wallower: the seal at -56, 10, -201 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:weeping_mother: the seal at 40, 10, -221 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:shatun: the seal at -258, 10, -167 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:elder: the seal at -129, 10, -208 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:helmsman: the seal at 182, 12, -37 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:capsized: the seal at 259, 9, 29 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:scorched_warden: the seal at -144, 10, 161 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:hollow_miller: the seal at -115, 10, 89 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:bolt: the seal at 170, -47, 141 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:coming: the seal at 231, -41, 137 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  gate at -18, 10, 55: holds without its key=true, opens with it=true
+  gate at -18, 10, -56: holds without its key=true, opens with it=true
+  gate at -151, 10, -8: holds without its key=true, opens with it=true
+  gate at 4, 10, 1: holds without its key=true, opens with it=true
+  gate at -152, 10, 7: holds without its key=true, opens with it=true
+  gate at -12, -3, 202: holds without its key=true, opens with it=true
+  travel: rested at yard -7, 10, 0 (Block{unfading_dawn:hearth}), seat -7, 10, -1: Success
+  travel: rested at keeper -270, 18, 3 (Block{unfading_dawn:hearth}), seat -270, 18, 2: Success
+  travel: the client knows of 2 hearths, screen is HearthScreen
+  travel: from -270, 18, 2, went=true, now at -7, 10, -1, 1 from the yard's hearth, time 18000
+game errors: none
+
+== AGAINST THE RUN BEFORE (lines by topic, pictures by name, the server checks with numbers left out)
+  new in client#shots: 31_armour_winder_back 31_armour_winder_front 31_held_bolt_bob_front 31_held_minute_hand_front 31_held_usher_nail_front 31_mask_back 31_mask_front 31_spells_wave_and_ray 32_held_bolt_bob_first_person 32_held_minute_hand_first_person 32_held_usher_nail_first_person
+  client:shot: 602 -> 613 lines
+  client:waiting: 3 -> 1 lines
+  mapclient:waiting: 1 -> 0 lines
+  gone from server#checks:
+      on the floor after N ticks: {bellman=N, bolt=N, candlewife=N, capsized=N, carver=N, cellarer=N, coming=N, coming_face=N, debtor=N, elder=N, ferryman=N, gear=N, gut=N, hangman=N, harpooner=N, helmsman=N, hollow_miller=N, iron_golem=N, item=N, mower=N, oarsman=N, pilot=N, reaper=N, sackman=N, sand_cra
+      spells: soul_shard=ok(N/N) heavy_soul_shard=ok(N/N) mend=ok(N/N) rebuke=ok(N/N) fire_orb=ok(N/N) flare=ok(N/N) soul_scatter=ok(N/N) root_snare=ok(N/N) marsh_fire=ok(N/N) hot_wax=ok(N/N) dry_wind=ok(N/N) sun_patch=ok(N/N)
+      world: outpost in the wild: N blocks from the origin, floor at y=N at N, N, N turned counterclockwise_N, ground outside the corners N N N N above the floor; blocks=N marks={archer=N, guard=N, prisoner=N} hearths=N fog=N chests=N/N with loot, bars joined=N/N
+      world: stockade in the wild: N blocks from the origin, floor at y=N at N, N, N turned none, ground outside the corners N N N N above the floor; blocks=N marks={archer=N, chaplain=N, guard=N, keykeeper=N, knight=N, overseer=N, prisoner=N} hearths=N fog=N chests=N/N with loot, bars joined=N/N
+  new in server#checks:
+      late gear: the dial and the rudder catch for nothing what they should=true, a swing in the winder's coat comes xN=true, the mask=true, a roll lets blows through for N ticks, with the charm N
+      late gear: the ray goes through two and not through a wall=true, the wave runs over both once and is gone=true, the ebb takes both=true, the hour stands still for the near one only=true
+      on the floor after N ticks: {bellman=N, bolt=N, candlewife=N, capsized=N, carver=N, cellarer=N, coming=N, coming_face=N, debtor=N, elder=N, ferryman=N, gear=N, gut=N, hangman=N, harpooner=N, helmsman=N, hollow_miller=N, iron_golem=N, item=N, keykeeper=N, mower=N, oarsman=N, pilot=N, root=N, sackman=
+      spells: soul_shard=ok(N/N) heavy_soul_shard=ok(N/N) mend=ok(N/N) rebuke=ok(N/N) fire_orb=ok(N/N) flare=ok(N/N) soul_scatter=ok(N/N) root_snare=ok(N/N) marsh_fire=ok(N/N) hot_wax=ok(N/N) dry_wind=ok(N/N) sun_patch=ok(N/N) ninth_wave=ok(N/N) ebb=ok(N/N) dusk_ray=ok(N/N) still_hour=ok(N/N)
+      world: outpost in the wild: N blocks from the origin, floor at y=N at N, N, N turned clockwise_N, ground outside the corners N N N N above the floor; blocks=N marks={archer=N, guard=N, prisoner=N} hearths=N fog ...
+  server:late: 0 -> 2 lines
