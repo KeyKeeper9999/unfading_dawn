@@ -1,5 +1,6 @@
 package com.keykeeper.dushi;
 
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
 /**
@@ -31,7 +32,12 @@ public enum Charm {
     /** The shoal: what the Capsized grew under its boat. Health comes back by itself, half a heart every so many seconds. */
     TIDE_PEARL("tide_pearl", 4),
     /** The Stubble: two ears on one stalk, which is luck, and plenty. Now and then a gulp of the flask is not spent. */
-    TWIN_EAR("twin_ear", 25);
+    TWIN_EAR("twin_ear", 25),
+    /** The gallows island: what the hangman cut off his rope when the hanging was over. Whoever is nearly done for is struck harder. */
+    HANGING_ROPE("hanging_rope", 20);
+
+    /** Below this share of its health the rope counts a thing as nearly done for. */
+    public static final float NEARLY = 0.3F;
 
     public final String id;
     /** What it gives, as its tooltip says it: a percentage for most, a number for the link and the claw. */
@@ -54,6 +60,11 @@ public enum Charm {
     /** The charm the player wears, or null. */
     public static Charm worn(Player player) {
         return byId(PlayerSoul.of(player).charm);
+    }
+
+    /** What a blow of the player's on {@code victim} is multiplied by for the hangman's rope. */
+    public static float finishing(Player player, LivingEntity victim) {
+        return victim.getHealth() <= victim.getMaxHealth() * NEARLY ? HANGING_ROPE.more(player) : 1.0F;
     }
 
     public boolean on(Player player) {

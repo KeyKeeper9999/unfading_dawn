@@ -89,6 +89,12 @@ final class WorldTest {
             e.printStackTrace(System.out);
         }
         try {
+            trade(level);
+        } catch (RuntimeException e) {
+            say("trade: FAILED: " + e);
+            e.printStackTrace(System.out);
+        }
+        try {
             firwood(level);
             shore(level);
             stubble(level);
@@ -343,6 +349,82 @@ final class WorldTest {
         all &= late != null && late.id().equals("seat");
         soul.heard.clear();
         say("folk: topics heard of all lords fallen:" + report + ", the seat's topic comes after=" + (late != null) + (all ? "" : " FAILED"));
+    }
+
+    /**
+     * The traders: each has something from the first and more when the lords have fallen; what is kept back is refused, what is
+     * laid out is paid for and comes; nobody sells from across the yard; the hangman's rope is given, and finishes the wounded.
+     */
+    private static void trade(ServerLevel level) {
+        FakePlayer player = FakePlayerFactory.getMinecraft(level);
+        PlayerSoul soul = PlayerSoul.of(player);
+        ClockState clock = Clock.state(level);
+        BlockPos spot = new BlockPos(44, 250, 44);
+        boolean all = true;
+        StringBuilder report = new StringBuilder();
+        for (Folk who : Folk.values()) {
+            clock.slain.clear();
+            player.getInventory().clearContent();
+            var folk = Dushi.FOLK.get(who).get().spawn(level, spot, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+            if (folk == null) {
+                all = false;
+                continue;
+            }
+            List<Shop.Ware> wares = Shop.wares(who.id);
+            List<Integer> first = Shop.open(level, who.id);
+            boolean ok = who.trades() == (who != Folk.HANGMAN && who != Folk.BELLMAN);
+            int bought = 0;
+            if (who.trades()) {
+                player.setPos(spot.getX() + 30.5, spot.getY(), spot.getZ() + 0.5);
+                soul.souls = 1_000_000;
+                ok &= !Net.Buy.apply(player, folk.getId(), 0);
+                player.setPos(spot.getX() + 2.5, spot.getY(), spot.getZ() + 0.5);
+                for (int i = 0; i < wares.size(); i++) {
+                    ok &= first.contains(i) || !Net.Buy.apply(player, folk.getId(), i);
+                }
+                clock.slain.addAll(List.of("gravedigger", "overseer", "chaplain", "taskmaster", "stone_eater", "wallower", "weeping_mother", "shatun",
+                        "elder", "helmsman"));
+                for (int i = 0; i < wares.size(); i++) {
+                    player.getInventory().clearContent();
+                    int purse = soul.souls;
+                    ItemStack thing = wares.get(i).stack().get();
+                    boolean came = Net.Buy.apply(player, folk.getId(), i) && purse - soul.souls == wares.get(i).price()
+                            && Forge.count(player, thing.getItem()) == thing.getCount();
+                    bought += came ? 1 : 0;
+                }
+                soul.souls = wares.get(0).price() - 1;
+                ok &= !Net.Buy.apply(player, folk.getId(), 0) && soul.souls == wares.get(0).price() - 1;
+                ok &= bought == wares.size() && first.size() < wares.size() && !first.isEmpty();
+                report.append(' ').append(who.id).append('=').append(first.size()).append('/').append(bought).append('/').append(wares.size());
+            }
+            all &= ok;
+            folk.discard();
+        }
+        // the rope: given with the last word, and worth its share against the wounded alone
+        clock.slain.clear();
+        clock.slain.add("weeping_mother");
+        soul.heard.clear();
+        player.getInventory().clearContent();
+        var hangman = Dushi.FOLK.get(Folk.HANGMAN).get().spawn(level, spot, net.minecraft.world.entity.EntitySpawnReason.COMMAND);
+        boolean given = false;
+        boolean finishes = false;
+        if (hangman != null) {
+            hangman.talk(level, player);
+            given = Forge.count(player, Dushi.CHARMS.get(Charm.HANGING_ROPE).get()) == 1;
+            String worn = soul.charm;
+            soul.charm = Charm.HANGING_ROPE.id;
+            finishes = Charm.finishing(player, hangman) == 1.0F;
+            hangman.setHealth(hangman.getMaxHealth() * 0.2F);
+            finishes &= Charm.finishing(player, hangman) == Charm.HANGING_ROPE.more(player);
+            soul.charm = worn;
+            hangman.discard();
+        }
+        all &= given && finishes;
+        clock.slain.clear();
+        soul.heard.clear();
+        soul.souls = 0;
+        player.getInventory().clearContent();
+        say("trade: at first/bought/all:" + report + ", the rope given=" + given + " finishes the wounded=" + finishes + (all ? "" : " FAILED"));
     }
 
     /** What a map leans on: the tier of a mark, the shard in the ash, peace at a hearth, the hour of a place. */
@@ -921,7 +1003,7 @@ final class WorldTest {
                 }
             }
             boolean other = charm == Charm.COFFIN_NAIL || charm == Charm.ASH_KNOT || charm == Charm.FETTER_LINK || charm == Charm.SHATUN_CLAW || charm == Charm.TIDE_PEARL
-                    || charm == Charm.TWIN_EAR;
+                    || charm == Charm.TWIN_EAR || charm == Charm.HANGING_ROPE;
             each &= changed == (other ? 0 : 1);
         }
         soul.charm = Charm.COFFIN_NAIL.id;

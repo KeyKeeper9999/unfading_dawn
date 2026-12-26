@@ -1,12 +1,12 @@
 name: build
 on:
   push:
-    branches: [main]
+    branches: [main, 'claude/**', 'sounds**']
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
-  group: build
+  group: build-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
@@ -136,5 +136,8 @@ jobs:
             done
             return 1
           }
-          publish /tmp/out ci-out
-          publish /tmp/shots ci-shots || true
+          # main writes ci-out; another branch writes ci-out-<its name>, so that two works at once do not write over each other
+          to=""
+          [ "$GITHUB_REF_NAME" = main ] || to="-$(echo "$GITHUB_REF_NAME" | tr '/' '-')"
+          publish /tmp/out "ci-out$to"
+          publish /tmp/shots "ci-shots$to" || true

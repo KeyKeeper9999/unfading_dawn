@@ -114,7 +114,9 @@ CHARMS = (('coffin_nail', 'Гробовой гвоздь', 'Coffin Nail', 'Мё�
           ('sea_knot', 'Морской узел', "Seaman's Knot", 'Удар оружием стоит на %s%% меньше сил', 'A swing costs %s%% less stamina'),
           ('tide_pearl', 'Жемчужина стоячей воды', 'Pearl of the Slack Tide', 'Здоровье возвращается само: полсердца раз в %s с',
            'Health comes back by itself: half a heart every %s s'),
-          ('twin_ear', 'Двойной колос', 'Twin Ear', 'Глоток из фляги не тратится в %s%% случаев', 'A gulp of the flask is not spent %s%% of the time'))
+          ('twin_ear', 'Двойной колос', 'Twin Ear', 'Глоток из фляги не тратится в %s%% случаев', 'A gulp of the flask is not spent %s%% of the time'),
+          ('hanging_rope', 'Обрывок верёвки', "Hangman's Rope", 'Кому осталось меньше трети жизни, того бьёшь на %s%% сильнее',
+           'Whoever has less than a third of its life left is struck %s%% harder'))
 for key, ru, en, ru_d, en_d in CHARMS:
     t(f'item.{M}.{key}', ru, en)
     t(f'tooltip.{M}.charm.{key}', ru_d, en_d)
@@ -300,8 +302,8 @@ FOLK = {
                    'She is out there on her island. Grown over with roots. I wait. A hangman always waits for it to be over.')),
         'mother': (('Кончилась?.. Ну вот. Казнь окончена.', 'It is over?.. Well then. The hanging is done.'),
                    ('Знаешь, что она мне последним сказала? «Ты увидишь закат». Вот, вижу.', 'Do you know the last thing she said to me? "You will see the sunset." There. I see it.'),
-                   ('Пойду. Нечего мне тут больше. Верёвку не трогай. Она теперь просто верёвка.',
-                    'I am going. There is nothing for me here any more. Do not touch the rope. It is only a rope now.')),
+                   ('Пойду. Нечего мне тут больше. На вот, от верёвки отрезал. Она теперь просто верёвка.',
+                    'I am going. There is nothing for me here any more. Here, I cut you a piece of the rope. It is only a rope now.')),
         'idle': (('Она сказала: день должен кончиться. Я сказал: не мне решать. Вот и не решаю.',
                   'She said the day must end. I said it was not for me to decide. So I do not decide.'),
                  ('Верёвку я менял. Трижды. Не держит её никакая.', 'I changed the rope. Three times. No rope will hold her.'),
@@ -531,7 +533,11 @@ t(f'screen.{M}.forge.tab.magic', 'Чары', 'Magic')
 t(f'screen.{M}.forge.tab.supplies', 'Припасы', 'Supplies')
 t(f'hud.{M}.lost', 'потеряно: %s', 'lost: %s')
 
-t(f'screen.{M}.shop', 'Товары ключника', "The Keykeeper's Wares")
+for who, ru, en in (('keykeeper', 'Товары ключника', "The Keykeeper's Wares"), ('candlewife', 'У свечницы', "The Candlewife's Wares"),
+                    ('debtor', 'Что есть у должника', 'What the Debtor Has'), ('carver', 'Инструмент тёсчика', "The Carver's Tools"),
+                    ('ferryman', 'Скарб перевозчика', "The Ferryman's Goods"), ('cellarer', 'Кладовая келаря', "The Cellarer's Stores")):
+    t(f'screen.{M}.shop.{who}', ru, en)
+t(f'screen.{M}.shop.more', 'Есть и ещё, да пока не время.', 'There is more, but it is not time yet.')
 t(f'screen.{M}.shop.leave', 'Уйти', 'Leave')
 t(f'screen.{M}.forge', 'Старая наковальня', 'The Old Anvil')
 t(f'screen.{M}.forge.make', 'Ковать', 'Make')

@@ -247,11 +247,11 @@ public final class SelfTest {
                 + " maxStamina=" + soul.maxStamina());
 
         // The keykeeper's shop: no keykeeper near, no deal; with one, the price is paid and the thing arrives.
-        boolean refused = !Net.Buy.apply(player, 0);
+        boolean refused = !Net.Buy.apply(player, -1, 0);
         var keeper = Dushi.KEYKEEPER.get().spawn(level, hearth.offset(2, 0, 0), EntitySpawnReason.COMMAND);
         int purse = soul.souls;
-        boolean bought = Net.Buy.apply(player, 0);
-        say("shop: " + Shop.wares().size() + " wares, refused without a keykeeper=" + refused + " bought=" + bought + " paid=" + (purse - soul.souls)
+        boolean bought = keeper != null && Net.Buy.apply(player, keeper.getId(), 0);
+        say("shop: " + Shop.wares(Shop.KEYKEEPER).size() + " wares, refused without a keykeeper=" + refused + " bought=" + bought + " paid=" + (purse - soul.souls)
                 + " has it=" + player.getInventory().contains(stack -> stack.is(Dushi.CLUB.get())));
         if (keeper != null) {
             keeper.discard();

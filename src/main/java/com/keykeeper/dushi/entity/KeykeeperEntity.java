@@ -7,7 +7,6 @@ import com.keykeeper.dushi.Net;
 import com.keykeeper.dushi.PlayerSoul;
 import com.keykeeper.dushi.SoulMechanics;
 import com.keykeeper.dushi.block.ClockSocketBlock;
-import net.neoforged.neoforge.network.PacketDistributor;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
@@ -86,7 +85,7 @@ public class KeykeeperEntity extends PathfinderMob {
                 }
                 // After the first meeting he trades: a word of advice and then his wares.
                 this.say(serverPlayer, "dialogue.unfading_dawn.keykeeper.idle." + this.random.nextInt(IDLE_LINES));
-                PacketDistributor.sendToPlayer(serverPlayer, new Net.OpenShop(this.getId()));
+                Net.OpenShop.send(serverPlayer, this);
             }
         }
         return InteractionResult.SUCCESS;

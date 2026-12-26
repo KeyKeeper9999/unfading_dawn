@@ -1,5 +1,6 @@
 package com.keykeeper.dushi.client;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.keykeeper.dushi.Net;
@@ -13,7 +14,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
-/** The keykeeper's wares: a grid of things, each with its price in souls. A click buys. */
+/** A trader's wares: a grid of what he has laid out, each thing with its price in souls, and a word if he keeps something back. A click buys. */
 public class ShopScreen extends Screen {
     private static final int COLUMNS = 7;
     private static final int CELL_WIDTH = 34;
@@ -25,12 +26,23 @@ public class ShopScreen extends Screen {
     private static final int SOULS = 0xFF9FE3FF;
     private static final int RED = 0xFFD06A5A;
 
-    private final List<Shop.Ware> wares = Shop.wares();
+    private static final int GREY = 0xFF9A8F7C;
+
+    private final Net.OpenShop shop;
+    private final List<Shop.Ware> wares = new ArrayList<>();
+    /** Whether there is more in his list than he has laid out. */
+    private final boolean more;
     private Button[] buttons;
     private ItemStack[] stacks;
 
-    public ShopScreen() {
-        super(Component.translatable("screen.unfading_dawn.shop"));
+    public ShopScreen(Net.OpenShop shop) {
+        super(Component.translatable("screen.unfading_dawn.shop." + shop.trader()));
+        this.shop = shop;
+        List<Shop.Ware> all = Shop.wares(shop.trader());
+        for (int index : shop.open()) {
+            this.wares.add(all.get(index));
+        }
+        this.more = this.wares.size() < all.size();
     }
 
     private int rows() {
@@ -42,7 +54,7 @@ public class ShopScreen extends Screen {
     }
 
     private int panelHeight() {
-        return this.rows() * CELL_HEIGHT + 70;
+        return this.rows() * CELL_HEIGHT + 70 + (this.more ? 14 : 0);
     }
 
     private int left() {
@@ -58,10 +70,10 @@ public class ShopScreen extends Screen {
         this.buttons = new Button[this.wares.size()];
         this.stacks = new ItemStack[this.wares.size()];
         for (int i = 0; i < this.wares.size(); i++) {
-            int index = i;
+            int index = this.shop.open().get(i);
             this.stacks[i] = this.wares.get(i).stack().get();
             this.buttons[i] = this.addRenderableWidget(Button.builder(Component.empty(),
-                    button -> ClientPacketDistributor.sendToServer(new Net.Buy(index)))
+                    button -> ClientPacketDistributor.sendToServer(new Net.Buy(this.shop.entityId(), index)))
                     .bounds(this.left() + 8 + (i % COLUMNS) * CELL_WIDTH + 1, this.top() + 36 + (i / COLUMNS) * CELL_HEIGHT, CELL_WIDTH - 2, CELL_HEIGHT - 2).build());
         }
         this.addRenderableWidget(Button.builder(Component.translatable("screen.unfading_dawn.shop.leave"), button -> this.onClose())
@@ -102,6 +114,9 @@ public class ShopScreen extends Screen {
             graphics.text(this.font, souls, right - 10 - this.font.width(souls), top + 21, SOULS);
         }
         graphics.fill(left + 8, top + 32, right - 8, top + 33, FRAME_LIGHT);
+        if (this.more) {
+            graphics.centeredText(this.font, Component.translatable("screen.unfading_dawn.shop.more"), this.width / 2, bottom - 40, GREY);
+        }
     }
 
     /** The wares are drawn over their buttons: the thing itself, and its price under it. */

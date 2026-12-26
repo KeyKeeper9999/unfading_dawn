@@ -225,7 +225,7 @@ public final class DushiClient {
             HearthScreen.stops = payload.stops();
             Minecraft.getInstance().gui.setScreen(new HearthScreen());
         });
-        event.register(Net.OpenShop.TYPE, (payload, context) -> Minecraft.getInstance().gui.setScreen(new ShopScreen()));
+        event.register(Net.OpenShop.TYPE, (payload, context) -> Minecraft.getInstance().gui.setScreen(new ShopScreen(payload)));
         event.register(Net.OpenForge.TYPE, (payload, context) -> Minecraft.getInstance().gui.setScreen(new ForgeScreen()));
         event.register(Net.Quake.TYPE, (payload, context) -> shake(payload.ticks(), payload.strength()));
         event.register(Net.EndScreen.TYPE, (payload, context) -> Cinema.endScreen(payload.ending()));

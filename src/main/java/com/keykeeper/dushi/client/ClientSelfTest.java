@@ -6,7 +6,9 @@ import java.util.List;
 import com.keykeeper.dushi.ArmorSet;
 import com.keykeeper.dushi.Dushi;
 import com.keykeeper.dushi.Gear;
+import com.keykeeper.dushi.Net;
 import com.keykeeper.dushi.PlayerSoul;
+import com.keykeeper.dushi.Shop;
 import com.keykeeper.dushi.block.MobMarkBlockEntity;
 import com.keykeeper.dushi.entity.CarrionHoundEntity;
 import com.keykeeper.dushi.entity.ChaplainEntity;
@@ -82,6 +84,11 @@ public final class ClientSelfTest {
     private static final List<String> SHOT_NAME = new ArrayList<>();
     /** The steps that make the stage itself: kept whatever is asked for. */
     private static int stageBuilt;
+
+    /** A trader's screen, with nobody behind it. */
+    private static ShopScreen shop(String who, boolean all) {
+        return new ShopScreen(new Net.OpenShop(-1, who, Shop.open(who, lord -> all)));
+    }
 
     /** The letter a place's pictures begin with (as in tools/ci_sheets.py); "base" is everything numbered. */
     private static boolean wanted(String name) {
@@ -381,6 +388,15 @@ public final class ClientSelfTest {
         shot("n1_folk", 30);
         command(look(-5.5, 2.5, -40, 12));
         shot("n2_folk_side");
+        // their wares: as a newcomer sees them, and with every lord fallen
+        for (String who : List.of("candlewife", "debtor", "carver", "ferryman", "cellarer")) {
+            client(() -> Minecraft.getInstance().gui.setScreen(shop(who, false)));
+            shot("n3_shop_" + who);
+            client(() -> Minecraft.getInstance().gui.setScreen(shop(who, true)));
+            shot("n4_shop_" + who + "_all");
+        }
+        client(() -> Minecraft.getInstance().gui.setScreen(null));
+        pause(5);
         rest();
 
         // 2. the rust knight and the keykeeper
@@ -1732,7 +1748,7 @@ public final class ClientSelfTest {
         camera(CameraType.FIRST_PERSON);
         client(() -> Minecraft.getInstance().gui.setScreen(new HearthScreen()));
         shot("33_hearth_screen");
-        client(() -> Minecraft.getInstance().gui.setScreen(new ShopScreen()));
+        client(() -> Minecraft.getInstance().gui.setScreen(shop(Shop.KEYKEEPER, false)));
         shot("34_shop_screen");
         client(() -> Minecraft.getInstance().gui.setScreen(null));
         pause(5);

@@ -124,6 +124,11 @@ public enum Folk {
         return "dialogue." + Dushi.MODID + "." + this.id + "." + topic.id + "." + n;
     }
 
+    /** Whether he sells anything ({@link Shop}): not the hangman, who gives one thing and goes, and not the bellman. */
+    public boolean trades() {
+        return !Shop.wares(this.id).isEmpty();
+    }
+
     public String idleLine(int n) {
         return "dialogue." + Dushi.MODID + "." + this.id + ".idle." + n;
     }

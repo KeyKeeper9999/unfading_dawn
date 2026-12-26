@@ -571,6 +571,10 @@ public final class SoulMechanics {
             // An arrow flies truer from a deft hand, whatever bow sent it.
             event.setAmount(event.getAmount() * (1.0F + Gear.ARROW_DEXTERITY * PlayerSoul.of(archer).stats[PlayerSoul.DEXTERITY]));
         }
+        // The hangman's rope: whatever a player strikes with - steel, arrow or spell - what is nearly done for feels it more.
+        if (event.getSource().getEntity() instanceof Player finisher && victim != finisher) {
+            event.setAmount(event.getAmount() * Charm.finishing(finisher, victim));
+        }
     }
 
     /** True if {@code attacker} stands behind {@code victim}, judged by the way the victim's body faces. */

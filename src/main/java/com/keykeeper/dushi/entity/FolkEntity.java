@@ -1,9 +1,11 @@
 package com.keykeeper.dushi.entity;
 
+import com.keykeeper.dushi.Charm;
 import com.keykeeper.dushi.Clock;
 import com.keykeeper.dushi.ClockState;
 import com.keykeeper.dushi.Dushi;
 import com.keykeeper.dushi.Folk;
+import com.keykeeper.dushi.Net;
 import com.keykeeper.dushi.PlayerSoul;
 import com.keykeeper.dushi.block.MobMarkBlockEntity;
 
@@ -22,11 +24,12 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
  * One of the folk ({@link Folk}): somebody who stays where the map put him and talks. A click is a topic; see
- * {@link Folk#next}. Like the keykeeper, he can be struck down, and like everybody in the stopped day he is back at his
+ * {@link Folk#next}. When he has nothing new to say, a click is a line of idle talk and his wares, if he trades ({@link com.keykeeper.dushi.Shop}). Like the keykeeper, he can be struck down, and like everybody in the stopped day he is back at his
  * mark after the next rest. The hangman, once he has said his last, goes for good: the world remembers it among the
  * fallen ({@link Clock#slain}), and his mark raises nobody after that.
  */
@@ -65,7 +68,9 @@ public class FolkEntity extends PathfinderMob {
             return InteractionResult.PASS;
         }
         if (this.level() instanceof ServerLevel level && player instanceof ServerPlayer serverPlayer && this.leaving == 0) {
-            this.talk(level, serverPlayer);
+            if (this.talk(level, serverPlayer) == null && this.who.trades()) {
+                Net.OpenShop.send(serverPlayer, this);
+            }
         }
         return InteractionResult.SUCCESS;
     }
@@ -82,6 +87,11 @@ public class FolkEntity extends PathfinderMob {
             soul.heard.add(this.who.key(topic));
             if (this.who.leaves(topic)) {
                 this.leaving = LEAVING;
+                // The hanging is over, and what is left of the rope is no use to him.
+                ItemStack rope = new ItemStack(Dushi.CHARMS.get(Charm.HANGING_ROPE).get());
+                if (!player.getInventory().add(rope)) {
+                    player.spawnAtLocation(level, rope);
+                }
             }
         } else {
             this.say(player, this.who.idleLine(this.random.nextInt(this.who.idle)));

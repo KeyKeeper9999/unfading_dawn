@@ -16,7 +16,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.item.ItemStack;
-import com.keykeeper.dushi.entity.KeykeeperEntity;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
@@ -165,21 +164,29 @@ public final class Net {
         }
     }
 
-    /** Server to client: the keykeeper shows his wares. */
-    public record OpenShop(int entityId) implements CustomPacketPayload {
+    /** Server to client: a trader shows his wares: whose list it is, and the places in it of what he has laid out ({@link Shop}). */
+    public record OpenShop(int entityId, String trader, List<Integer> open) implements CustomPacketPayload {
         public static final Type<OpenShop> TYPE = new Type<>(Dushi.id("open_shop"));
-        public static final StreamCodec<ByteBuf, OpenShop> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, OpenShop::entityId, OpenShop::new);
+        public static final StreamCodec<ByteBuf, OpenShop> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, OpenShop::entityId,
+                ByteBufCodecs.STRING_UTF8, OpenShop::trader, ByteBufCodecs.VAR_INT.apply(ByteBufCodecs.list()), OpenShop::open, OpenShop::new);
 
         @Override
         public Type<OpenShop> type() {
             return TYPE;
         }
+
+        public static void send(ServerPlayer player, Entity trader) {
+            String who = Shop.trader(trader);
+            PacketDistributor.sendToPlayer(player, new OpenShop(trader.getId(), who, Shop.open(player.level(), who)));
+        }
     }
 
-    /** Client to server: buy ware number {@code index} from a keykeeper standing close by. */
-    public record Buy(int index) implements CustomPacketPayload {
+    /** Client to server: buy ware number {@code index} of the list of a trader standing close by. */
+    public record Buy(int entityId, int index) implements CustomPacketPayload {
+        private static final double REACH = 8.0;
+
         public static final Type<Buy> TYPE = new Type<>(Dushi.id("buy"));
-        public static final StreamCodec<ByteBuf, Buy> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Buy::index, Buy::new);
+        public static final StreamCodec<ByteBuf, Buy> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Buy::entityId, ByteBufCodecs.VAR_INT, Buy::index, Buy::new);
 
         @Override
         public Type<Buy> type() {
@@ -188,20 +195,22 @@ public final class Net {
 
         public static void handle(Buy payload, IPayloadContext context) {
             if (context.player() instanceof ServerPlayer player) {
-                apply(player, payload.index());
+                apply(player, payload.entityId(), payload.index());
             }
         }
 
         /** Returns whether the purchase went through. */
-        public static boolean apply(ServerPlayer player, int index) {
-            if (index < 0 || index >= Shop.wares().size() || !player.isAlive()) {
-                return false;
-            }
+        public static boolean apply(ServerPlayer player, int entityId, int index) {
             ServerLevel level = player.level();
-            if (level.getEntitiesOfClass(KeykeeperEntity.class, player.getBoundingBox().inflate(6.0), Entity::isAlive).isEmpty()) {
+            Entity trader = level.getEntity(entityId);
+            if (!player.isAlive() || trader == null || !trader.isAlive() || trader.distanceToSqr(player) > REACH * REACH) {
                 return false;
             }
-            Shop.Ware ware = Shop.wares().get(index);
+            String who = Shop.trader(trader);
+            if (!Shop.open(level, who).contains(index)) {
+                return false;
+            }
+            Shop.Ware ware = Shop.wares(who).get(index);
             PlayerSoul soul = PlayerSoul.of(player);
             if (soul.souls < ware.price() && !player.isCreative()) {
                 return false;

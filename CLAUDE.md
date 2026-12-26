@@ -32,7 +32,7 @@ A new place gets a new file in `docs/places/`.
 
 Nothing can be built on a machine without access to the NeoForge and Mojang servers, so the build runs in GitHub Actions
 (`.github/workflows/build.yml`) on every push to `main`. The repository is public (`KeyKeeper9999/unfading_dawn`), which is what makes the hosted minutes free:
-it must stay public, or go back to a runner of the owner's own. A push cancels the run before it, so changes are gathered and pushed together, and nothing is
+it must stay public, or go back to a runner of the owner's own. Branches `claude/**` and `sounds**` are built too, each into its own `ci-out-<branch, / as ->` and `ci-shots-<...>`, and cancel only their own runs. A push cancels the run before it, so changes are gathered and pushed together, and nothing is
 pushed while a run is awaited. The workflow publishes its results to the `ci-out` branch:
 
 - `summary.txt` - the run in a page (`tools/ci_summary.py`): `RESULT: OK` or `RESULT: LOOK` with what to look at; whether
@@ -149,7 +149,11 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
   A topic is an entry in the enum with its count of lines; its texts are `dialogue.unfading_dawn.<who>.<topic>.<n>` in
   `gen_lang.py` (FOLK), and `check_assets.py` checks that the counts and the texts agree. Their marks are left alone at a
   rest unless they were killed (`MobMarkBlock.Kind.folk`, like the keykeeper's). The hangman goes for good once the
-  Weeping Mother has fallen. No trade yet.
+  Weeping Mother has fallen, and gives the talker a charm, the `hanging_rope`. When a trader among them has nothing new to say, a click
+  is idle talk and his wares (`Shop`).
+- `Shop` - the lists of the keykeeper and five of the folk: a thing, its price, and the lord who has to fall before it is laid out
+  (`Ware.after`). `Net.OpenShop` carries whose list it is and what of it is out; `Net.Buy` names the trader's entity and the place in the whole
+  list, and the server checks both. A new ware is a line there; a new trader also needs a title, `screen.unfading_dawn.shop.<id>`.
 - `MapBuilder` (build only) and `client/MapSelfTest` (build only) - see "The map".
 - `Gear` - what the rules know about any piece of gear, the game's own included: stamina cost, scaling and backstab of
   a weapon (by item tag for vanilla ones), stability of a shield, weight of everything worn or held, and the burden that
@@ -158,7 +162,7 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
   Mire's coat of scales, a seaman's oilskins). A gift is a function of `Gear` asked where the thing happens (`staminaRegen`,
   `blockCost`, `drowse`, `blastShare`, `wading`, `fireShare`, `thrown`: how far a blow throws - asked by `SoulsMob.shove` and by both
   of its hits); a blow that must be known for what it is says so while it lands (`SoulsMob.rockfall`).
-- `Charm` + `item/CharmItem` - the charms: twelve small things, one or two to a place, one worn at a time (`PlayerSoul.charm`,
+- `Charm` + `item/CharmItem` - the charms: thirteen small things, one or two to a place, one worn at a time (`PlayerSoul.charm`,
   kept through death). A charm is put on by using it and the one worn before comes back into the hand; it is taken off at
   a hearth (`HearthScreen`) and shown beside the flask (`SoulsHud`). What each gives is asked of the enum where the thing
   happens (`Charm.X.more(player)`, `.less(player)`, `.on(player)`). A new charm is an entry there, an icon, its two texts

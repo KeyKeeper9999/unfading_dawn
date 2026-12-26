@@ -18,3 +18,7 @@ Miller; the Sky Beneath to about 86 before the Bolt and 90-91 before the Coming 
 the rule: the Coming is the last lord, and nothing of the place is sold or forged yet). The fortress was
 first tuned for a newcomer; its tiers make up for the levels a player now brings to it. When mobs, weapons, tiers or
 the map change, run it again.
+
+Prices (`Shop`): a level of the place is the measure. A weapon, a shield or a spell costs from two thirds to nearly the whole of
+what a level costs at the lord it waits for, a suit's four pieces two or three levels, two or three of a material about a seventh of one.
+No soul is sold, and nothing is bought back.
