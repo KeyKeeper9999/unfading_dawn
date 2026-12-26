@@ -616,7 +616,11 @@ public final class SoulMechanics {
         }
         // The hangman's rope: whatever a player strikes with - steel, arrow or spell - what is nearly done for feels it more.
         if (event.getSource().getEntity() instanceof Player finisher && victim != finisher) {
-            event.setAmount(event.getAmount() * Charm.finishing(finisher, victim));
+            event.setAmount(event.getAmount() * Charm.finishing(finisher, victim) * Charm.opening(finisher, victim));
+        }
+        // The heart of the bog holds up whoever is nearly done for.
+        if (victim instanceof Player player && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            event.setAmount(event.getAmount() * Charm.enduring(player));
         }
     }
 

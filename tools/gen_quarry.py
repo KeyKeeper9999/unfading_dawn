@@ -17,8 +17,7 @@ Three levels: TOP eight over the ground of the valley, MID six under it, LOW thi
 sixteen blocks of ground). Everything under the ground is cut out of the world's own stone: the plan holds the hollows
 and a skin of rock round them, nothing more.
 
-For what comes later: a barred drift runs north from the lower workings, towards the Stockade's rock; the crack behind
-the Breach goes on down; and the hill has two more faces."""
+The barred drift of the lower workings and the crack behind the Breach go on in gen_ways.py; the hill has two more faces."""
 import math
 
 import gen_village
@@ -677,19 +676,9 @@ class Quarry:
         b.loot(8, low + 1, zc - 13, 'quarry_workings', 'east')
         b.mob('crawler', 10, low + 1, zc - 15, 'east')
         b.mob('crawler', 11, low + 1, zc - 11, 'east')
-        # east, half way: the drift that was being driven north-east when the work stopped - barred, and going on
+        # east, half way: the drift that was being driven on when the work stopped, and was barred
         self.room(22, zc - 30, 27, zc - 24, low, 3, low_floor, salt=6)
-        for y in (low + 1, low + 2, low + 3):                   # (a gate nothing in the map opens: see LockedGateBlock)
-            for z in range(zc - 28, zc - 25):
-                b.set(28, y, z, f'{MOD}:locked_gate[axis=z,lock=none]')
-        self.floor(29, zc - 28, 36, zc - 26, low, low_floor)
-        self.dig(29, low + 1, zc - 28, 36, low + 3, zc - 26)
-        b.set(33, low + 1, zc - 27, 'minecraft:soul_lantern[hanging=false]')
-        for x in range(35, 37):                                  # the fall that closed it
-            for z in range(zc - 28, zc - 25):
-                for y in range(low + 1, low + 4):
-                    if hsh(x, y, z, 492) < (0.9 if x == 36 else 0.5):
-                        b.set(x, y, z, 'minecraft:cobbled_deepslate' if hsh(x, y, z, 493) < 0.6 else 'minecraft:gravel')
+        # (its grate, and what is behind it: gen_ways.broken_drift)
         b.shard(26, low + 1, zc - 24)
         b.mob('crawler', 24, low + 1, zc - 27, 'west')
         # west, further on: somebody dragged a statue down here
@@ -773,12 +762,9 @@ class Quarry:
         b.shard(cx + 4, low + 1, nz - 14)
         self.lamp(cx + 5, low + 1, nz - 8, soul=True)
         self.lamp(cx - 5, low + 1, nz - 15, soul=True)
-        self.dig(cx, low + 1, nz - 22, cx, low + 3, nz - 16)     # the fissure: a body wide, barred where it drops
+        self.dig(cx, low + 1, nz - 22, cx, low + 3, nz - 16)     # the fissure: a body wide
         self.floor(cx, nz - 22, cx, nz - 16, low, low_floor)
-        for y in (low + 1, low + 2, low + 3):
-            b.set(cx, y, nz - 18, f'{MOD}:locked_gate[axis=x,lock=none]')
-        b.set(cx, low + 1, nz - 21, 'minecraft:soul_lantern[hanging=false]')
-        b.set(cx, low + 2, nz - 20, 'minecraft:glow_lichen[west=true]')
+        # (the door in it, and the way beyond: gen_ways.reapers_road)
 
     # ------------------------------------------------------------------ all of it
 
@@ -831,7 +817,6 @@ class Quarry:
             ('quarry_hall_up', (32, low + 2.6, zc + 12), (46, top + 4, zc - 10)),
             ('quarry_sump', (19, low + 2.6, zc - 3), (15, low + 2, zc + 3)),
             ('quarry_workings', (17.5, low + 2.6, zc - 6), (17.5, low + 2.4, zc - 45)),
-            ('quarry_barred_drift', (22, low + 2.6, zc - 26.5), (34, low + 2.4, zc - 26.5)),
             ('quarry_breach_door', (19.5, low + 2.6, zc - 45.5), (25, low + 2.6, zc - 47)),
             ('quarry_breach_door_from_inside', (32, low + 2.8, zc - 48), (25, low + 2.6, zc - 46.5)),
             ('quarry_breach', (31, low + 2.6, zc - 47), (cx + 4, low + 5, cz - 4)),

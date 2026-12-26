@@ -14,8 +14,8 @@ Part of the map "Вышний Острог". What is common to the whole map is 
   and oneself; a seal behind him) -> the skete's edge (hearth, anvil) -> the skete: white tents round the Vigil, three
   rows of the wakeful on their knees with their backs to the way in and their faces to the east, wakers on their rounds,
   the wax yard -> the White Tent (the Elder; a seal behind him) -> the candle store (hearth, anvil). The skete is gone
-  round behind the tents, or crept through, or fought all at once. Left for later: a barred way east out of the
-  court behind the White Tent.
+  round behind the tents, or crept through, or fought all at once. A door east out of the court behind the White Tent
+  leads to the Mire's mill: `docs/places/ways.md`.
 
 ## Its dead and its lords
 

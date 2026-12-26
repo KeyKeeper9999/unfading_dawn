@@ -201,6 +201,10 @@ MAP_CHESTS = {
     'depths_causeway': [(GREAT, 5), (M + 'return_ember', 2), (M + 'winder_breeches', 1), (M + 'usher_nail', 1)],
     'depths_ledge': [(GREAT, 4), (M + 'powder_pot', 4), (M + 'tar_pot', 4), (M + 'spare_second', 1), (M + 'dusk_sliver', 4)],
     'depths_tear': [(GREAT, 12), (M + 'return_ember', 4), (M + 'dusk_ray', 1), (M + 'dusk_sliver', 4)],
+    # behind the old grates (tools/gen_ways.py): the diggers' camp under the fields, with the key of those grates; and what the two strong dead kept
+    'old_way': [(GREAT, 2), (M + 'powder_pot', 4), (M + 'iron_wedge', 4), (M + 'old_key', 1)],
+    'quarry_sealed': [(GREAT, 4), (M + 'dusk_sliver', 4), (M + 'mason_cap', 1), (M + 'mason_breeches', 1), (M + 'mason_boots', 1)],
+    'mire_sealed': [(GREAT, 4), (M + 'clock_brass', 4), (M + 'scale_hood', 1), (M + 'scale_leggings', 1), (M + 'scale_waders', 1)],
 }
 for _name, _items in MAP_CHESTS.items():
     CHESTS['map/' + _name] = [pool(item(_id, count=(_n, _n)) if _n > 1 else item(_id)) for _id, _n in _items]

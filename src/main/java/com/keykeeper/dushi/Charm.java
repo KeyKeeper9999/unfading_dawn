@@ -36,10 +36,17 @@ public enum Charm {
     /** The gallows island: what the hangman cut off his rope when the hanging was over. Whoever is nearly done for is struck harder. */
     HANGING_ROPE("hanging_rope", 20),
     /** The Sky Beneath: a second the great clock counted twice. A roll lets blows through for longer. */
-    SPARE_SECOND("spare_second", 25);
+    SPARE_SECOND("spare_second", 25),
+    /** The barred drift: the chisel the first of the statues was begun with. The first blow at a thing still whole is harder. */
+    FIRST_CHISEL("first_chisel", 25),
+    /** The hollow behind the grove: what the oldest of the lanky ones had for a heart. Whoever wears it and is nearly done for is hurt less. */
+    BOG_HEART("bog_heart", 20);
 
     /** Below this share of its health the rope counts a thing as nearly done for. */
     public static final float NEARLY = 1.0F / 3.0F;
+
+    /** From this share of its health up a thing counts as whole for the first chisel. */
+    public static final float WHOLE = 0.99F;
 
     public final String id;
     /** What it gives, as its tooltip says it: a percentage for most, a number for the link and the claw. */
@@ -67,6 +74,16 @@ public enum Charm {
     /** What a blow of the player's on {@code victim} is multiplied by for the hangman's rope. */
     public static float finishing(Player player, LivingEntity victim) {
         return victim.getHealth() <= victim.getMaxHealth() * NEARLY ? HANGING_ROPE.more(player) : 1.0F;
+    }
+
+    /** What a blow of the player's on {@code victim} is multiplied by for the first chisel: only while nothing has hurt it yet. */
+    public static float opening(Player player, LivingEntity victim) {
+        return victim.getHealth() >= victim.getMaxHealth() * WHOLE ? FIRST_CHISEL.more(player) : 1.0F;
+    }
+
+    /** What a blow at the player is multiplied by for the heart of the bog. */
+    public static float enduring(Player player) {
+        return player.getHealth() <= player.getMaxHealth() * NEARLY ? BOG_HEART.less(player) : 1.0F;
     }
 
     public boolean on(Player player) {

@@ -11,7 +11,7 @@ Part of the map "Вышний Острог". What is common to the whole map is 
   in the ridge that opens from the other side -> the Weir (the Wallower: a floor under the shallows; a seal behind
   him) -> the mill (hearth, anvil) -> the withy wood -> the island (the Weeping Mother) -> the grove behind her.
   Water to the knee slows and stops the roll, deep water is swum: the roads are what a player keeps to, and what
-  lives in the water waits beside them. Left for later: a barred way out of the grove.
+  lives in the water waits beside them. The grate behind the grove, and the road to the skete from the mill: `docs/places/ways.md`.
 
 ## Its dead and its lords
 

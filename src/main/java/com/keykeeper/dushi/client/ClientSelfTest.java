@@ -597,6 +597,11 @@ public final class ClientSelfTest {
         attack(com.keykeeper.dushi.entity.UnhewnEntity.class, com.keykeeper.dushi.entity.UnhewnEntity.SMASH, 27);
         shot("q3_side_smash_struck");
         rest();
+        command(gone, look(0.5, 0.5, 0, -8), summon("first_hewn", -1.0, 6.5, ",Phase:2"), summon("unhewn", 3.0, 6.5, ",Phase:2"));
+        shot("q3_first_hewn", 30);
+        attack(com.keykeeper.dushi.entity.FirstHewnEntity.class, com.keykeeper.dushi.entity.UnhewnEntity.SMASH, 27);
+        shot("q3_first_hewn_smash");
+        rest();
         command(gone, look(0.5, 0.5, 0, -8), summon("taskmaster", 0.5, 6.0, ""), "time set 18000");
         shot("q4_taskmaster_night", 30);
         command("time set 6000");
@@ -691,6 +696,11 @@ public final class ClientSelfTest {
         rest();
         command(look(2.5, 0.5, 25, -10));
         shot("s3_lanky_front_quarter");
+        command(gone, look(0.5, 0.0, 0, -12), summon("old_lanky", -1.0, 6.5, ""), summon("lanky", 2.5, 6.5, ""));
+        shot("s3_old_lanky", 30);
+        attack(com.keykeeper.dushi.entity.OldLankyEntity.class, com.keykeeper.dushi.entity.LankyEntity.SLAM, 23);
+        shot("s3_old_lanky_slam");
+        rest();
         command(gone, look(0.5, 1.5, 0, 5), summon("wisp", 0.5, 4.5, ""), "time set 18000");
         shot("s4_wisp_night", 20);
         attack(com.keykeeper.dushi.entity.WispEntity.class, com.keykeeper.dushi.entity.WispEntity.BOLT, 20);

@@ -715,7 +715,7 @@ class Skete:
 
     def store(self):
         """Behind the White Tent: the court where the candles are kept, racks of them, a hearth under a roof of
-        boards, and a way on through the rock that is barred."""
+        boards, and a way on through the rock."""
         b, g = self.b, self.g
         b.zone = 'white_tent'
         cx, cz = STORE
@@ -750,19 +750,15 @@ class Skete:
         self.keep(cx + 3, tz + 4, cx + 5, tz + 6)
         self.lamp(cx - 5, tz + 4)
         self.lamp(cx + 6, tz + 8)
-        # the way on, barred (a gate nothing in the map opens): east out of the court
+        # the way on, east out of the court (its door and the road to the Mire: gen_ways.road_of_the_three)
         gx = max(x for (x, z) in self.mask if z == TENT[1] + 8)
         for x in range(gx - 2, gx + 4):
             for z in range(TENT[1] + 7, TENT[1] + 10):
                 if (x, z) in self.mask:
                     self.taken.add((x, z))
-        for y in (g + 1, g + 2, g + 3):
-            b.set(gx + 1, y, TENT[1] + 8, f'{MOD}:locked_gate[axis=z,lock=none]')
         for z in (TENT[1] + 7, TENT[1] + 9):
             b.fill(gx + 1, g + 1, z, gx + 1, g + 4, z, lining)
         b.set(gx + 1, g + 4, TENT[1] + 8, lining(gx + 1, g + 4, TENT[1] + 8))
-        b.fill(gx + 2, g + 1, TENT[1] + 8, gx + 3, g + 3, TENT[1] + 8, AIR)       # a little of the way behind it, to be seen through the bars
-        self.barred = (gx + 1, TENT[1] + 8)
 
     # ------------------------------------------------------------------ what grows
 

@@ -567,6 +567,7 @@ public class Dushi {
     public static final DeferredItem<Item> STUBBLE_KEY = ITEMS.registerItem("stubble_key", props -> new Item(props.stacksTo(1).rarity(Rarity.UNCOMMON).fireResistant()));
     /** Opens the Lower Grate, in the south wall of the quarry's sump: the way down to the Sky Beneath. It lies in the Miller's granary. */
     public static final DeferredItem<Item> DEPTHS_KEY = ITEMS.registerItem("depths_key", props -> new Item(props.stacksTo(1).rarity(Rarity.UNCOMMON).fireResistant()));
+    public static final DeferredItem<Item> OLD_KEY = ITEMS.registerItem("old_key", props -> new Item(props.stacksTo(1).rarity(Rarity.UNCOMMON).fireResistant()));
     /** The seventh key, the keykeeper's own: it fits the seventh socket of the clock. He gives it to whoever has put the Coming down. */
     public static final DeferredItem<Item> CLOCK_KEY = ITEMS.registerItem("clock_key", props -> new Item(props.stacksTo(1).rarity(Rarity.UNCOMMON).fireResistant()));
     public static final DeferredItem<com.keykeeper.dushi.item.PowderPotItem> POWDER_POT = ITEMS.registerItem("powder_pot",
@@ -629,6 +630,11 @@ public class Dushi {
             "blind_crawler", com.keykeeper.dushi.entity.BlindCrawlerEntity::new, MobCategory.MONSTER, b -> b.sized(0.9F, 0.9F).eyeHeight(0.6F).clientTrackingRange(8));
     public static final DeferredHolder<EntityType<?>, EntityType<com.keykeeper.dushi.entity.UnhewnEntity>> UNHEWN = ENTITIES.registerEntityType(
             "unhewn", com.keykeeper.dushi.entity.UnhewnEntity::new, MobCategory.MONSTER, b -> b.sized(1.1F, 2.7F).eyeHeight(2.4F).clientTrackingRange(10).fireImmune());
+    /** The two strong dead behind the old grates: larger kin of the Unhewn and of the lanky one (their size is their attribute, SCALE). */
+    public static final DeferredHolder<EntityType<?>, EntityType<com.keykeeper.dushi.entity.FirstHewnEntity>> FIRST_HEWN = ENTITIES.registerEntityType(
+            "first_hewn", com.keykeeper.dushi.entity.FirstHewnEntity::new, MobCategory.MONSTER, b -> b.sized(1.1F, 2.7F).eyeHeight(2.4F).clientTrackingRange(12).fireImmune());
+    public static final DeferredHolder<EntityType<?>, EntityType<com.keykeeper.dushi.entity.OldLankyEntity>> OLD_LANKY = ENTITIES.registerEntityType(
+            "old_lanky", com.keykeeper.dushi.entity.OldLankyEntity::new, MobCategory.MONSTER, b -> b.sized(0.7F, 3.3F).eyeHeight(3.0F).clientTrackingRange(12));
     public static final DeferredHolder<EntityType<?>, EntityType<com.keykeeper.dushi.entity.TaskmasterEntity>> TASKMASTER = ENTITIES.registerEntityType(
             "taskmaster", com.keykeeper.dushi.entity.TaskmasterEntity::new, MobCategory.MONSTER, b -> b.sized(1.5F, 3.4F).eyeHeight(2.9F).clientTrackingRange(12));
     public static final DeferredHolder<EntityType<?>, EntityType<com.keykeeper.dushi.entity.StoneEaterEntity>> STONE_EATER = ENTITIES.registerEntityType(
@@ -776,10 +782,12 @@ public class Dushi {
         egg("gravedigger", GRAVEDIGGER);
         egg("blind_crawler", BLIND_CRAWLER);
         egg("unhewn", UNHEWN);
+        egg("first_hewn", FIRST_HEWN);
         egg("taskmaster", TASKMASTER);
         egg("stone_eater", STONE_EATER);
         egg("bone_pike", BONE_PIKE);
         egg("lanky", LANKY);
+        egg("old_lanky", OLD_LANKY);
         egg("wisp", WISP);
         egg("wallower", WALLOWER);
         egg("weeping_mother", WEEPING_MOTHER);
@@ -845,6 +853,7 @@ public class Dushi {
                 output.accept(STUBBLE_KEY.get());
                 output.accept(DEPTHS_KEY.get());
                 output.accept(CLOCK_KEY.get());
+                output.accept(OLD_KEY.get());
                 output.accept(NAMELESS_SOUL.get());
                 output.accept(GREAT_SOUL.get());
                 output.accept(OVERSEER_SOUL.get());
@@ -909,10 +918,12 @@ public class Dushi {
             event.put(GRAVEDIGGER.get(), GravediggerEntity.createAttributes().build());
             event.put(BLIND_CRAWLER.get(), com.keykeeper.dushi.entity.BlindCrawlerEntity.createAttributes().build());
             event.put(UNHEWN.get(), com.keykeeper.dushi.entity.UnhewnEntity.createAttributes().build());
+            event.put(FIRST_HEWN.get(), com.keykeeper.dushi.entity.FirstHewnEntity.createAttributes().build());
             event.put(TASKMASTER.get(), com.keykeeper.dushi.entity.TaskmasterEntity.createAttributes().build());
             event.put(STONE_EATER.get(), com.keykeeper.dushi.entity.StoneEaterEntity.createAttributes().build());
             event.put(BONE_PIKE.get(), com.keykeeper.dushi.entity.BonePikeEntity.createAttributes().build());
             event.put(LANKY.get(), com.keykeeper.dushi.entity.LankyEntity.createAttributes().build());
+            event.put(OLD_LANKY.get(), com.keykeeper.dushi.entity.OldLankyEntity.createAttributes().build());
             event.put(WISP.get(), com.keykeeper.dushi.entity.WispEntity.createAttributes().build());
             event.put(WALLOWER.get(), com.keykeeper.dushi.entity.WallowerEntity.createAttributes().build());
             event.put(WEEPING_MOTHER.get(), com.keykeeper.dushi.entity.WeepingMotherEntity.createAttributes().build());

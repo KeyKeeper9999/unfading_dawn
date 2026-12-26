@@ -54,6 +54,8 @@ public class LockedGateBlock extends Block {
         STUBBLE("stubble", () -> Dushi.STUBBLE_KEY.get()),
         /** The Lower Grate, in the south wall of the quarry's sump: the way down to the Sky Beneath. Its key lies in the granary behind the Hollow Miller. */
         DEPTHS("depths", () -> Dushi.DEPTHS_KEY.get()),
+        /** The old grates in the quarry's barred drift and behind the Mother's grove; one key for both, in the diggers' camp under the fields of the Stubble. */
+        OLD("old", () -> Dushi.OLD_KEY.get()),
         /** A gate whose key is not in the map yet: a way that is being kept for a place still to come. Nothing opens it. */
         NONE("none", () -> null);
 

@@ -103,10 +103,12 @@ public final class SelfTest {
         types.add(Dushi.GRAVEDIGGER.get());
         types.add(Dushi.BLIND_CRAWLER.get());
         types.add(Dushi.UNHEWN.get());
+        types.add(Dushi.FIRST_HEWN.get());
         types.add(Dushi.TASKMASTER.get());
         types.add(Dushi.STONE_EATER.get());
         types.add(Dushi.BONE_PIKE.get());
         types.add(Dushi.LANKY.get());
+        types.add(Dushi.OLD_LANKY.get());
         types.add(Dushi.WISP.get());
         types.add(Dushi.WALLOWER.get());
         types.add(Dushi.WEEPING_MOTHER.get());
@@ -337,8 +339,8 @@ public final class SelfTest {
         }
         int index = 0;
         for (Map.Entry<EntityType<? extends SoulsMob>, int[]> entry : drillPlan().entrySet()) {
-            // nine to a row: six rows are all the floor holds, and one set down past its edge falls and finishes nothing
-            BlockPos at = new BlockPos(-36 + (index % 9) * 9, FLOOR_Y + 1, -34 + (index / 9) * 13);
+            // nine to a row: seven rows are all the floor holds, and one set down past its edge falls and finishes nothing
+            BlockPos at = new BlockPos(-36 + (index % 9) * 9, FLOOR_Y + 1, -39 + (index / 9) * 12);
             if (entry.getKey() == Dushi.BONE_PIKE.get()) {
                 // a pike is drilled in water: on a dry floor all it does is flounder
                 for (BlockPos pos : BlockPos.betweenClosed(at.offset(-2, -2, -2), at.offset(2, -1, 9))) {
@@ -400,11 +402,13 @@ public final class SelfTest {
         plan.put(Dushi.WITHERED.get(com.keykeeper.dushi.entity.WitheredEntity.Kind.SAPPER).get(), new int[] {9, 10});
         plan.put(Dushi.BLIND_CRAWLER.get(), new int[] {3, 1, 2});
         plan.put(Dushi.UNHEWN.get(), new int[] {1, 2, 3});
+        plan.put(Dushi.FIRST_HEWN.get(), new int[] {1, 2, 3});
         plan.put(Dushi.TASKMASTER.get(), new int[] {1, 2, 3, 4, 5});
         plan.put(Dushi.STONE_EATER.get(), new int[] {1, 2, 3, 4, 5});
         // the Mire (the Weeping Mother's whirl is hers only when she is hurt, but the move itself can be asked for)
         plan.put(Dushi.BONE_PIKE.get(), new int[] {1, 2, 3});
         plan.put(Dushi.LANKY.get(), new int[] {1, 2, 3});
+        plan.put(Dushi.OLD_LANKY.get(), new int[] {1, 2, 3});
         plan.put(Dushi.WISP.get(), new int[] {1});
         plan.put(Dushi.WALLOWER.get(), new int[] {1, 2, 3, 4, 5});
         plan.put(Dushi.WEEPING_MOTHER.get(), new int[] {1, 2, 3, 4, 5, 6});

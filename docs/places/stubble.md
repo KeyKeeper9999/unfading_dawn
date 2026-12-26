@@ -35,7 +35,7 @@ Part of the map "Вышний Острог". What is common to the whole map is 
   floor (fog in its west door; the Hollow Miller; its east door sealed), over it a gallery with a rail, a tower of
   boards on eight ribs narrowing to a cap, and four lattice sails at the top facing the yard (`TOWER_R`, `TOWER_H`,
   `SAIL`) -> the granary, a house of field stone under straw against the rock behind the mill, with no door but the
-  mill's (hearth `granary`, a chest, and a grate into the rock nothing opens: `Stubble.barred`).
+  mill's (hearth `granary`, a chest, and stairs down into the rock, to the quarry: `docs/places/ways.md`).
 - North of the mill the corn still stands, behind the fence the fields end at (`FENCE_Z`); a door in it
   (`gen_stubble.DOOR`, iron between two posts, a lever on the corn's side) is the short way back to the fields.
 - Everything is on the valley's level. The two lords' marks are more than forty blocks apart either way, so that the

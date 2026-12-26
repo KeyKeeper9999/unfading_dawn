@@ -4,15 +4,22 @@
    "stubble_mill",
    "depths_brink",
    "depths_island",
-   "depths_water"
+   "depths_water",
+   "old_way",
+   "quarry_sealed",
+   "mire_sealed"
   ],
   "mobs": {
    "bolt:0": 1,
    "clockhand:0": 2,
    "deepling:0": 5,
+   "digger:3": 2,
+   "first_hewn:0": 1,
    "gut:0": 1,
    "handwalker:0": 4,
    "longarm:0": 3,
+   "old_lanky:0": 1,
+   "sapper:3": 1,
    "stray_shadow:0": 6,
    "usher:0": 1
   },

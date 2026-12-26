@@ -19,7 +19,7 @@ The story the map tells, the traders and items agreed for the next round, and th
 This file holds what is common to the whole mod. Read the others only for the work in hand, and write new knowledge
 into the file of its place or topic - here only what every chat needs:
 
-- `docs/places/borough.md`, `stockade.md`, `quarry.md`, `mire.md`, `firwood.md`, `wharf.md`, `stubble.md`, `depths.md` - a place: its way through,
+- `docs/places/borough.md`, `stockade.md`, `quarry.md`, `mire.md`, `firwood.md`, `wharf.md`, `stubble.md`, `depths.md`, `ways.md` (what is behind the old barred ways) - a place: its way through,
   its levels, what is left for later, and its own dead and lords (their classes and what is particular about each);
 - `docs/map.md` - how the map is generated, set down and checked, and the things learnt the hard way about it;
 - `docs/animation.md` - poses, held things, moves: the rules learnt;
@@ -163,7 +163,7 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
   Mire's coat of scales, a seaman's oilskins). A gift is a function of `Gear` asked where the thing happens (`staminaRegen`,
   `blockCost`, `drowse`, `blastShare`, `wading`, `fireShare`, `thrown`: how far a blow throws - asked by `SoulsMob.shove` and by both
   of its hits); a blow that must be known for what it is says so while it lands (`SoulsMob.rockfall`).
-- `Charm` + `item/CharmItem` - the charms: fourteen small things, one or two to a place, one worn at a time (`PlayerSoul.charm`,
+- `Charm` + `item/CharmItem` - the charms: sixteen small things, one or two to a place, one worn at a time (`PlayerSoul.charm`,
   kept through death). A charm is put on by using it and the one worn before comes back into the hand; it is taken off at
   a hearth (`HearthScreen`) and shown beside the flask (`SoulsHud`). What each gives is asked of the enum where the thing
   happens (`Charm.X.more(player)`, `.less(player)`, `.on(player)`). A new charm is an entry there, an icon, its two texts
@@ -243,7 +243,7 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
     it puts together the land, `gen_village.py` (the Dead Borough), `gen_map.py` (the High Stockade),
     `gen_quarry.py` (the White Pit), `gen_swamp.py` (the Mire), `gen_skete.py` (the Black Firwood), `gen_shore.py`
     (the Morning Wharf), `gen_stubble.py` (the Stubble and its open country; `preview_stubble.py DIR` builds that place alone, in half a minute)
-    and `gen_depths.py` (the Sky Beneath: caves far under the ground, the great ones with a sky; `preview_depths.py DIR` builds it alone in seconds and walks it); without a preview directory it takes about three and a half minutes, with one about six;
+    `gen_ways.py` (the barred ways between them) and `gen_depths.py` (the Sky Beneath: caves far under the ground, the great ones with a sky; `preview_depths.py DIR` builds it alone in seconds and walks it); without a preview directory it takes about three and a half minutes, with one about six;
   - `balance.py` - the sums of the map's progression (`PYTHONPATH=tools python3 tools/balance.py`): it reads
     `map/census.json`, which `gen_world.py` writes (what comes into reach before each lord), so it takes a second -
     run it after `gen_world.py` when the map changed, and by itself when only numbers in the Java changed.
@@ -255,8 +255,7 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
 
 - Item icons are 16x16 in the style of the game's own; 32x32 only for the two-handed weapons. Mobs and blocks are models.
 - A weapon's damage, speed and reach are ordinary item attributes; stamina cost, scaling and backstab live in `WeaponItem`.
-- A block state property needs two values at least (the game refuses to register a block otherwise): the second
-  `Lock` is the gate nothing opens.
+- A block state property needs two values at least (the game refuses to register a block otherwise).
 - In this version a loot entry's functions are written under the key `modifier` and a pool's conditions under
   `condition` (see `gen_data.py`); `functions`/`conditions` are silently ignored.
 - The floor of a yard must not be dirt or grass: trees and flowers are planted after structures and grow through it.

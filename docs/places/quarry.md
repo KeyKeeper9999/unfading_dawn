@@ -14,7 +14,7 @@ Part of the map "Вышний Острог". What is common to the whole map is 
   from inside: the short way from the hearth) -> the Wheel Hall (the Taskmaster; a seal behind him) -> the sump
   (hearth) -> the lower workings (crawlers: creep past them along the far wall) -> the Breach (the Stone-Eater) ->
   the crack. Three levels: `TOP` eight over the valley's ground, `MID` six under it, `LOW` thirteen under it.
-  Left for later: a barred drift north out of the lower workings, the fissure behind the Breach.
+  The barred drift out of the lower workings and the fissure behind the Breach go on: `docs/places/ways.md`.
 
 ## Its dead and its lords
 

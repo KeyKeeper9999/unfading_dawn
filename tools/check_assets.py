@@ -16,8 +16,8 @@ items = set(re.findall(r'(?:weapon|shield|registerItem|registerSimpleItem)\("(\w
 spells = re.findall(r'^\s+[A-Z_]+\("(\w+)", SpellSchool', open(f'{J}/Spell.java').read(), re.M)
 bolts = re.findall(r'^\s+[A-Z_]+\("(\w+)", [\d.]+, [\d.]+\)', open(f'{J}/entity/SpellBoltEntity.java').read(), re.M)
 kinds = re.findall(r'^\s+[A-Z_]+\("(withered_\w+)"', open(f'{J}/entity/WitheredEntity.java').read(), re.M)
-mobs = kinds + ['rust_knight', 'gilded_knight', 'keykeeper', 'overseer', 'chaplain', 'carrion_hound', 'gravedigger', 'blind_crawler', 'unhewn', 'taskmaster',
-               'stone_eater', 'bone_pike', 'lanky', 'wisp', 'wallower', 'weeping_mother', 'wakeful', 'waker', 'sleeper', 'waxen', 'sleep_moth', 'shatun', 'elder',
+mobs = kinds + ['rust_knight', 'gilded_knight', 'keykeeper', 'overseer', 'chaplain', 'carrion_hound', 'gravedigger', 'blind_crawler', 'unhewn', 'first_hewn', 'taskmaster',
+               'stone_eater', 'bone_pike', 'lanky', 'old_lanky', 'wisp', 'wallower', 'weeping_mother', 'wakeful', 'waker', 'sleeper', 'waxen', 'sleep_moth', 'shatun', 'elder',
                'dockhand', 'harpooner', 'oarsman', 'pilot', 'sand_crab', 'skua', 'helmsman', 'capsized',
                'reaper', 'mower', 'sackman', 'scorched', 'scarecrow', 'stook', 'sungazer', 'scorched_warden', 'hollow_miller',
                'usher', 'stray_shadow', 'longarm', 'handwalker', 'deepling', 'gut', 'clockhand', 'bolt', 'coming']
@@ -96,7 +96,7 @@ for name in entities:
             problems.append(f'{l}: no name for entity {name}')
 for tex in re.findall(r'"(textures/entity/[\w/]+\.png)"', ''.join(open(f).read() for f in glob.glob(f'{J}/client/*.java'))):
     need(f'{A}/{tex}', 'entity texture')
-for kind in kinds + ['blind_crawler', 'unhewn', 'unhewn_glow', 'taskmaster', 'taskmaster_glow', 'stone_eater', 'stone_eater_glow', 'bone_pike',
+for kind in kinds + ['blind_crawler', 'unhewn', 'unhewn_glow', 'first_hewn', 'first_hewn_glow', 'old_lanky', 'old_lanky_glow', 'taskmaster', 'taskmaster_glow', 'stone_eater', 'stone_eater_glow', 'bone_pike',
                      'bone_pike_glow', 'lanky', 'lanky_glow', 'wisp', 'wisp_glow', 'wallower', 'wallower_glow', 'weeping_mother', 'weeping_mother_glow', 'wakeful', 'wakeful_glow', 'waker', 'waker_glow', 'sleeper',
                      'waxen', 'waxen_glow', 'sleep_moth', 'sleep_moth_glow', 'shatun', 'shatun_glow', 'elder', 'elder_glow', 'elder_asleep_glow',
                      'dockhand', 'harpooner', 'oarsman', 'pilot', 'pilot_glow', 'helmsman', 'helmsman_glow', 'sand_crab', 'skua', 'capsized', 'capsized_glow',

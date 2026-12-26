@@ -99,6 +99,7 @@ for key, ru, en in (
         ('bolt_soul', 'Душа Затвора', 'Soul of the Bolt'), ('coming_soul', 'Душа Грядущего', 'Soul of the Coming'),
         ('depths_key', 'Ключ от Нижней решётки', 'Key to the Lower Grate'),
         ('clock_key', 'Ключ часов', 'Key of the Clock'),
+        ('old_key', 'Ключ от старых решёток', 'Key to the Old Grates'),
         ('clock_brass', 'Часовая латунь', 'Brass of the Clock'), ('dusk_sliver', 'Осколок Исподнего неба', 'Sliver of the Sky Beneath'),
         ('minute_hand', 'Минутная стрелка', 'Minute Hand'), ('usher_nail', 'Ноготь Провожатого', "Usher's Nail"), ('bolt_bob', 'Маятник Затвора', 'Bob of the Bolt'),
         ('coming_mask', 'Лик Грядущего', 'Face of the Coming'),
@@ -125,7 +126,10 @@ CHARMS = (('coffin_nail', 'Гробовой гвоздь', 'Coffin Nail', 'Мё�
           ('twin_ear', 'Двойной колос', 'Twin Ear', 'Глоток из фляги не тратится в %s%% случаев', 'A gulp of the flask is not spent %s%% of the time'),
           ('hanging_rope', 'Обрывок верёвки', "Hangman's Rope", 'Кому осталось меньше трети жизни, того бьёшь на %s%% сильнее',
            'Whoever has less than a third of its life left is struck %s%% harder'),
-          ('spare_second', 'Лишняя секунда', 'The Spare Second', 'В перекате тебя не достать на %s%% дольше', 'A roll lets blows through for %s%% longer'))
+          ('spare_second', 'Лишняя секунда', 'The Spare Second', 'В перекате тебя не достать на %s%% дольше', 'A roll lets blows through for %s%% longer'),
+          ('first_chisel', 'Первый резец', 'The First Chisel', 'Первый удар по нетронутому врагу сильнее на %s%%', 'The first blow at an unhurt foe is %s%% harder'),
+          ('bog_heart', 'Сердце топи', 'Heart of the Bog', 'Когда осталось меньше трети здоровья, раны легче на %s%%',
+           'With less than a third of your health left, blows hurt %s%% less'))
 for key, ru, en, ru_d, en_d in CHARMS:
     t(f'item.{M}.{key}', ru, en)
     t(f'tooltip.{M}.charm.{key}', ru_d, en_d)
@@ -143,9 +147,9 @@ MOBS = (('withered_prisoner', 'Истлевший узник', 'Withered Prisone
         ('withered_watchman', 'Истлевший сторож', 'Withered Watchman'), ('carrion_hound', 'Трупный пёс', 'Carrion Hound'),
         ('gravedigger', 'Могильщик Посада', 'Gravedigger of the Borough'),
         ('withered_digger', 'Истлевший ломщик', 'Withered Digger'), ('withered_barrowman', 'Истлевший тачечник', 'Withered Barrowman'),
-        ('withered_sapper', 'Истлевший подрывник', 'Withered Sapper'), ('blind_crawler', 'Слепыш', 'Blind Crawler'), ('unhewn', 'Недотёс', 'The Unhewn'),
+        ('withered_sapper', 'Истлевший подрывник', 'Withered Sapper'), ('blind_crawler', 'Слепыш', 'Blind Crawler'), ('unhewn', 'Недотёс', 'The Unhewn'), ('first_hewn', 'Первотёс', 'The First-Hewn'),
         ('taskmaster', 'Десятник Каменоломни', 'Taskmaster of the Quarry'), ('stone_eater', 'Камнеед', 'The Stone-Eater'),
-        ('withered_drowned', 'Утопленник', 'The Drowned'), ('bone_pike', 'Костяная щука', 'Bone Pike'), ('lanky', 'Жердяй', 'The Lanky One'),
+        ('withered_drowned', 'Утопленник', 'The Drowned'), ('bone_pike', 'Костяная щука', 'Bone Pike'), ('lanky', 'Жердяй', 'The Lanky One'), ('old_lanky', 'Старый Жердяй', 'The Old Lanky One'),
         ('wisp', 'Болотный огонёк', 'Marsh Wisp'), ('wallower', 'Омутник', 'The Wallower'), ('weeping_mother', 'Плакучая', 'The Weeping Mother'),
         ('wakeful', 'Бдящий', 'The Wakeful'), ('waker', 'Будильщик', 'The Waker'), ('sleeper', 'Задремавший', 'The Dozer'),
         ('waxen', 'Восковик', 'The Waxen'), ('sleep_moth', 'Сонница', 'Sleep Moth'), ('shatun', 'Шатун', 'The Shatun'),
@@ -542,6 +546,9 @@ t(f'block.{M}.sky_lid', 'Исподнее небо', 'Sky Beneath')
 t(f'block.{M}.sludge', 'Тина', 'Sludge')
 t(f'entity.{M}.mud_glob', 'Ком тины', 'Clot of Sludge')
 t(f'entity.{M}.root', 'Корень Плакучей', 'Root of the Weeping Mother')
+t(f'message.{M}.gate_locked.old', 'Заперто. Решётку ставили каменотёсы, и ключ унесли с собой — под поля.',
+  'Locked. The quarrymen set this grate, and took the key away with them, under the fields.')
+t(f'message.{M}.gate_opened.old', 'Старая решётка отперта', 'The old grate is unlocked')
 t(f'message.{M}.gate_locked.none', 'Заперто. Ключа от этого замка здесь нет.', 'Locked. The key to this lock is not in these parts.')
 t(f'message.{M}.gate_opened.none', 'Решётка поддалась', 'The grate gives way')
 t(f'block.{M}.shard_heap', 'Тлеющий осколок', 'Glowing Shard')

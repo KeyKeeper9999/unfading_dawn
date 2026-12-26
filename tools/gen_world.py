@@ -20,6 +20,7 @@ import gen_quarry
 import gen_shore
 import gen_skete
 import gen_depths
+import gen_ways
 import gen_stubble
 import gen_swamp
 import gen_village
@@ -129,6 +130,7 @@ class World:
         self.shore = gen_shore.Shore(self.b, GY, D, W)
         self.stubble = gen_stubble.Stubble(self.b, GY)
         self.depths = gen_depths.Depths(self.b, GY)
+        self.ways = gen_ways.Ways(self.b, GY)
         self.keep = set()                # columns of the valley where nothing may grow: roads, the feet of walls
 
     # ------------------------------------------------------------------ the shape of the gorge
@@ -442,6 +444,7 @@ class World:
         self.stubble.build(self.height)
         b.zone = 'under_sky'
         self.depths.build()
+        self.ways.build()
         self.woods()
         self.tiers()
         return b
@@ -591,6 +594,8 @@ def views(w):
     out.append(('time', BLUE_HOUR))
     out += w.depths.views()
     out.append(('time', 18000))
+    for view in w.ways.views():                                  # what is behind the old grates (one mouth opens on the Mire's day)
+        out += [('time', MURK), view, ('time', 18000)] if view[0] == 'ways_mouth_in_the_mire' else [view]
     out += [v for v in clock_views(w) if not clock_ending(v[0])]
     return out
 
@@ -640,6 +645,7 @@ def probes(w):
     out += w.shore.probes()
     out += w.stubble.probes()
     out += w.depths.probes()
+    out += w.ways.probes()
     return out
 
 
@@ -711,7 +717,7 @@ if __name__ == '__main__':
         json.dump(census, f, indent=1, sort_keys=True)
         f.write('\n')
     for kind, x, y, z in b.marks:
-        tall = 8 if kind == 'coming' else 6 if kind in ('weeping_mother', 'scorched_warden') else 4 if kind in ('lanky', 'elder', 'usher') else 3 if kind in (
+        tall = 8 if kind == 'coming' else 5 if kind in ('first_hewn', 'old_lanky') else 6 if kind in ('weeping_mother', 'scorched_warden') else 4 if kind in ('lanky', 'elder', 'usher') else 3 if kind in (
             'gut', 'clockhand', 'bolt', 'deepling',
             'hollow_miller', 'mower', 'sackman', 'scarecrow', 'stook', 'sungazer',
             'gravedigger', 'overseer', 'chaplain', 'knight', 'gilded', 'unhewn', 'taskmaster', 'stone_eater', 'shatun', 'waxen', 'helmsman', 'capsized',
@@ -776,7 +782,7 @@ if __name__ == '__main__':
                     f.write(name + ' ' + ' '.join(f'{v_:.2f}' for v_ in world(*eye, spawn) + world(*look, spawn)) + '\n')
             f.write(f'kill {MOD}:{boss} ' + ' '.join(f'{v_:.2f}' for v_ in world(*b.seals[boss][0], spawn)) + '\n')
         # and tries the locked gate without its key and with it
-        for key in ('quarry_key', 'mire_key', 'firwood_key', 'shore_key', 'stubble_key', 'depths_key'):
+        for key in ('quarry_key', 'mire_key', 'firwood_key', 'shore_key', 'stubble_key', 'depths_key', 'old_key', 'old_key_grove'):
             f.write('gate ' + ' '.join(f'{v_:.2f}' for v_ in world(*sorted(b.seals[key])[0], spawn)) + '\n')
         # and last the endings of the clock, in the same world: the bell lays down everything that lived, which the lords' pictures must not see
         f.write('time 18000\n')                                # (the borough's night, where the tower stands: the lords' places have left the clock at their own hours)
