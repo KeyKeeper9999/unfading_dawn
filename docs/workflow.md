@@ -45,7 +45,7 @@ Limits go on what is read and written, not on time spent waiting. One long chat 
 
 ## Making the mod right
 
-- Own world, "in the spirit of", no copies of characters, bosses, items, names or levels of existing games; every sound synthesised.
+- Own world, "in the spirit of", no copies of characters, bosses, items, names or levels of existing games; voices, magic and music are synthesised, iron, swings, wood, water and bells come from CC0 recordings (`tools/recorded.py`).
 - Generated files (textures, models, `sounds.json`, lang, the map's plan) are never edited by hand: change the generator. Animations are hand-written.
 - A place has its own hour and look, its own dead (unique creatures welcome), two lords, hearths, and the key to the next place behind the second lord.
 - A mob has a spawn egg, sounds, subtitles, a name in Russian and English. A lord has a bar, phases, several moves with a readable wind-up.
