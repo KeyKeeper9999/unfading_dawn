@@ -301,7 +301,7 @@ class Ways:
             ('ways_mouth_in_the_mire', (442, g + 3, 489), (443.5, g + 2, 477)),
             ('ways_drift_grate', (23, low + 2.6, DRIFT[1] + 0.5), (34, low + 2.4, DRIFT[1] + 0.5)),
             ('ways_drift_hall', (hx - 7, low + 2.8, hz + 1.5), (hx + 4, low + 2.6, hz - 1)),
-            ('ways_drift_hole', (hx + 2, low + 4, hz + 1), (PIT[0] + 0.5, low - 5, PIT[1])),
+            ('ways_drift_hole', (hx - 4, low + 4.5, hz - 1.5), (PIT[0] + 0.5, low - 3, PIT[1] + 0.5)),
             ('ways_grove_grate', (GROVE[0] + 0.5, g + 2.6, GROVE[1] - 6), (GROVE[0] + 0.5, g + 2, GROVE[1] + 2)),
             ('ways_hollow', (ox + 0.5, den + 2.8, oz - HOLLOW_R + 2), (ox + 0.5, den + 3.4, oz + 4)),
             ('ways_hollow_from_the_side', (ox - 7, den + 4, oz + 1), (ox + 4, den + 3, oz + 3)),

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Synthesises every sound of the mod from scratch (no samples) and writes mono Ogg Vorbis files and sounds.json.
+"""Makes every sound of the mod and writes mono Ogg Vorbis files and sounds.json. Voices, magic, drones and music are synthesised;
+iron, swings, wood, water and the great bells stand on field recordings (recorded.py; tools/recordings, all CC0).
 Run from the repo root; needs numpy, scipy and ffmpeg. Pass a directory to also get a sheet of spectrograms."""
 import json
 import os
@@ -10,6 +11,8 @@ import tempfile
 import numpy as np
 from scipy import signal
 from scipy.io import wavfile
+
+import recorded
 
 SR = 44100
 A = 'src/main/resources/assets/unfading_dawn'
@@ -120,16 +123,19 @@ def voice(freq, dur, formants, breath=0.25, jitter=0.03, rough=0.0):
     return out
 
 
-def clang(freq, dur, partials=((1.0, 1.0, 0.25), (2.32, 0.6, 0.16), (3.9, 0.45, 0.1), (5.6, 0.3, 0.07), (7.7, 0.2, 0.05)), strike=0.4):
-    """Struck metal: partials that do not line up, each dying at its own rate, and the click of the blow."""
-    out = np.zeros(int(SR * dur))
-    for mult, amp, tau in partials:
-        out += amp * tone(freq * mult, dur, rng.uniform(0, 6)) * decay(dur, tau * dur / 0.5)
-    click = highpass(noise(dur), 2500) * decay(dur, 0.006) * strike
-    return (out + click) * env(dur, 0.001, 0.02)
+def clang(freq, dur, strike=0.4):
+    """Struck iron: a beam or a sledge under 700, an anvil's hard steel from there to 1700, an edge above."""
+    name = 'iron' if freq < 700 else 'steel' if freq < 1700 else 'blade'
+    return recorded.hit(name, dur, {'iron': freq * 3.0, 'steel': freq * 2.4, 'blade': freq * 2.2}[name], (strike,)) * 1.5
 
 
 def whoosh(dur, lo, hi, peak_at=0.5, width=0.5):
+    """A swing: a blade, a beam or a limb through the air."""
+    return recorded.air(dur, hi, peak_at, (lo, width))
+
+
+def gust(dur, lo, hi, peak_at=0.5, width=0.5):
+    """Air that nobody swings: a flame catching, a mist, a dive."""
     centre = lo + (hi - lo) * np.exp(-((t(dur) / dur - peak_at) ** 2) / 0.05)
     e = np.exp(-((t(dur) / dur - peak_at) ** 2) / 0.045)
     return moving_bandpass(noise(dur), centre, width) * e
@@ -182,7 +188,18 @@ def chime(freq, dur, bright=1.0):
     return out * env(dur, 0.002, 0.05)
 
 
-S = {}
+class Sounds(dict):
+    """Every sound under its name; which of them stand on recordings is noted as they are made."""
+    recorded = set()
+
+    def __setitem__(self, name, x):
+        if recorded.used:
+            self.recorded.add(name)
+        recorded.used = False
+        super().__setitem__(name, x)
+
+
+S = Sounds()
 
 # ============================================================== the withered: dry throats, no words left
 RASP = ((520, 110, 1.0), (1150, 160, 0.7), (2500, 300, 0.35))
@@ -209,6 +226,11 @@ S['withered/death'] = reverb(voice(sweep(170, 55, d, 0.6), d, RASP, breath=0.9, 
 
 # ============================================================== the rust knight: breath in a helmet, plate
 def plate(freq, dur, bright=1.0, seed=0):
+    """A plate of a harness knocked by another."""
+    return recorded.hit('plate' if freq > 450 else 'dull', dur, freq * 2.6, (seed,))
+
+
+def chip(freq, dur, bright=1.0, seed=0):
     """A plate of armour struck or knocked against another: many partials that do not line up, crowded towards the
     top the way a sheet of steel rings, the high ones dying first, and the hard bright crack of metal on metal. (A few
     low pure partials, as in `clang`, sound like a pipe; it is the crowd of high ones that says steel.)"""
@@ -228,9 +250,14 @@ def plate(freq, dur, bright=1.0, seed=0):
 
 
 def rattle(dur, count, lo, hi, seed=0):
-    """Loose plates knocking: a handful of small bright hits."""
+    """Loose iron knocking."""
+    return recorded.loose(dur, count, (lo * hi) ** 0.5 * 1.1, seed)
+
+
+def bones(dur, count, lo, hi, seed=0):
+    """What is not iron and knocks: joints, shell, chips of stone. A handful of small hits."""
     r = np.random.default_rng(2000 + seed)
-    parts = [(float(r.uniform(0, dur * 0.7)), plate(float(r.uniform(lo, hi)), float(r.uniform(0.07, 0.14)), 1.2, seed * 31 + i) * float(r.uniform(0.2, 0.5)))
+    parts = [(float(r.uniform(0, dur * 0.7)), chip(float(r.uniform(lo, hi)), float(r.uniform(0.07, 0.14)), 1.2, seed * 31 + i) * float(r.uniform(0.2, 0.5)))
              for i in range(count)]
     return place(dur, *parts)
 
@@ -250,10 +277,13 @@ def knight_ambient(k):
 S['rust_knight/ambient1'] = knight_ambient(0)
 S['rust_knight/ambient2'] = knight_ambient(1)
 d = 0.7
-S['rust_knight/hurt'] = reverb(place(d, (0.0, plate(540, 0.6, 1.2, 20) * 0.9), (0.025, plate(880, 0.4, 1.3, 21) * 0.55), (0.06, rattle(0.4, 3, 1000, 1900, 22) * 0.6),
-                                     (0.0, thump(0.12, 110, 60, 0.03) * 0.5))
-                               + voice(sweep(120, 90, d), d, ((400, 120, 1.0), (900, 150, 0.4)), breath=0.5, rough=0.5) * env(d, 0.01, 0.5) * 0.3,
-                               0.5, 0.2, 0.3, bright=8000)
+for k in range(2):
+    recorded.take(k)
+    S[f'rust_knight/hurt{k + 1}'] = reverb(place(d, (0.0, plate(540, 0.6, 1.2, 20) * 0.9), (0.025, plate(880, 0.4, 1.3, 21) * 0.55), (0.06, rattle(0.4, 3, 1000, 1900, 22) * 0.6),
+                                         (0.0, thump(0.12, 110, 60, 0.03) * 0.5))
+                                   + voice(sweep(120, 90, d), d, ((400, 120, 1.0), (900, 150, 0.4)), breath=0.5, rough=0.5) * env(d, 0.01, 0.5) * 0.3,
+                                   0.5, 0.2, 0.3, bright=8000)
+recorded.take(0)
 d = 2.4
 S['rust_knight/death'] = reverb(place(d, (0.0, voice(sweep(130, 60, 1.2, 0.7), 1.2, ((400, 120, 1.0), (900, 150, 0.4)), breath=0.6, rough=0.6)
                                           * env(1.2, 0.02, 0.9) * 0.55),
@@ -266,7 +296,10 @@ for k in range(2):
     S[f'rust_knight/step{k + 1}'] = place(d, (0.0, thump(0.16, 75, 45, 0.045) * 0.9), (0.0, plate(900 + 160 * k, 0.2, 1.2, 40 + k) * 0.42),
                                           (0.035, plate(1500 - 140 * k, 0.13, 1.4, 42 + k) * 0.3), (0.07, rattle(0.22, 2, 1200, 2200, 44 + k) * 0.45))
 d = 0.55
-S['player/weapon_swing_heavy'] = whoosh(d, 250, 1300, 0.5, 0.5) + whoosh(d, 80, 300, 0.5, 0.6) * 0.8
+for k in range(5):
+    recorded.take(k)
+    S[f'player/weapon_swing_heavy{k + 1}'] = whoosh(d, 250, 1300, 0.5, 0.5)
+recorded.take(0)
 
 # ============================================================== the village: a dog's throat, the bell of the watch, the gravedigger
 DOG = ((420, 120, 1.0), (980, 180, 0.8), (2100, 300, 0.4))
@@ -296,11 +329,8 @@ S['hound/bite'] = reverb(place(d, (0.0, voice(sweep(110, 180, 0.2, 0.5), 0.2, DO
 
 # the watchman swings a hand bell over his head and shouts what is left of "who goes there"
 d = 1.7
-hand_bell = np.zeros(int(SR * d))
-for i, at in enumerate((0.0, 0.21, 0.4, 0.62, 0.8, 1.02)):
-    stroke = bell(1320 * (1.0 if i % 2 else 1.03), 0.7, 1.6) * (1.0 if i % 2 else 0.8)
-    a = int(at * SR)
-    hand_bell[a:a + len(stroke)] += stroke[:len(hand_bell) - a]
+hand_bell = place(d, *[(at, recorded.hit('handbell', 0.7, None, (i % 2,), by=0.5 if i % 2 else 0.53) * (1.0 if i % 2 else 0.8))
+                       for i, at in enumerate((0.0, 0.21, 0.4, 0.62, 0.8, 1.02))])
 cry_f = np.concatenate([sweep(150, 210, 0.3, 0.6), sweep(210, 190, 0.5), sweep(190, 120, 0.4, 1.3)])
 cry = voice(cry_f, 1.2, ((650, 140, 1.0), (1250, 180, 0.8), (2600, 300, 0.4)), breath=0.7, jitter=0.07, rough=0.6) * env(1.2, 0.05, 0.5)
 S['watchman/alarm'] = reverb(hand_bell * 0.7 + place(d, (0.25, cry * 0.9)), 0.9, 0.3, 0.6)
@@ -451,10 +481,16 @@ d = 1.9
 S['taskmaster/shout'] = reverb(voice(contour(d, (0, 105), (0.2, 168), (0.65, 150), (1, 88)), d, ((420, 130, 1.0), (980, 180, 0.9), (2300, 300, 0.35)),
                                      breath=0.5, jitter=0.07, rough=0.9) * env(d, 0.06, 0.6), 1.8, 0.4, 1.3)
 d = 1.1
-S['taskmaster/maul'] = reverb(place(d, (0.0, thump(0.9, 96, 30, 0.18) * 2.2), (0.0, clang(180, 0.9, strike=1.0) * 0.5), (0.0, stone_hit(0.5, 520, 110, 1.0) * 1.0),
-                                    (0.1, crackle(0.9, 60, 1400) * decay(0.9, 0.25) * 0.6)), 1.0, 0.35, 0.8)
+for k in range(2):
+    recorded.take(k)
+    S[f'taskmaster/maul{k + 1}'] = reverb(place(d, (0.0, thump(0.9, 96, 30, 0.18) * 2.2), (0.0, clang(180, 0.9, strike=1.0) * 0.5), (0.0, stone_hit(0.5, 520, 110, 1.0) * 1.0),
+                                        (0.1, crackle(0.9, 60, 1400) * decay(0.9, 0.25) * 0.6)), 1.0, 0.35, 0.8)
+recorded.take(0)
 d = 0.6
-S['taskmaster/wedge'] = reverb(clang(2300, d, strike=1.0) * 0.8 + clang(3450, d) * 0.35 + place(d, (0.0, thump(0.15, 220, 120, 0.03) * 0.5)), 0.8, 0.3, 0.6)
+for k in range(2):
+    recorded.take(k)
+    S[f'taskmaster/wedge{k + 1}'] = reverb(recorded.hit('steel', d, by=1.1) + clang(3450, d) * 0.2 + place(d, (0.0, thump(0.15, 220, 120, 0.03) * 0.5)), 0.8, 0.3, 0.6)
+recorded.take(0)
 d = 1.5
 cracks = np.zeros(int(SR * d))
 at, gap = 0.0, 0.2
@@ -535,15 +571,15 @@ d = 1.3
 S['overseer/slam'] = reverb(place(d, (0.0, thump(0.9, 95, 30, 0.22) * 1.8), (0.0, lowpass(noise(0.6), 900) * decay(0.6, 0.1) * 1.0),
                                   (0.0, clang(120, 1.0, strike=0.8) * 0.6), (0.05, crackle(0.8, 50, 1200) * 0.4)), 1.0, 0.3, 0.6)
 d = 0.7
-S['overseer/swing'] = whoosh(d, 120, 700, 0.55, 0.55) * 1.2 + whoosh(d, 60, 200, 0.55, 0.6)
+for k in range(2):
+    recorded.take(k)
+    S[f'overseer/swing{k + 1}'] = whoosh(d, 120, 700, 0.55, 0.55)
+recorded.take(0)
 d = 1.1
-chain = np.zeros(int(SR * d))
-for i in range(22):
-    at = rng.uniform(0, d - 0.15) * (0.5 + 0.5 * i / 22)
-    c = clang(rng.uniform(1400, 3200), 0.1, strike=0.6) * rng.uniform(0.3, 1.0)
-    j = int(at * SR)
-    chain[j:j + len(c)] += c[:len(chain) - j]
-S['overseer/chain'] = reverb(chain * 0.6 + whoosh(d, 300, 1500, 0.45, 0.5) * 0.7, 0.5, 0.2, 0.3)
+for k in (0, 1):
+    recorded.take(k)
+    S[f'overseer/chain{k + 1}'] = reverb(recorded.links(d, 12, 40, 0.42) * 0.8 + whoosh(d, 300, 1500, 0.45, 0.5) * 0.7, 0.5, 0.2, 0.3)
+recorded.take(0)
 
 # ============================================================== the chaplain: a service nobody listens to
 def chaplain_ambient(k):
@@ -567,9 +603,9 @@ S['chaplain/death'] = reverb(choir((sweep(293.7, 110, d, 1.5), sweep(349.2, 98, 
 d = 0.55
 S['chaplain/cast'] = reverb(tone(sweep(700, 1900, d, 0.6), d) * env(d, 0.01, 0.4) * 0.5 + chime(1568, d) * 0.6
                             + moving_bandpass(noise(d), sweep(2000, 6000, d), 0.3) * env(d, 0.02, 0.3) * 0.4, 0.6, 0.3, 0.4)
-S['chaplain/bell'] = reverb(bell(98, 3.2) + place(3.2, (0.0, thump(0.4, 110, 60, 0.08) * 0.6)), 1.6, 0.35, 0.8)
+S['chaplain/bell'] = reverb(recorded.church(98, 3.2) + place(3.2, (0.0, thump(0.4, 110, 60, 0.08) * 0.6)), 1.6, 0.35, 0.8)
 d = 0.7
-S['chaplain/blink'] = reverb(place(d, (0.0, whoosh(0.5, 400, 3500, 0.85, 0.4)), (0.42, thump(0.25, 220, 80, 0.05) * 0.9),
+S['chaplain/blink'] = reverb(place(d, (0.0, gust(0.5, 400, 3500, 0.85, 0.4)), (0.42, thump(0.25, 220, 80, 0.05) * 0.9),
                                    (0.42, chime(1175, 0.28) * 0.4)), 0.6, 0.3, 0.4)
 
 # ============================================================== the keykeeper
@@ -588,12 +624,7 @@ def cough(k):
 S['keykeeper/ambient1'] = cough(0)
 S['keykeeper/ambient2'] = cough(1)
 d = 1.0
-keys = np.zeros(int(SR * d))
-for i in range(14):
-    at = rng.uniform(0, 0.7)
-    c = clang(rng.uniform(2200, 5200), 0.25, partials=((1.0, 1.0, 0.2), (2.7, 0.5, 0.1), (4.9, 0.3, 0.06)), strike=0.3) * rng.uniform(0.3, 1.0)
-    j = int(at * SR)
-    keys[j:j + len(c)] += c[:len(keys) - j]
+keys = recorded.hit('keys', d, by=0.8)
 S['keykeeper/give'] = reverb(keys, 0.4, 0.2, 0.3)
 
 # ============================================================== the game itself: death, victory, hearths, souls
@@ -607,7 +638,7 @@ S['ui/boss_defeated'] = reverb(place(d, (0.0, pad_chord((D3, A3, D4, F4), 1.6, 0
                                      (1.3, bell(D3, 3.0) * 0.5), (1.3, thump(0.8, 80, 36, 0.3) * 1.0), (0.0, tone(D2, d) * env(d, 0.5, 2.0) * 0.5)),
                                1.8, 0.4, 1.0)
 d = 2.6
-S['ui/hearth_lit'] = reverb(place(d, (0.0, whoosh(0.9, 200, 1800, 0.3, 0.6) * 1.2), (0.1, lowpass(noise(1.2), 700) * env(1.2, 0.05, 1.0) * 0.6),
+S['ui/hearth_lit'] = reverb(place(d, (0.0, gust(0.9, 200, 1800, 0.3, 0.6) * 1.2), (0.1, lowpass(noise(1.2), 700) * env(1.2, 0.05, 1.0) * 0.6),
                                   (0.25, crackle(2.0, 35, 2500) * 0.35), (0.3, pad_chord((D3, A3), 2.2, 0.5, 1.3, 1800) * 0.9),
                                   (0.5, chime(D4 * 2, 1.4) * 0.3), (0.8, chime(A4 * 2, 1.4) * 0.25)), 1.2, 0.35, 0.8)
 d = 3.2
@@ -638,7 +669,7 @@ d = 2.2
 S['block/hearth_rest'] = reverb(crackle(d, 30, 2500) * 0.35 + lowpass(noise(d), 500) * env(d, 0.6, 1.2) * 0.4
                                 + pad_chord((D3, A3, D4), d, 0.7, 1.2, 1400) * 0.9, 1.0, 0.35, 0.8)
 d = 1.3
-S['block/fog_gate_pass'] = reverb(whoosh(d, 150, 900, 0.4, 0.6) * 1.2 + lowpass(noise(d), 350) * env(d, 0.3, 0.7) * 0.5
+S['block/fog_gate_pass'] = reverb(gust(d, 150, 900, 0.4, 0.6) * 1.2 + lowpass(noise(d), 350) * env(d, 0.3, 0.7) * 0.5
                                   + tone(sweep(180, 120, d), d) * env(d, 0.4, 0.6) * 0.15, 1.2, 0.45, 0.8, 2500)
 
 # ============================================================== items
@@ -663,10 +694,10 @@ S['item/spell_mend'] = reverb(place(d, (0.0, choir((D4, F4, A4), d, 0.5, 0.9, ((
                                     (0.2, chime(D4 * 2, 0.9) * 0.3), (0.4, chime(A4 * 2, 0.9) * 0.3), (0.6, chime(D4 * 4, 1.0) * 0.3),
                                     (0.0, shimmer(d, 1500, 4000, 14) * 0.2)), 1.2, 0.4, 0.7)
 d = 0.95
-S['item/spell_rebuke'] = reverb(place(d, (0.0, thump(0.7, 130, 40, 0.16) * 1.6), (0.0, whoosh(0.8, 200, 2400, 0.15, 0.6) * 1.2),
+S['item/spell_rebuke'] = reverb(place(d, (0.0, thump(0.7, 130, 40, 0.16) * 1.6), (0.0, gust(0.8, 200, 2400, 0.15, 0.6) * 1.2),
                                       (0.0, bell(196, 0.9) * 0.25)), 0.9, 0.3, 0.6)
 d = 0.65
-S['item/spell_fire'] = whoosh(d, 200, 1500, 0.35, 0.6) * 1.2 + lowpass(noise(d), 600) * env(d, 0.05, 0.4) * 0.6 + crackle(d, 60, 2500) * 0.3
+S['item/spell_fire'] = gust(d, 200, 1500, 0.35, 0.6) * 1.2 + lowpass(noise(d), 600) * env(d, 0.05, 0.4) * 0.6 + crackle(d, 60, 2500) * 0.3
 d = 1.1
 S['item/spell_fire_burst'] = reverb(place(d, (0.0, thump(0.7, 120, 35, 0.15) * 1.6), (0.0, lowpass(noise(0.9), 1400) * decay(0.9, 0.16) * 1.2),
                                           (0.05, crackle(0.9, 70, 2500) * 0.5)), 0.8, 0.25, 0.5)
@@ -678,11 +709,17 @@ d = 0.4
 S['player/roll'] = place(d, (0.0, moving_bandpass(noise(0.3), sweep(500, 1500, 0.3), 0.6) * env(0.3, 0.05, 0.2) * 0.9),
                          (0.14, thump(0.2, 90, 50, 0.05) * 0.9), (0.16, lowpass(noise(0.2), 700) * decay(0.2, 0.04) * 0.6))
 d = 0.45
-S['player/backstab'] = place(d, (0.0, highpass(noise(0.12), 2500) * decay(0.12, 0.02) * 1.0), (0.0, tone(sweep(2400, 900, 0.1), 0.1) * decay(0.1, 0.02) * 0.5),
-                             (0.03, thump(0.3, 150, 50, 0.07) * 1.4), (0.03, lowpass(noise(0.25), 900) * decay(0.25, 0.05) * 0.7))
+for k in range(3):
+    recorded.take(k)
+    S[f'player/backstab{k + 1}'] = place(d, (0.0, recorded.hit('stab', 0.4, by=0.85) * 1.0), (0.0, recorded.hit('blade', 0.3, by=1.1) * 0.25),
+                                 (0.03, thump(0.3, 150, 50, 0.07) * 1.3), (0.03, lowpass(noise(0.25), 900) * decay(0.25, 0.05) * 0.6))
+recorded.take(0)
 d = 0.7
-S['player/guard_break'] = reverb(place(d, (0.0, clang(240, 0.6, strike=0.9)), (0.0, lowpass(noise(0.3), 1800) * decay(0.3, 0.05) * 0.9),
-                                       (0.02, thump(0.3, 120, 50, 0.08) * 1.0), (0.08, clang(610, 0.4) * 0.4)), 0.5, 0.2, 0.3)
+for k in range(3):
+    recorded.take(k)
+    S[f'player/guard_break{k + 1}'] = reverb(place(d, (0.0, clang(240, 0.6, strike=0.9)), (0.0, lowpass(noise(0.3), 1800) * decay(0.3, 0.05) * 0.9),
+                                           (0.02, thump(0.3, 120, 50, 0.08) * 1.0), (0.08, clang(610, 0.4) * 0.4)), 0.5, 0.2, 0.3)
+recorded.take(0)
 
 # ============================================================== boss music: 48 seconds that loop, in D minor
 def boss_music():
@@ -750,10 +787,13 @@ def boss_music():
 # ============================================================== the Mire: water, wet wood, and what the water keeps
 def splash(d, size=1.0, bright=5000):
     """Something going into water or coming out of it: the slap, the spray falling back, and the hollow under it."""
-    body = bandpass(noise(d), 500, bright) * env(d, 0.004, d * 0.8) * decay(d, d * 0.22)
-    spray = highpass(noise(d), 3000) * decay(d, d * 0.35) * 0.35 * np.clip(lowpass(noise(d), 30) * 6 + 0.6, 0, 1)
+    if d > 2.5:                     # a sea, not a thing falling into it: no clip is as long
+        body = bandpass(noise(d), 500, bright) * env(d, 0.004, d * 0.8) * decay(d, d * 0.22)
+        body += highpass(noise(d), 3000) * decay(d, d * 0.35) * 0.35 * np.clip(lowpass(noise(d), 30) * 6 + 0.6, 0, 1)
+    else:
+        body = lowpass(recorded.hit('splash', d, None, (size,), by=float(np.clip(1.15 / size ** 0.5, 0.55, 1.4))), min(16000, bright * 2.4)) * 1.2
     low = thump(d, 120 / size, 45 / size, 0.07 * size) * 0.9 * size
-    return body + spray + low
+    return body + low
 
 
 def bubbles(d, count, lo=300, hi=1100):
@@ -802,11 +842,11 @@ S['pike/hurt'] = reverb(voice(contour(d, (0, 520), (0.3, 640), (1, 330)), d, THI
                         + place(d, (0.0, splash(0.4, 0.6) * 0.5)), 0.5, 0.25, 0.3)
 d = 1.5
 S['pike/death'] = reverb(place(d, (0.0, voice(contour(0.7, (0, 560), (1, 190)), 0.7, THIN, breath=0.8, jitter=0.1, rough=0.9) * env(0.7, 0.005, 0.5) * 0.7),
-                               (0.25, rattle(0.6, 14, 1400, 3200, 31) * 0.5), (0.5, splash(0.8, 0.9) * 0.8), (0.6, bubbles(0.9, 16, 240, 800) * 0.5)), 0.8, 0.3, 0.5)
+                               (0.25, bones(0.6, 14, 1400, 3200, 31) * 0.5), (0.5, splash(0.8, 0.9) * 0.8), (0.6, bubbles(0.9, 16, 240, 800) * 0.5)), 0.8, 0.3, 0.5)
 d = 0.35
 S['pike/bite'] = reverb(place(d, (0.0, stone_hit(0.2, 1500, 260, 0.2) * 0.9), (0.03, stone_hit(0.2, 1150, 220, 0.2) * 0.7), (0.0, splash(0.3, 0.5) * 0.3)), 0.4, 0.2, 0.3)
 d = 0.9
-S['pike/leap'] = reverb(place(d, (0.0, splash(0.6, 0.8) * 1.0), (0.05, whoosh(0.5, 500, 2600, 0.4) * 0.6), (0.35, bubbles(0.5, 8, 300, 900) * 0.3)), 0.6, 0.25, 0.4)
+S['pike/leap'] = reverb(place(d, (0.0, splash(0.6, 0.8) * 1.0), (0.05, gust(0.5, 500, 2600, 0.4) * 0.6), (0.35, bubbles(0.5, 8, 300, 900) * 0.3)), 0.6, 0.25, 0.4)
 d = 0.8
 S['pike/flop'] = reverb(place(d, (0.0, squelch(0.16, 420) * 1.0), (0.0, lowpass(noise(0.08), 2400) * decay(0.08, 0.012) * 1.0), (0.22, squelch(0.14, 500) * 0.8),
                               (0.22, lowpass(noise(0.07), 2600) * decay(0.07, 0.01) * 0.8), (0.47, squelch(0.14, 380) * 0.7),
@@ -898,7 +938,7 @@ d = 0.6
 S['wallower/plop'] = reverb(place(d, (0.0, thump(0.4, 150, 55, 0.07) * 1.4), (0.0, squelch(0.45, 380) * 1.0), (0.03, splash(0.4, 0.7, 3000) * 0.5),
                                   (0.2, bubbles(0.35, 6, 220, 700) * 0.4)), 0.5, 0.25, 0.4)
 d = 1.8
-S['wallower/dive'] = reverb(place(d, (0.0, splash(1.2, 2.0) * 1.2), (0.0, whoosh(0.9, 200, 1400, 0.3) * 0.7), (0.4, bubbles(1.4, 50, 160, 700) * env(1.4, 0.1, 1.0) * 0.8),
+S['wallower/dive'] = reverb(place(d, (0.0, splash(1.2, 2.0) * 1.2), (0.0, gust(0.9, 200, 1400, 0.3) * 0.7), (0.4, bubbles(1.4, 50, 160, 700) * env(1.4, 0.1, 1.0) * 0.8),
                                   (0.2, lowpass(noise(1.5), 200, 3) * decay(1.5, 0.4) * 1.8)), 1.2, 0.35, 0.9)
 d = 1.0
 S['wallower/wake'] = reverb(moving_bandpass(noise(d), contour(d, (0, 500), (0.5, 1300), (1, 600)), 0.5) * env(d, 0.4, 0.5) * 0.7
@@ -956,7 +996,7 @@ S['weeping_mother/wail'] = reverb(voice(rise, d, ((950, 160, 1.0), (1550, 220, 0
                                   + voice(rise * 1.005, d, WOMAN, breath=0.2, jitter=0.06) * env(d, 0.3, 1.2) * 0.6
                                   + voice(rise * 0.5, d, LOG, breath=0.4, jitter=0.08, rough=0.9) * env(d, 0.4, 1.0) * 0.5, 2.6, 0.5, 2.0)
 d = 0.7
-S['weeping_mother/lash'] = reverb(place(d, (0.0, whoosh(0.5, 500, 4200, 0.75, 0.45) * 1.0), (0.0, whoosh(0.5, 200, 1200, 0.7, 0.5) * 0.7),
+S['weeping_mother/lash'] = reverb(place(d, (0.0, whoosh(0.5, 500, 4200, 0.75, 0.45) * 1.0), (0.33, recorded.hit('lash', 0.5) * 0.9),
                                         (0.37, highpass(noise(0.06), 2200) * decay(0.06, 0.006) * 1.4), (0.37, thump(0.1, 400, 160, 0.02) * 0.6)), 0.6, 0.25, 0.4)
 d = 1.3
 S['weeping_mother/slam'] = reverb(place(d, (0.0, thump(1.0, 96, 26, 0.2) * 2.4), (0.0, crackle(0.5, 110, 1500) * decay(0.5, 0.1) * 1.0),
@@ -1016,14 +1056,16 @@ def wingbeats(d, rate, lo=250, hi=2600):
 
 
 def wood_knock(d, f=620, hollow=1.0):
-    """A mallet on a hung board: the board's own notes, which are few and clear, and the smack of the wood."""
+    """(Real wood, but for the small shells and clicks above 700.) A mallet on a hung board: the board's own notes, which are few and clear, and the smack of the wood."""
+    if f < 700:
+        return recorded.hit('wood', d, f * 1.3, (hollow,), 0.45, 1.5) * 1.3 + thump(d, f * 0.35, f * 0.2, 0.04) * 0.5
     ring = (tone(f, d) + 0.55 * tone(f * 2.42, d, 1.0) + 0.3 * tone(f * 4.13, d, 2.0)) * decay(d, 0.07 * hollow)
     smack = bandpass(noise(d), f * 1.5, f * 7) * decay(d, 0.006) * 1.2
     return ring * 0.8 + smack + thump(d, f * 0.35, f * 0.2, 0.04) * 0.7
 
 
 def chain(d, count, seed=0):
-    return rattle(d, count, 1500, 4200, seed=seed)
+    return recorded.links(d, count, seed)
 
 
 for k in (0, 1):
@@ -1122,9 +1164,12 @@ S['shatun/roar'] = reverb(voice(contour(d, (0, 56), (0.15, 132), (0.55, 118), (1
                                 breath=0.5, jitter=0.12, rough=1.0) * env(d, 0.12, 1.2) * 1.4
                           + lowpass(noise(d), 240, 3) * env(d, 0.2, 1.2) * 1.4, 1.8, 0.4, 1.2)
 d = 0.6
-S['shatun/swipe'] = reverb(place(d, (0.0, whoosh(0.5, 160, 1500, 0.35, 0.5) * 1.4), (0.12, highpass(noise(0.2), 2600) * decay(0.2, 0.03) * 0.5),
-                                                                          (0.05, voice(contour(0.4, (0, 96), (1, 62)), 0.4, BEAR, breath=0.9, jitter=0.1, rough=1.0) * env(0.4, 0.05, 0.25) * 0.6)),
-                           0.5, 0.2, 0.3)
+for k in range(2):
+    recorded.take(k)
+    S[f'shatun/swipe{k + 1}'] = reverb(place(d, (0.0, whoosh(0.5, 160, 1500, 0.35, 0.5) * 1.4), (0.12, highpass(noise(0.2), 2600) * decay(0.2, 0.03) * 0.5),
+                                                                              (0.05, voice(contour(0.4, (0, 96), (1, 62)), 0.4, BEAR, breath=0.9, jitter=0.1, rough=1.0) * env(0.4, 0.05, 0.25) * 0.6)),
+                               0.5, 0.2, 0.3)
+recorded.take(0)
 d = 1.4
 S['shatun/slam'] = reverb(place(d, (0.0, thump(1.2, 92, 22, 0.26) * 2.6), (0.0, lowpass(noise(0.5), 850) * decay(0.5, 0.1) * 1.8), (0.0, crackle(0.6, 90, 1500) * decay(0.6, 0.15) * 0.8),
                                 (0.05, chain(0.7, 8, seed=77) * 0.4), (0.1, lowpass(noise(1.1), 200, 3) * decay(1.1, 0.35) * 2.0)), 1.3, 0.35, 0.9)
@@ -1156,8 +1201,11 @@ S['elder/death'] = reverb(place(d, (0.0, voice(contour(2.6, (0, 128), (0.15, 112
                                 (1.2, highpass(noise(1.6), 3600) * decay(1.6, 0.4) * 0.5), (1.9, wood_knock(0.5, 300, 0.8) * 0.8), (2.1, wood_knock(0.4, 360, 0.6) * 0.45),
                                 (2.0, thump(0.8, 84, 34, 0.14) * 1.4), (2.3, pad_chord((98.0, 146.8), 1.3, 0.3, 0.9, 700) * 0.7)), 2.2, 0.45, 1.4)
 d = 0.8
-S['elder/sweep'] = reverb(place(d, (0.0, whoosh(0.7, 140, 1300, 0.4, 0.5) * 1.3), (0.05, bandpass(noise(0.6), 200, 1200) * (0.5 + 0.5 * np.sin(2 * np.pi * 23 * t(0.6))) * env(0.6, 0.15, 0.3) * 0.7),
-                                                                        (0.1, crackle(0.5, 70, 3600) * env(0.5, 0.1, 0.3) * 0.3)), 0.7, 0.25, 0.4)
+for k in range(2):
+    recorded.take(k)
+    S[f'elder/sweep{k + 1}'] = reverb(place(d, (0.0, whoosh(0.7, 140, 1300, 0.4, 0.5) * 1.3), (0.05, bandpass(noise(0.6), 200, 1200) * (0.5 + 0.5 * np.sin(2 * np.pi * 23 * t(0.6))) * env(0.6, 0.15, 0.3) * 0.7),
+                                                                            (0.1, crackle(0.5, 70, 3600) * env(0.5, 0.1, 0.3) * 0.3)), 0.7, 0.25, 0.4)
+recorded.take(0)
 d = 2.6
 S['elder/chant'] = reverb(place(d, (0.0, voice(contour(1.2, (0, 98), (0.1, 110), (1, 110)), 1.2, OLD, breath=0.3, jitter=0.03, rough=0.2) * env(1.2, 0.1, 0.2)),
                                 (1.15, voice(contour(1.4, (0, 110), (0.12, 147), (0.8, 147), (1, 131)), 1.4, OLD, breath=0.3, jitter=0.03, rough=0.2) * env(1.4, 0.08, 0.6) * 1.1),
@@ -1204,16 +1252,25 @@ S['sailor/death'] = reverb(place(d, (0.0, voice(contour(1.4, (0, 138), (0.2, 120
                                  (0.7, bubbles(1.2, 12, 150, 480) * 0.6), (1.3, thump(0.5, 84, 40, 0.09) * 0.9), (1.3, lowpass(noise(0.4), 900) * decay(0.4, 0.08) * 0.6)),
                            1.0, 0.3, 0.6)
 d = 0.7
-S['sailor/hook'] = reverb(place(d, (0.0, whoosh(0.35, 400, 2600, 0.5, 0.4) * 1.2), (0.22, clang(1450, 0.35, strike=0.5) * 0.35),
-                                (0.22, wood_knock(0.25, 420, 0.5) * 0.6), (0.3, creak(0.3, 90, 40, (600, 1300, 2400)) * env(0.3, 0.01, 0.2) * 0.3)), 0.5, 0.2, 0.3)
+for k in range(2):
+    recorded.take(k)
+    S[f'sailor/hook{k + 1}'] = reverb(place(d, (0.0, whoosh(0.35, 400, 2600, 0.5, 0.4) * 1.2), (0.22, clang(1450, 0.35, strike=0.5) * 0.35),
+                                    (0.22, wood_knock(0.25, 420, 0.5) * 0.6), (0.3, creak(0.3, 90, 40, (600, 1300, 2400)) * env(0.3, 0.01, 0.2) * 0.3)), 0.5, 0.2, 0.3)
+recorded.take(0)
 d = 0.6
 S['sailor/throw'] = reverb(place(d, (0.0, voice(contour(0.2, (0, 150), (1, 110)), 0.2, SALT, breath=1.4, jitter=0.06, rough=0.5) * env(0.2, 0.02, 0.12) * 0.6),
                                  (0.06, whoosh(0.5, 300, 3200, 0.3, 0.35) * 1.3)), 0.5, 0.2, 0.3)
 d = 0.8
-S['sailor/oar'] = reverb(place(d, (0.0, whoosh(0.7, 110, 900, 0.45, 0.5) * 1.5), (0.1, lowpass(noise(0.5), 500) * env(0.5, 0.15, 0.3) * 0.6)), 0.6, 0.2, 0.3)
+for k in range(2):
+    recorded.take(k)
+    S[f'sailor/oar{k + 1}'] = reverb(place(d, (0.0, whoosh(0.7, 110, 900, 0.45, 0.5) * 1.5), (0.1, lowpass(noise(0.5), 500) * env(0.5, 0.15, 0.3) * 0.6)), 0.6, 0.2, 0.3)
+recorded.take(0)
 d = 0.5
-S['harpoon/hit'] = reverb(place(d, (0.0, wood_knock(0.3, 520, 0.5) * 0.9), (0.0, thump(0.3, 150, 60, 0.05) * 1.2), (0.0, clang(1900, 0.3, strike=0.6) * 0.25),
-                                (0.04, lowpass(noise(0.2), 1500) * decay(0.2, 0.04) * 0.6)), 0.4, 0.2, 0.3)
+for k in range(2):
+    recorded.take(k)
+    S[f'harpoon/hit{k + 1}'] = reverb(place(d, (0.0, wood_knock(0.3, 520, 0.5) * 0.9), (0.0, thump(0.3, 150, 60, 0.05) * 1.2), (0.0, clang(1900, 0.3, strike=0.6) * 0.25),
+                                    (0.04, lowpass(noise(0.2), 1500) * decay(0.2, 0.04) * 0.6)), 0.4, 0.2, 0.3)
+recorded.take(0)
 d = 1.0
 S['pilot/whirl'] = reverb(place(d, *[(0.22 * i, whoosh(0.3, 250, 1800 + 200 * i, 0.5, 0.4) * (0.9 + 0.1 * i)) for i in range(4)],
                                 (0.0, bandpass(noise(d), 1800, 5200) * env(d, 0.3, 0.4) * 0.12)), 0.6, 0.2, 0.3)
@@ -1282,8 +1339,11 @@ S['helmsman/death'] = reverb(place(d, (0.0, voice(contour(2.4, (0, 118), (0.15, 
                                    (2.25, lowpass(noise(0.6), 800) * decay(0.6, 0.12) * 1.4), (2.5, creak(1.0, 60, 22, (220, 520, 1000)) * env(1.0, 0.05, 0.8) * 0.5)),
                              2.0, 0.4, 1.2)
 d = 0.9
-S['helmsman/swing'] = reverb(place(d, (0.0, whoosh(0.8, 90, 800, 0.5, 0.55) * 1.8), (0.1, chain(0.6, 6, seed=99) * 0.3),
-                                   (0.15, lowpass(noise(0.5), 380) * env(0.5, 0.15, 0.3) * 0.9)), 0.8, 0.25, 0.5)
+for k in range(2):
+    recorded.take(k)
+    S[f'helmsman/swing{k + 1}'] = reverb(place(d, (0.0, whoosh(0.8, 90, 800, 0.5, 0.55) * 1.8), (0.1, chain(0.6, 6, seed=99) * 0.3),
+                                       (0.15, lowpass(noise(0.5), 380) * env(0.5, 0.15, 0.3) * 0.9)), 0.8, 0.25, 0.5)
+recorded.take(0)
 d = 1.5
 S['helmsman/anchor'] = reverb(place(d, (0.0, thump(1.2, 100, 24, 0.3) * 3.0), (0.0, clang(196, 1.4, strike=0.35) * 0.75), (0.0, clang(523, 0.8, strike=0.5) * 0.25),
                                     (0.0, wood_knock(0.5, 240, 1.2) * 1.3), (0.02, lowpass(noise(0.7), 900) * decay(0.7, 0.14) * 1.6),
@@ -1356,7 +1416,7 @@ for k in (0, 1, 2):
                                                   for i in range(3 + k)]), 2.6, 0.6, 1.6, 3800) * 0.6
 d = 1.6
 S['player/undertow'] = reverb(place(d, (0.0, lowpass(noise(1.5), 320, 3) * env(1.5, 0.5, 0.7) * 2.4), (0.2, bubbles(1.2, 18, 140, 560) * 0.8),
-                                    (0.0, thump(1.4, 62, 30, 0.5) * 1.3), (0.4, whoosh(1.0, 120, 700, 0.6, 0.6) * 1.0)), 1.0, 0.3, 0.6)
+                                    (0.0, thump(1.4, 62, 30, 0.5) * 1.3), (0.4, gust(1.0, 120, 700, 0.6, 0.6) * 1.0)), 1.0, 0.3, 0.6)
 
 
 # ============================================================== events -> files
@@ -1394,10 +1454,16 @@ d = 1.9
 S['fieldhand/death'] = reverb(place(d, (0.0, voice(contour(1.2, (0, 180), (0.2, 150), (1, 74)), 1.2, DRY, breath=1.6, jitter=0.09, rough=0.6) * env(1.2, 0.03, 0.9)),
                                     (0.9, thump(0.4, 90, 44, 0.08) * 0.8), (0.9, rustle(0.8, 3800, 60, 3) * decay(0.8, 0.25) * 0.8)), 0.6, 0.2, 0.4)
 d = 0.45
-S['fieldhand/sickle'] = reverb(place(d, (0.0, whoosh(0.3, 900, 5200, 0.45, 0.3) * 1.2), (0.12, clang(2600, 0.3, strike=0.3) * 0.12)), 0.3, 0.15, 0.2)
+for k in range(2):
+    recorded.take(k)
+    S[f'fieldhand/sickle{k + 1}'] = reverb(place(d, (0.0, whoosh(0.3, 900, 5200, 0.45, 0.3) * 1.2), (0.12, clang(2600, 0.3, strike=0.3) * 0.12)), 0.3, 0.15, 0.2)
+recorded.take(0)
 d = 0.9
-S['fieldhand/scythe'] = reverb(place(d, (0.0, whoosh(0.7, 300, 3600, 0.5, 0.4) * 1.5), (0.3, clang(1750, 0.5, strike=0.25) * 0.14),
-                                     (0.3, rustle(0.5, 4500, 90, 5) * decay(0.5, 0.15) * 0.5)), 0.5, 0.2, 0.3)
+for k in range(2):
+    recorded.take(k)
+    S[f'fieldhand/scythe{k + 1}'] = reverb(place(d, (0.0, whoosh(0.7, 300, 3600, 0.5, 0.4) * 1.5), (0.3, clang(1750, 0.5, strike=0.25) * 0.14),
+                                         (0.3, rustle(0.5, 4500, 90, 5) * decay(0.5, 0.15) * 0.5)), 0.5, 0.2, 0.3)
+recorded.take(0)
 d = 0.8
 S['fieldhand/sack'] = reverb(place(d, (0.0, whoosh(0.35, 200, 1500, 0.5, 0.5) * 1.0), (0.22, thump(0.4, 110, 48, 0.07) * 1.4),
                                    (0.22, lowpass(noise(0.5), 1800) * decay(0.5, 0.12) * 0.8)), 0.4, 0.2, 0.3)
@@ -1419,7 +1485,7 @@ d = 1.6
 S['scorched/death'] = reverb(place(d, (0.0, bandpass(noise(1.3), 1800, 8500) * env(1.3, 0.05, 1.1) * 0.6), (0.0, fire(1.5, 600, 50, 2) * env(1.5, 0.1, 1.0)),
                                    (0.5, crackle(1.0, 90, 2200) * decay(1.0, 0.3))), 0.6, 0.2, 0.4)
 d = 1.4
-S['scorched/flare'] = reverb(place(d, (0.0, whoosh(0.9, 120, 2600, 0.3, 0.6) * 2.2), (0.15, thump(0.6, 90, 34, 0.14) * 1.6), (0.1, fire(1.3, 700, 60, 4) * decay(1.3, 0.4) * 1.2)),
+S['scorched/flare'] = reverb(place(d, (0.0, gust(0.9, 120, 2600, 0.3, 0.6) * 2.2), (0.15, thump(0.6, 90, 34, 0.14) * 1.6), (0.1, fire(1.3, 700, 60, 4) * decay(1.3, 0.4) * 1.2)),
                              0.8, 0.25, 0.5)
 
 
@@ -1440,8 +1506,11 @@ d = 1.1
 S['scarecrow/wake'] = reverb(place(d, (0.0, creak(0.5, 110, 50, (600, 1300, 2300)) * env(0.5, 0.02, 0.2) * 0.8), (0.4, thump(0.4, 100, 46, 0.07) * 1.2),
                                    (0.4, rustle(0.6, 3800, 110, 14) * decay(0.6, 0.18) * 1.1)), 0.5, 0.2, 0.3)
 d = 0.8
-S['scarecrow/spin'] = reverb(place(d, (0.0, whoosh(0.7, 250, 2800, 0.5, 0.45) * 1.4), (0.0, creak(0.6, 90, 70, (700, 1500, 2600)) * env(0.6, 0.05, 0.3) * 0.3),
-                                   (0.1, rustle(0.6, 4400, 60, 15) * env(0.6, 0.1, 0.3) * 0.4)), 0.4, 0.2, 0.3)
+for k in range(2):
+    recorded.take(k)
+    S[f'scarecrow/spin{k + 1}'] = reverb(place(d, (0.0, whoosh(0.7, 250, 2800, 0.5, 0.45) * 1.4), (0.0, creak(0.6, 90, 70, (700, 1500, 2600)) * env(0.6, 0.05, 0.3) * 0.3),
+                                       (0.1, rustle(0.6, 4400, 60, 15) * env(0.6, 0.1, 0.3) * 0.4)), 0.4, 0.2, 0.3)
+recorded.take(0)
 
 for k in range(2):
     S[f'stook/rustle{k + 1}'] = reverb(rustle(1.3 + 0.3 * k, 3900 + 500 * k, 55, 20 + k) * env(1.3 + 0.3 * k, 0.2, 0.6), 0.4, 0.15, 0.3)
@@ -1495,13 +1564,16 @@ S['warden/death'] = reverb(place(d, (0.0, creak(1.6, 70, 18, (240, 520, 1050)) *
                                  (1.5, thump(0.9, 70, 26, 0.2) * 2.0), (1.5, rustle(1.6, 2800, 170, 43) * decay(1.6, 0.45) * 1.4),
                                  (2.0, bandpass(noise(1.4), 2200, 8500) * env(1.4, 0.1, 1.2) * 0.4)), 1.4, 0.3, 0.8)
 d = 1.1
-S['warden/sweep'] = reverb(place(d, (0.0, whoosh(0.95, 80, 1500, 0.5, 0.55) * 2.0), (0.1, creak(0.7, 60, 44, (300, 700, 1400)) * env(0.7, 0.1, 0.3) * 0.5),
-                                 (0.2, rustle(0.7, 3600, 70, 44) * env(0.7, 0.15, 0.3) * 0.5)), 0.6, 0.25, 0.4)
+for k in range(2):
+    recorded.take(k)
+    S[f'warden/sweep{k + 1}'] = reverb(place(d, (0.0, whoosh(0.95, 80, 1500, 0.5, 0.55) * 2.0), (0.1, creak(0.7, 60, 44, (300, 700, 1400)) * env(0.7, 0.1, 0.3) * 0.5),
+                                     (0.2, rustle(0.7, 3600, 70, 44) * env(0.7, 0.15, 0.3) * 0.5)), 0.6, 0.25, 0.4)
+recorded.take(0)
 d = 1.4
 S['warden/slam'] = reverb(place(d, (0.0, thump(1.0, 76, 26, 0.22) * 2.6), (0.0, wood_knock(0.6, 230, 1.2) * 1.2), (0.0, rustle(1.2, 2600, 200, 45) * decay(1.2, 0.3) * 1.6),
                                 (0.05, lowpass(noise(0.8), 500) * decay(0.8, 0.2) * 1.2)), 0.9, 0.25, 0.6)
 d = 2.6
-S['warden/kindle'] = reverb(place(d, (0.0, whoosh(1.6, 90, 3000, 0.35, 0.7) * 2.6), (0.4, thump(1.0, 80, 28, 0.25) * 2.0), (0.3, fire(2.3, 800, 80, 7) * env(2.3, 0.2, 1.4) * 1.6)),
+S['warden/kindle'] = reverb(place(d, (0.0, gust(1.6, 90, 3000, 0.35, 0.7) * 2.6), (0.4, thump(1.0, 80, 28, 0.25) * 2.0), (0.3, fire(2.3, 800, 80, 7) * env(2.3, 0.2, 1.4) * 1.6)),
                             1.4, 0.3, 0.8)
 d = 2.0
 S['warden/roar'] = reverb(place(d, (0.0, voice(contour(1.7, (0, 60), (0.25, 88), (1, 48)), 1.7, DEEP, breath=1.4, jitter=0.12, rough=1.6) * env(1.7, 0.1, 0.9) * 1.2),
@@ -1529,14 +1601,17 @@ d = 3.0
 S['miller/death'] = reverb(place(d, (0.0, voice(contour(2.2, (0, 110), (0.15, 96), (0.6, 68), (1, 38)), 2.2, FLOURY, breath=1.3, jitter=0.1, rough=0.9) * env(2.2, 0.04, 1.6) * 1.3),
                                  (1.7, thump(0.9, 70, 28, 0.2) * 2.0), (1.7, lowpass(noise(1.0), 1400) * decay(1.0, 0.25) * 0.9)), 1.2, 0.3, 0.7)
 d = 1.0
-S['miller/swing'] = reverb(place(d, (0.0, whoosh(0.85, 90, 1000, 0.5, 0.55) * 1.9)), 0.6, 0.2, 0.4)
+for k in range(2):
+    recorded.take(k)
+    S[f'miller/swing{k + 1}'] = reverb(place(d, (0.0, whoosh(0.85, 90, 1000, 0.5, 0.55) * 1.9)), 0.6, 0.2, 0.4)
+recorded.take(0)
 d = 1.2
 S['miller/slam'] = reverb(place(d, (0.0, thump(0.9, 90, 28, 0.2) * 2.4), (0.0, wood_knock(0.6, 260, 1.2) * 1.4), (0.0, crackle(0.6, 80, 2200) * decay(0.6, 0.15) * 0.8)), 0.9, 0.25, 0.6)
 d = 0.9
 S['miller/shout'] = reverb(place(d, (0.0, voice(contour(0.8, (0, 90), (0.25, 142), (1, 118)), 0.8, FLOURY, breath=0.5, jitter=0.06, rough=1.0) * env(0.8, 0.03, 0.25) * 1.3)),
                            1.0, 0.3, 0.6)
 d = 1.5
-S['miller/lantern'] = reverb(place(d, (0.0, clang(1900, 0.4, strike=0.5) * 0.3), (0.12, clang(2500, 0.3, strike=0.5) * 0.2), (0.3, whoosh(1.0, 300, 2400, 0.4, 0.6) * 0.9),
+S['miller/lantern'] = reverb(place(d, (0.0, clang(1900, 0.4, strike=0.5) * 0.3), (0.12, clang(2500, 0.3, strike=0.5) * 0.2), (0.3, gust(1.0, 300, 2400, 0.4, 0.6) * 0.9),
                                    (0.3, fire(1.2, 600, 30, 9) * env(1.2, 0.3, 0.6) * 0.7)), 0.8, 0.3, 0.5)
 d = 1.5
 S['millstone/rumble'] = reverb(grind(d, 60, 420, 31) * env(d, 0.3, 0.5) * 1.6 + lowpass(noise(d), 110) * env(d, 0.3, 0.5) * 1.6, 0.8, 0.25, 0.5)
@@ -1550,7 +1625,7 @@ d = 0.9
 S['flour/puff'] = reverb(place(d, (0.0, thump(0.3, 120, 60, 0.05) * 1.0), (0.0, lowpass(noise(0.8), 2400) * env(0.8, 0.02, 0.6) * 1.0),
                                (0.05, bandpass(noise(0.6), 4000, 8500) * decay(0.6, 0.2) * 0.3)), 0.4, 0.2, 0.3)
 d = 1.8
-S['flour/blast'] = reverb(place(d, (0.0, thump(1.2, 100, 22, 0.25) * 3.0), (0.0, lowpass(noise(1.2), 900) * decay(1.2, 0.2) * 2.2), (0.02, whoosh(0.9, 200, 4000, 0.2, 0.7) * 1.6),
+S['flour/blast'] = reverb(place(d, (0.0, thump(1.2, 100, 22, 0.25) * 3.0), (0.0, lowpass(noise(1.2), 900) * decay(1.2, 0.2) * 2.2), (0.02, gust(0.9, 200, 4000, 0.2, 0.7) * 1.6),
                                 (0.2, fire(1.4, 700, 60, 10) * decay(1.4, 0.4) * 1.0)), 1.4, 0.3, 0.8)
 
 
@@ -1637,31 +1712,31 @@ S['shadow/snatch'] = under(place(d, (0.0, whoosh(0.35, 300, 2400, 0.6, 0.5) * 1.
 # the long-armed: stone it is in, and joints
 for k in (0, 1):
     d = 2.0
-    S[f'longarm/ambient{k + 1}'] = under(grind(d, 300 + 80 * k, 1800, 71 + k) * env(d, 0.5, 0.8) * 0.35 + rattle(d, 5 + k, 700, 1700, seed=72 + k) * 0.5, 1.2, 0.4, 0.8)
+    S[f'longarm/ambient{k + 1}'] = under(grind(d, 300 + 80 * k, 1800, 71 + k) * env(d, 0.5, 0.8) * 0.35 + bones(d, 5 + k, 700, 1700, seed=72 + k) * 0.5, 1.2, 0.4, 0.8)
 d = 0.5
-S['longarm/hurt'] = under(voice(contour(d, (0, 130), (0.2, 160), (1, 90)), d, WET, breath=1.3, jitter=0.1, rough=0.7) * env(d, 0.01, 0.35) + rattle(d, 4, 900, 2200, seed=73) * 0.5,
+S['longarm/hurt'] = under(voice(contour(d, (0, 130), (0.2, 160), (1, 90)), d, WET, breath=1.3, jitter=0.1, rough=0.7) * env(d, 0.01, 0.35) + bones(d, 4, 900, 2200, seed=73) * 0.5,
                           0.8, 0.3, 0.5)
 d = 2.0
 S['longarm/death'] = under(place(d, (0.0, voice(contour(1.4, (0, 140), (0.3, 100), (1, 50)), 1.4, WET, breath=1.4, jitter=0.1, rough=0.6) * env(1.4, 0.03, 1.0)),
-                                 (0.5, rattle(1.2, 9, 600, 1600, seed=74) * env(1.2, 0.05, 0.8) * 0.8), (1.3, thump(0.5, 90, 40, 0.1) * 1.0)))
+                                 (0.5, bones(1.2, 9, 600, 1600, seed=74) * env(1.2, 0.05, 0.8) * 0.8), (1.3, thump(0.5, 90, 40, 0.1) * 1.0)))
 d = 0.8
-S['longarm/reach'] = under(place(d, (0.0, rattle(0.5, 7, 900, 2400, seed=75) * 0.8), (0.1, whoosh(0.6, 200, 2600, 0.6, 0.5) * 1.5)), 0.7, 0.25, 0.5)
+S['longarm/reach'] = under(place(d, (0.0, bones(0.5, 7, 900, 2400, seed=75) * 0.8), (0.1, whoosh(0.6, 200, 2600, 0.6, 0.5) * 1.5)), 0.7, 0.25, 0.5)
 d = 0.7
 S['longarm/take'] = under(place(d, (0.0, patter(0.2, 4, 600, 1800, 76) * 1.2), (0.05, grind(0.6, 200, 900, 77) * env(0.6, 0.05, 0.4) * 1.0)), 0.7, 0.25, 0.5)
 
 # the handwalker: a great many palms
 for k in (0, 1):
     d = 1.4
-    S[f'handwalker/ambient{k + 1}'] = under(patter(d, 12 + 3 * k, 500, 1700, 81 + k) * env(d, 0.2, 0.5) * 0.9 + rattle(d, 4, 2200, 4200, seed=82 + k) * 0.25, 0.9, 0.3, 0.6)
+    S[f'handwalker/ambient{k + 1}'] = under(patter(d, 12 + 3 * k, 500, 1700, 81 + k) * env(d, 0.2, 0.5) * 0.9 + bones(d, 4, 2200, 4200, seed=82 + k) * 0.25, 0.9, 0.3, 0.6)
 d = 0.4
-S['handwalker/hurt'] = under(highpass(noise(d), 2400) * env(d, 0.01, 0.3) * (0.6 + 0.4 * np.sign(tone(46, d))) * 0.8 + rattle(d, 5, 1800, 4000, seed=83) * 0.5, 0.6, 0.25, 0.4)
+S['handwalker/hurt'] = under(highpass(noise(d), 2400) * env(d, 0.01, 0.3) * (0.6 + 0.4 * np.sign(tone(46, d))) * 0.8 + bones(d, 5, 1800, 4000, seed=83) * 0.5, 0.6, 0.25, 0.4)
 d = 1.5
 S['handwalker/death'] = under(place(d, (0.0, highpass(noise(0.9), 2000) * env(0.9, 0.01, 0.8) * (0.6 + 0.4 * np.sign(tone(contour(0.9, (0, 50), (1, 16)), 0.9))) * 0.8),
                                     (0.2, patter(1.1, 14, 400, 1500, 84) * env(1.1, 0.05, 0.9) * 1.0)))
 d = 0.8
-S['handwalker/rear'] = under(place(d, (0.0, rattle(0.6, 10, 1600, 4200, seed=85) * env(0.6, 0.1, 0.3) * 0.9), (0.1, highpass(noise(0.6), 3000) * env(0.6, 0.3, 0.1) * 0.6)), 0.7, 0.3, 0.5)
+S['handwalker/rear'] = under(place(d, (0.0, bones(0.6, 10, 1600, 4200, seed=85) * env(0.6, 0.1, 0.3) * 0.9), (0.1, highpass(noise(0.6), 3000) * env(0.6, 0.3, 0.1) * 0.6)), 0.7, 0.3, 0.5)
 d = 0.6
-S['handwalker/whip'] = under(layer(whoosh(0.5, 400, 4200, 0.45, 0.45) * 1.6, place(d, (0.25, patter(0.2, 4, 600, 1800, 86) * 0.6))), 0.6, 0.25, 0.4)
+S['handwalker/whip'] = under(layer(whoosh(0.5, 400, 4200, 0.45, 0.45) * 1.0, place(d, (0.2, recorded.hit('lash', 0.4) * 0.8)), place(d, (0.25, patter(0.2, 4, 600, 1800, 86) * 0.6))), 0.6, 0.25, 0.4)
 for k in (0, 1):
     S[f'handwalker/step{k + 1}'] = patter(0.22, 4, 520 + 60 * k, 1700, 87 + k) * 0.9
 
@@ -1719,13 +1794,19 @@ S['clockhand/death'] = under(place(d, (0.0, clang(1200, 0.6, strike=0.8) * 0.7),
                                    (0.9, clang(700, 0.6, strike=0.5) * 0.5)))
 for k in (0, 1):
     d = 0.2
-    S[f'clockhand/tick{k + 1}'] = under(wood_knock(d, 1500 + 240 * k, 0.25) * 0.5 + clang(4200 - 600 * k, d, strike=0.9) * 0.25, 0.5, 0.25, 0.35)
+    S[f'clockhand/tick{k + 1}'] = under(recorded.hit('tick', d, None, (k,), by=1.2 - 0.25 * k) * 0.8 + clang(4200 - 600 * k, d, strike=0.9) * 0.2, 0.5, 0.25, 0.35)
 d = 0.6
-S['clockhand/stab'] = under(place(d, (0.0, whoosh(0.3, 1400, 7000, 0.6, 0.35) * 1.2), (0.22, clang(2300, 0.35, strike=0.9) * 0.45)), 0.6, 0.25, 0.4)
+for k in range(2):
+    recorded.take(k)
+    S[f'clockhand/stab{k + 1}'] = under(place(d, (0.0, whoosh(0.3, 1400, 7000, 0.6, 0.35) * 1.2), (0.22, clang(2300, 0.35, strike=0.9) * 0.45)), 0.6, 0.25, 0.4)
+recorded.take(0)
 d = 0.7
-S['clockhand/sweep'] = under(place(d, (0.0, whoosh(0.5, 500, 4200, 0.5, 0.4) * 1.5), (0.3, clang(1500, 0.35, strike=0.6) * 0.3)), 0.6, 0.25, 0.4)
+for k in range(2):
+    recorded.take(k)
+    S[f'clockhand/sweep{k + 1}'] = under(place(d, (0.0, whoosh(0.5, 500, 4200, 0.5, 0.4) * 1.5), (0.3, clang(1500, 0.35, strike=0.6) * 0.3)), 0.6, 0.25, 0.4)
+recorded.take(0)
 d = 0.5
-S['clockhand/wind'] = under(rattle(d, 12, 2400, 6000, seed=92) * env(d, 0.02, 0.1) * 0.9 + tone(contour(d, (0, 500), (1, 900)), d) * env(d, 0.1, 0.1) * 0.1, 0.5, 0.2, 0.3)
+S['clockhand/wind'] = under(recorded.hit('ratchet', d, by=0.9) * env(d, 0.02, 0.1) * 0.9 + tone(contour(d, (0, 500), (1, 900)), d) * env(d, 0.1, 0.1) * 0.02, 0.5, 0.2, 0.3)
 
 # the Bolt: the pendulum of a clock as big as a hall
 for k in (0, 1):
@@ -1734,15 +1815,18 @@ for k in (0, 1):
 d = 0.8
 S['bolt/hurt'] = under(layer(clang(520, 0.7, strike=0.8) * 0.9, bell(660, 0.8, 1.4) * 0.3), 1.0, 0.35, 0.7)
 d = 4.0
-S['bolt/death'] = under(place(d, (0.0, clang(300, 1.6, strike=1.0) * 1.2), (0.0, crackle(1.6, 120, 3600) * decay(1.6, 0.35) * 1.0), (0.4, bell(110, 3.4, 0.8) * 0.9),
+S['bolt/death'] = under(place(d, (0.0, clang(300, 1.6, strike=1.0) * 1.2), (0.0, crackle(1.6, 120, 3600) * decay(1.6, 0.35) * 1.0), (0.4, recorded.church(110, 3.4) * 0.9),
                               (0.9, rattle(1.8, 22, 900, 5200, seed=93) * env(1.8, 0.02, 1.4) * 0.8), (1.4, thump(1.2, 60, 20, 0.3) * 2.2)), 2.0, 0.4, 1.5)
 for k in (0, 1):
     d = 0.9
     S[f'bolt/tock{k + 1}'] = under(layer(wood_knock(0.6, 190 - 30 * k, 1.6) * 1.4, thump(0.6, 70, 34, 0.12) * 1.2, clang(900 - 120 * k, 0.5, strike=0.3) * 0.15), 1.4, 0.4, 1.0)
 d = 1.0
-S['bolt/strike'] = under(place(d, (0.0, thump(0.7, 90, 30, 0.14) * 2.2), (0.0, clang(430, 0.8, strike=0.9) * 0.9)), 1.0, 0.3, 0.7)
+for k in range(2):
+    recorded.take(k)
+    S[f'bolt/strike{k + 1}'] = under(place(d, (0.0, thump(0.7, 90, 30, 0.14) * 2.2), (0.0, clang(430, 0.8, strike=0.9) * 0.9)), 1.0, 0.3, 0.7)
+recorded.take(0)
 d = 4.5
-S['bolt/toll'] = under(place(d, (0.0, backwards(bell(98, 1.1, 0.7) * env(1.1, 0.01, 0.9)) * 0.7), (1.05, bell(98, 3.4, 1.0) * 1.3), (1.05, bell(147, 3.0, 0.7) * 0.5),
+S['bolt/toll'] = under(place(d, (0.0, backwards(recorded.church(98, 1.1) * env(1.1, 0.01, 0.9)) * 0.7), (1.05, recorded.church(98, 3.4) * 1.3),
                              (1.05, thump(1.0, 60, 26, 0.3) * 1.6)), 2.4, 0.45, 2.0)
 d = 1.6
 S['bolt/chain'] = under(rattle(d, 26, 900, 3800, seed=94) * env(d, 0.05, 0.6) * 1.1 + grind(d, 200, 900, 95) * env(d, 0.2, 0.6) * 0.5, 1.2, 0.35, 0.8)
@@ -1758,7 +1842,10 @@ S['bolt/snap'] = under(place(d, (0.0, clang(260, 1.4, strike=1.0) * 1.4), (0.0, 
 d = 0.8
 S['bolt/stab'] = under(place(d, (0.0, whoosh(0.45, 300, 3600, 0.6, 0.45) * 1.8), (0.3, stone_hit(0.45, 900, 130, 0.8) * 1.3), (0.3, clang(1100, 0.4, strike=0.7) * 0.4)), 0.8, 0.3, 0.5)
 d = 1.1
-S['bolt/sweep'] = under(layer(whoosh(0.95, 140, 2200, 0.5, 0.5) * 2.2, rattle(d, 8, 1500, 4200, seed=99) * env(d, 0.2, 0.5) * 0.3), 0.8, 0.3, 0.5)
+for k in range(2):
+    recorded.take(k)
+    S[f'bolt/sweep{k + 1}'] = under(layer(whoosh(0.95, 140, 2200, 0.5, 0.5) * 2.2, rattle(d, 8, 1500, 4200, seed=99) * env(d, 0.2, 0.5) * 0.3), 0.8, 0.3, 0.5)
+recorded.take(0)
 d = 1.6
 S['bolt/land'] = under(place(d, (0.0, thump(1.2, 72, 20, 0.28) * 3.0), (0.0, stone_hit(0.9, 380, 80, 1.0) * 1.8), (0.0, clang(360, 1.0, strike=0.8) * 0.9),
                              (0.1, crackle(1.0, 90, 2000) * decay(1.0, 0.3) * 0.9)), 1.4, 0.35, 1.0)
@@ -1781,17 +1868,17 @@ S['coming/gaze'] = under(tone(contour(d, (0, 180), (0.5, 520), (1, 560)) * (1 + 
                          + tone(contour(d, (0, 271), (0.5, 782), (1, 842)), d) * env(d, 1.4, 0.4) * 0.18 + drone(d, 60, 23, 2.0) * 0.6, 1.6, 0.4, 1.2)
 d = 1.8
 S['coming/rear'] = under(voice(contour(d, (0, 44), (0.6, 70), (1, 92)), d, HOLLOW, breath=1.3, jitter=0.07, rough=1.0) * env(d, 0.5, 0.2) * 1.4
-                         + whoosh(d, 80, 700, 0.75, 0.6) * 1.4, 1.4, 0.4, 1.0)
+                         + gust(d, 80, 700, 0.75, 0.6) * 1.4, 1.4, 0.4, 1.0)
 d = 2.0
 S['coming/slam'] = under(place(d, (0.0, thump(1.6, 66, 16, 0.36) * 3.2), (0.0, splash(1.2, 1.6, 3000) * 1.4), (0.0, stone_hit(0.9, 300, 70, 1.0) * 1.4),
                                (0.2, bell(55, 1.6, 0.5) * 0.7)), 2.0, 0.4, 1.4)
 d = 1.5
 S['coming/sweep'] = under(layer(whoosh(1.3, 70, 1300, 0.55, 0.55) * 2.6, lowpass(noise(d), 200) * env(d, 0.5, 0.6) * 0.8), 1.2, 0.35, 0.8)
 d = 2.4
-S['coming/strain'] = under(creak(d, 30, 90, (260, 640, 1500)) * env(d, 0.3, 0.3) * 1.0 + rattle(d, 12, 2600, 7000, seed=101) * env(d, 0.8, 0.2) * 0.4
+S['coming/strain'] = under(creak(d, 30, 90, (260, 640, 1500)) * env(d, 0.3, 0.3) * 1.0 + bones(d, 12, 2600, 7000, seed=101) * env(d, 0.8, 0.2) * 0.4
                            + voice(contour(d, (0, 52), (1, 96)), d, HOLLOW, breath=1.0, jitter=0.08, rough=1.0) * env(d, 0.8, 0.2) * 1.0, 1.6, 0.4, 1.0)
 d = 3.6
-S['coming/unmask'] = under(place(d, (0.0, clang(880, 1.0, strike=1.0) * 1.0), (0.0, crackle(1.0, 140, 4200) * decay(1.0, 0.25) * 1.0), (0.3, rattle(1.2, 16, 2400, 7000, seed=102) * decay(1.2, 0.4) * 0.7),
+S['coming/unmask'] = under(place(d, (0.0, clang(880, 1.0, strike=1.0) * 1.0), (0.0, crackle(1.0, 140, 4200) * decay(1.0, 0.25) * 1.0), (0.3, bones(1.2, 16, 2400, 7000, seed=102) * decay(1.2, 0.4) * 0.7),
                                  (0.2, voice(contour(3.2, (0, 60), (0.15, 150), (0.6, 132), (1, 70)), 3.2, HOLLOW, breath=0.8, jitter=0.08, rough=1.2) * env(3.2, 0.1, 1.6) * 1.8),
                                  (0.2, backwards(bell(130, 2.6, 1.2)) * 0.8)), 2.6, 0.45, 2.0)
 d = 4.4
@@ -1805,8 +1892,8 @@ for k in (0, 1):
     S[f'coming/star{k + 1}'] = under(layer(backwards(chime(1320 + 220 * k, 1.0, 1.2) * env(1.0, 0.01, 0.8)) * 0.5, tone(contour(d, (0, 1800 + 200 * k), (1, 2600)), d) * env(d, 0.9, 0.1) * 0.06), 0.9, 0.4, 0.5)
 # the works of the stopped clock (GearEntity): a wheel winding itself up where it stands, the wheel running, and caught by the far wall
 d = 1.4
-S['gear/wind'] = under(layer(rattle(d, 34, 1400, 4200, seed=131) * env(d, 0.6, 0.1) * 0.9, grind(d, 240, 1100, 132) * env(d, 0.7, 0.1) * 0.7,
-                             tone(contour(d, (0, 180), (1, 520)), d) * env(d, 0.8, 0.1) * 0.12), 0.8, 0.3, 0.5)
+S['gear/wind'] = under(layer(recorded.hit('ratchet', d, by=0.55) * env(d, 0.6, 0.1) * 0.9, grind(d, 240, 1100, 132) * env(d, 0.7, 0.1) * 0.7,
+                             tone(contour(d, (0, 180), (1, 520)), d) * env(d, 0.8, 0.1) * 0.04), 0.8, 0.3, 0.5)
 d = 2.2
 S['gear/roll'] = under(layer(grind(d, 120, 700, 133) * env(d, 0.08, 1.2) * 1.5, rattle(d, 44, 900, 3000, seed=134) * env(d, 0.05, 1.3) * 0.6,
                              thump(0.6, 80, 34, 0.16) * 1.2), 1.2, 0.35, 0.8)
@@ -1824,7 +1911,7 @@ S['tendril/slap'] = under(place(d, (0.0, whoosh(0.4, 120, 1500, 0.7, 0.4) * 1.6)
 for k in (0, 1):
     d = 1.1
     S[f'coming/burst{k + 1}'] = under(place(d, (0.0, chime(990 - 110 * k, 0.9, 1.4) * 0.6), (0.0, thump(0.6, 110, 34, 0.1) * 1.2), (0.0, highpass(noise(0.25), 3000) * decay(0.25, 0.04) * 0.6),
-                                            (0.03, whoosh(0.5, 800, 5000, 0.2, 0.6) * 0.6)), 1.0, 0.4, 0.7)
+                                            (0.03, gust(0.5, 800, 5000, 0.2, 0.6) * 0.6)), 1.0, 0.4, 0.7)
 
 
 
@@ -1835,8 +1922,8 @@ S['block/clock_set'] = under(place(d, (0.0, thump(0.5, 130, 48, 0.08) * 1.5), (0
 d = 0.55
 S['block/clock_empty'] = under(layer(stone_hit(0.4, 340, 110, 0.7) * 1.1, thump(0.4, 110, 60, 0.05) * 0.9), 0.9, 0.3, 0.5)
 d = 11.0
-S['block/clock_start'] = under(place(d, (0.0, backwards(bell(55, 2.6, 0.7) * env(2.6, 0.01, 2.2)) * 0.9), (0.0, rattle(2.4, 90, 700, 4200, seed=171) * env(2.4, 2.0, 0.3) * 0.5),
-                                     (2.5, bell(73, 9.0, 1.0) * 1.5), (2.5, bell(110, 8.0, 0.8) * 0.9), (2.5, bell(55, 8.0, 0.6) * 0.5), (2.5, thump(2.0, 72, 20, 0.4) * 2.4),
+S['block/clock_start'] = under(place(d, (0.0, backwards(recorded.church(55, 2.6) * env(2.6, 0.01, 2.2)) * 0.9), (0.0, recorded.hit('ratchet', 2.4, by=0.6) * env(2.4, 2.0, 0.3) * 0.5),
+                                     (2.5, recorded.church(73, 9.0) * 1.5), (2.5, recorded.church(55, 8.0) * 0.5), (2.5, thump(2.0, 72, 20, 0.4) * 2.4),
                                      (2.6, rattle(3.0, 70, 400, 3200, seed=172) * env(3.0, 0.1, 2.6) * 0.45),
                                      *[(4.2 + 0.75 * i, layer(wood_knock(0.5, 260 - 8 * i, 1.4) * (1.1 - 0.05 * i), thump(0.4, 90, 40, 0.1) * 0.7)) for i in range(9)],
                                      (3.0, drone(7.5, 55, 171, 0.3) * 1.3)), 3.2, 0.45, 2.4)
@@ -1845,16 +1932,16 @@ S['block/tower_rumble'] = under(place(d, (0.0, lowpass(noise(d), 110, 3) * env(d
                                        (0.0, bandpass(noise(d), 160, 900) * env(d, 3.5, 4.5) * 1.1 * (0.6 + 0.4 * np.sin(2 * np.pi * 3.7 * t(d)))),
                                        (0.0, grind(d, 70, 640, 173) * env(d, 3.0, 4.0) * 2.0), (0.0, crackle(d, 16, 2600) * env(d, 4.0, 4.5) * 1.0),
                                        *[(at, thump(1.4, 84 - 6 * (i % 3), 20, 0.32) * (2.0 + 0.15 * i)) for i, at in enumerate((0.4, 1.9, 3.3, 4.6, 6.0, 7.1, 8.4, 9.4))],
-                                       *[(at, rattle(1.2, 26, 500, 3600, seed=175 + i) * decay(1.2, 0.35) * 0.6) for i, at in enumerate((1.0, 2.6, 4.2, 5.6, 7.4))]), 3.0, 0.4, 2.0)
+                                       *[(at, bones(1.2, 26, 500, 3600, seed=175 + i) * decay(1.2, 0.35) * 0.6) for i, at in enumerate((1.0, 2.6, 4.2, 5.6, 7.4))]), 3.0, 0.4, 2.0)
 d = 2.4
 S['block/tower_crack'] = under(place(d, (0.0, stone_hit(0.9, 1100, 90, 1.0) * 1.6), (0.0, thump(1.1, 74, 22, 0.2) * 2.6), (0.0, crackle(1.4, 70, 5200) * decay(1.4, 0.28) * 0.9),
-                                     (0.1, rattle(1.6, 20, 500, 3200, seed=176) * decay(1.6, 0.4) * 0.65)), 1.8, 0.4, 1.2)
+                                     (0.1, bones(1.6, 20, 500, 3200, seed=176) * decay(1.6, 0.4) * 0.65)), 1.8, 0.4, 1.2)
 d = 8.0
 S['block/tower_settle'] = under(place(d, (0.0, thump(3.0, 64, 17, 0.55) * 3.0), (0.0, stone_hit(1.0, 600, 90, 1.0) * 2.4), (0.0, bandpass(noise(4.5), 120, 900) * decay(4.5, 1.1) * 1.6), (0.0, crackle(2.2, 40, 4200) * decay(2.2, 0.5) * 0.9),
-                                      (0.05, lowpass(noise(5.0), 420) * decay(5.0, 1.3) * 1.5), (0.1, bell(82, 6.0, 0.5) * 0.7),
-                                      (0.3, rattle(3.5, 40, 400, 3000, seed=177) * decay(3.5, 0.9) * 0.6), (1.4, thump(1.4, 58, 20, 0.3) * 1.8)), 3.4, 0.45, 2.6)
+                                      (0.05, lowpass(noise(5.0), 420) * decay(5.0, 1.3) * 1.5), (0.1, recorded.church(82, 6.0) * 0.7),
+                                      (0.3, bones(3.5, 40, 400, 3000, seed=177) * decay(3.5, 0.9) * 0.6), (1.4, thump(1.4, 58, 20, 0.3) * 1.8)), 3.4, 0.45, 2.6)
 d = 13.0
-S['block/tower_toll'] = under(place(d, (0.0, bell(92, 12.0, 1.0) * 1.5), (0.0, bell(138, 10.0, 0.8) * 0.8), (0.0, bell(184, 8.0, 0.7) * 0.5), (0.0, bell(61, 12.0, 0.6) * 0.5), (0.0, clang(230, 6.0, strike=1.0) * 0.6),
+S['block/tower_toll'] = under(place(d, (0.0, recorded.church(92, 12.0) * 1.5), (0.0, recorded.church(61, 12.0) * 0.5), (0.0, clang(230, 6.0, strike=1.0) * 0.6),
                                     (0.0, thump(1.6, 72, 26, 0.32) * 2.0), (0.0, stone_hit(0.4, 800, 100, 0.8) * 0.8)), 3.6, 0.45, 3.0)
 d = 6.0
 S['block/tower_seat'] = under(place(d, (0.0, grind(1.6, 80, 520, 178) * env(1.6, 0.05, 0.8) * 1.1), (0.0, thump(1.0, 70, 26, 0.2) * 1.6),
@@ -1939,7 +2026,7 @@ EVENTS = {
     'entity.withered.hurt': ['withered/hurt1', 'withered/hurt2'],
     'entity.withered.death': ['withered/death'],
     'entity.rust_knight.ambient': ['rust_knight/ambient1', 'rust_knight/ambient2'],
-    'entity.rust_knight.hurt': ['rust_knight/hurt'],
+    'entity.rust_knight.hurt': ['rust_knight/hurt1', 'rust_knight/hurt2'],
     'entity.rust_knight.death': ['rust_knight/death'],
     'entity.rust_knight.step': ['rust_knight/step1', 'rust_knight/step2'],
     'entity.overseer.ambient': ['overseer/ambient1', 'overseer/ambient2'],
@@ -1947,8 +2034,8 @@ EVENTS = {
     'entity.overseer.death': ['overseer/death'],
     'entity.overseer.roar': ['overseer/roar'],
     'entity.overseer.slam': ['overseer/slam'],
-    'entity.overseer.swing': ['overseer/swing'],
-    'entity.overseer.chain': ['overseer/chain'],
+    'entity.overseer.swing': ['overseer/swing1', 'overseer/swing2'],
+    'entity.overseer.chain': ['overseer/chain1', 'overseer/chain2'],
     'entity.chaplain.ambient': ['chaplain/ambient1', 'chaplain/ambient2'],
     'entity.chaplain.hurt': ['chaplain/hurt'],
     'entity.chaplain.death': ['chaplain/death'],
@@ -1972,8 +2059,8 @@ EVENTS = {
     'entity.unhewn.ambient': ['unhewn/ambient1', 'unhewn/ambient2'], 'entity.unhewn.hurt': ['unhewn/hurt'], 'entity.unhewn.death': ['unhewn/death'],
     'entity.unhewn.wake': ['unhewn/wake'], 'entity.unhewn.slam': ['unhewn/slam'], 'entity.unhewn.step': ['unhewn/step'],
     'entity.taskmaster.ambient': ['taskmaster/ambient1', 'taskmaster/ambient2'], 'entity.taskmaster.hurt': ['taskmaster/hurt'],
-    'entity.taskmaster.death': ['taskmaster/death'], 'entity.taskmaster.shout': ['taskmaster/shout'], 'entity.taskmaster.maul': ['taskmaster/maul'],
-    'entity.taskmaster.wedge': ['taskmaster/wedge'], 'entity.taskmaster.crack': ['taskmaster/crack'],
+    'entity.taskmaster.death': ['taskmaster/death'], 'entity.taskmaster.shout': ['taskmaster/shout'], 'entity.taskmaster.maul': ['taskmaster/maul1', 'taskmaster/maul2'],
+    'entity.taskmaster.wedge': ['taskmaster/wedge1', 'taskmaster/wedge2'], 'entity.taskmaster.crack': ['taskmaster/crack'],
     'entity.stone_eater.ambient': ['stone_eater/ambient1', 'stone_eater/ambient2'], 'entity.stone_eater.hurt': ['stone_eater/hurt'],
     'entity.stone_eater.death': ['stone_eater/death'], 'entity.stone_eater.roar': ['stone_eater/roar'], 'entity.stone_eater.burrow': ['stone_eater/burrow'],
     'entity.stone_eater.erupt': ['stone_eater/erupt'], 'entity.stone_eater.bite': ['stone_eater/bite'],
@@ -2000,21 +2087,21 @@ EVENTS = {
     'entity.sleep_moth.flutter': ['sleep_moth/flutter1', 'sleep_moth/flutter2'], 'entity.sleep_moth.hurt': ['sleep_moth/hurt'],
     'entity.sleep_moth.death': ['sleep_moth/death'], 'entity.sleep_moth.dust': ['sleep_moth/dust'],
     'entity.shatun.ambient': ['shatun/ambient1', 'shatun/ambient2'], 'entity.shatun.hurt': ['shatun/hurt'], 'entity.shatun.death': ['shatun/death'],
-    'entity.shatun.roar': ['shatun/roar'], 'entity.shatun.swipe': ['shatun/swipe'], 'entity.shatun.slam': ['shatun/slam'],
+    'entity.shatun.roar': ['shatun/roar'], 'entity.shatun.swipe': ['shatun/swipe1', 'shatun/swipe2'], 'entity.shatun.slam': ['shatun/slam'],
     'entity.shatun.bite': ['shatun/bite'], 'entity.shatun.step': ['shatun/step'], 'entity.shatun.crash': ['shatun/crash'],
     'entity.elder.ambient': ['elder/ambient1', 'elder/ambient2'], 'entity.elder.hurt': ['elder/hurt'], 'entity.elder.death': ['elder/death'],
-    'entity.elder.sweep': ['elder/sweep'], 'entity.elder.chant': ['elder/chant'], 'entity.elder.knock': ['elder/knock'],
+    'entity.elder.sweep': ['elder/sweep1', 'elder/sweep2'], 'entity.elder.chant': ['elder/chant'], 'entity.elder.knock': ['elder/knock'],
     'entity.elder.call': ['elder/call'], 'entity.elder.slumber': ['elder/slumber'], 'entity.elder.dream': ['elder/dream'],
     'entity.elder.snore': ['elder/snore1', 'elder/snore2'],
     'entity.sailor.ambient': ['sailor/ambient1', 'sailor/ambient2'], 'entity.sailor.hurt': ['sailor/hurt'], 'entity.sailor.death': ['sailor/death'],
-    'entity.sailor.hook': ['sailor/hook'], 'entity.sailor.throw': ['sailor/throw'], 'entity.sailor.oar': ['sailor/oar'],
-    'entity.harpoon.hit': ['harpoon/hit'], 'entity.pilot.whirl': ['pilot/whirl'], 'entity.pilot.lead': ['pilot/lead'],
+    'entity.sailor.hook': ['sailor/hook1', 'sailor/hook2'], 'entity.sailor.throw': ['sailor/throw'], 'entity.sailor.oar': ['sailor/oar1', 'sailor/oar2'],
+    'entity.harpoon.hit': ['harpoon/hit1', 'harpoon/hit2'], 'entity.pilot.whirl': ['pilot/whirl'], 'entity.pilot.lead': ['pilot/lead'],
     'entity.sand_crab.dig': ['sand_crab/dig'], 'entity.sand_crab.snap': ['sand_crab/snap1', 'sand_crab/snap2'],
     'entity.sand_crab.click': ['sand_crab/click1', 'sand_crab/click2'], 'entity.sand_crab.hurt': ['sand_crab/hurt'],
     'entity.sand_crab.death': ['sand_crab/death'],
     'entity.skua.cry': ['skua/cry1', 'skua/cry2'], 'entity.skua.stoop': ['skua/stoop'], 'entity.skua.hurt': ['skua/hurt'], 'entity.skua.death': ['skua/death'],
     'entity.helmsman.ambient': ['helmsman/ambient1', 'helmsman/ambient2'], 'entity.helmsman.hurt': ['helmsman/hurt'],
-    'entity.helmsman.death': ['helmsman/death'], 'entity.helmsman.swing': ['helmsman/swing'], 'entity.helmsman.anchor': ['helmsman/anchor'],
+    'entity.helmsman.death': ['helmsman/death'], 'entity.helmsman.swing': ['helmsman/swing1', 'helmsman/swing2'], 'entity.helmsman.anchor': ['helmsman/anchor'],
     'entity.helmsman.chain': ['helmsman/chain1', 'helmsman/chain2'], 'entity.helmsman.shout': ['helmsman/shout'],
     'entity.capsized.ambient': ['capsized/ambient1', 'capsized/ambient2'], 'entity.capsized.hurt': ['capsized/hurt'],
     'entity.capsized.death': ['capsized/death'], 'entity.capsized.rise': ['capsized/rise'], 'entity.capsized.snap': ['capsized/snap'],
@@ -2023,20 +2110,20 @@ EVENTS = {
     'ambient.shore.sea': ['shore/wave1', 'shore/wave2', 'shore/wave3', 'shore/gull1', 'shore/gull2', 'shore/gull3'],
     'player.undertow': ['player/undertow'],
     'entity.fieldhand.ambient': ['fieldhand/ambient1', 'fieldhand/ambient2'], 'entity.fieldhand.hurt': ['fieldhand/hurt'], 'entity.fieldhand.death': ['fieldhand/death'],
-    'entity.fieldhand.sickle': ['fieldhand/sickle'], 'entity.fieldhand.scythe': ['fieldhand/scythe'], 'entity.fieldhand.sack': ['fieldhand/sack'],
+    'entity.fieldhand.sickle': ['fieldhand/sickle1', 'fieldhand/sickle2'], 'entity.fieldhand.scythe': ['fieldhand/scythe1', 'fieldhand/scythe2'], 'entity.fieldhand.sack': ['fieldhand/sack'],
     'entity.scorched.ambient': ['scorched/ambient1', 'scorched/ambient2'], 'entity.scorched.hurt': ['scorched/hurt'], 'entity.scorched.death': ['scorched/death'],
     'entity.scorched.flare': ['scorched/flare'],
     'entity.scarecrow.creak': ['scarecrow/creak1', 'scarecrow/creak2'], 'entity.scarecrow.hurt': ['scarecrow/hurt'], 'entity.scarecrow.death': ['scarecrow/death'],
-    'entity.scarecrow.wake': ['scarecrow/wake'], 'entity.scarecrow.spin': ['scarecrow/spin'],
+    'entity.scarecrow.wake': ['scarecrow/wake'], 'entity.scarecrow.spin': ['scarecrow/spin1', 'scarecrow/spin2'],
     'entity.stook.rustle': ['stook/rustle1', 'stook/rustle2'], 'entity.stook.hurt': ['stook/hurt'], 'entity.stook.death': ['stook/death'],
     'entity.stook.fall': ['stook/fall'], 'entity.stook.shed': ['stook/shed'],
     'entity.sungazer.hum': ['sungazer/hum1', 'sungazer/hum2'], 'entity.sungazer.hurt': ['sungazer/hurt'], 'entity.sungazer.death': ['sungazer/death'],
     'entity.sungazer.gaze': ['sungazer/gaze'], 'entity.sungazer.lash': ['sungazer/lash'],
     'entity.warden.ambient': ['warden/ambient1', 'warden/ambient2'], 'entity.warden.hurt': ['warden/hurt'], 'entity.warden.death': ['warden/death'],
-    'entity.warden.sweep': ['warden/sweep'], 'entity.warden.slam': ['warden/slam'], 'entity.warden.kindle': ['warden/kindle'], 'entity.warden.roar': ['warden/roar'],
+    'entity.warden.sweep': ['warden/sweep1', 'warden/sweep2'], 'entity.warden.slam': ['warden/slam'], 'entity.warden.kindle': ['warden/kindle'], 'entity.warden.roar': ['warden/roar'],
     'entity.sun.gather': ['sun/gather'], 'entity.sun.burn': ['sun/burn'],
     'entity.miller.ambient': ['miller/ambient1', 'miller/ambient2'], 'entity.miller.hurt': ['miller/hurt'], 'entity.miller.death': ['miller/death'],
-    'entity.miller.swing': ['miller/swing'], 'entity.miller.slam': ['miller/slam'], 'entity.miller.shout': ['miller/shout'], 'entity.miller.lantern': ['miller/lantern'],
+    'entity.miller.swing': ['miller/swing1', 'miller/swing2'], 'entity.miller.slam': ['miller/slam'], 'entity.miller.shout': ['miller/shout'], 'entity.miller.lantern': ['miller/lantern'],
     'entity.millstone.rumble': ['millstone/rumble'], 'entity.millstone.check': ['millstone/check'], 'entity.millstone.crash': ['millstone/crash'],
     'entity.flour.puff': ['flour/puff'], 'entity.flour.blast': ['flour/blast'],
     'entity.usher.ambient': ['usher/ambient1', 'usher/ambient2'], 'entity.usher.hurt': ['usher/hurt'], 'entity.usher.death': ['usher/death'],
@@ -2053,11 +2140,11 @@ EVENTS = {
     'entity.gut.step': ['gut/step1', 'gut/step2'], 'entity.gut.crash': ['gut/crash'], 'entity.gut.slam': ['gut/slam'], 'entity.gut.gape': ['gut/gape'],
     'entity.gut.shell': ['gut/shell'],
     'entity.clockhand.hurt': ['clockhand/hurt'], 'entity.clockhand.death': ['clockhand/death'], 'entity.clockhand.tick': ['clockhand/tick1', 'clockhand/tick2'],
-    'entity.clockhand.stab': ['clockhand/stab'], 'entity.clockhand.sweep': ['clockhand/sweep'], 'entity.clockhand.wind': ['clockhand/wind'],
+    'entity.clockhand.stab': ['clockhand/stab1', 'clockhand/stab2'], 'entity.clockhand.sweep': ['clockhand/sweep1', 'clockhand/sweep2'], 'entity.clockhand.wind': ['clockhand/wind'],
     'entity.bolt.ambient': ['bolt/ambient1', 'bolt/ambient2'], 'entity.bolt.hurt': ['bolt/hurt'], 'entity.bolt.death': ['bolt/death'],
-    'entity.bolt.tock': ['bolt/tock1', 'bolt/tock2'], 'entity.bolt.strike': ['bolt/strike'], 'entity.bolt.toll': ['bolt/toll'], 'entity.bolt.chain': ['bolt/chain'],
+    'entity.bolt.tock': ['bolt/tock1', 'bolt/tock2'], 'entity.bolt.strike': ['bolt/strike1', 'bolt/strike2'], 'entity.bolt.toll': ['bolt/toll'], 'entity.bolt.chain': ['bolt/chain'],
     'entity.bolt.weight': ['bolt/weight1', 'bolt/weight2'], 'entity.bolt.strain': ['bolt/strain'], 'entity.bolt.snap': ['bolt/snap'], 'entity.bolt.stab': ['bolt/stab'],
-    'entity.bolt.sweep': ['bolt/sweep'], 'entity.bolt.land': ['bolt/land'], 'entity.bolt.step': ['bolt/step1', 'bolt/step2'],
+    'entity.bolt.sweep': ['bolt/sweep1', 'bolt/sweep2'], 'entity.bolt.land': ['bolt/land'], 'entity.bolt.step': ['bolt/step1', 'bolt/step2'],
     'entity.coming.ambient': ['coming/ambient1', 'coming/ambient2'], 'entity.coming.hurt': ['coming/hurt'], 'entity.coming.death': ['coming/death'],
     'entity.coming.gaze': ['coming/gaze'], 'entity.coming.rear': ['coming/rear'], 'entity.coming.slam': ['coming/slam'], 'entity.coming.sweep': ['coming/sweep'],
     'entity.coming.strain': ['coming/strain'], 'entity.coming.unmask': ['coming/unmask'], 'entity.coming.pull': ['coming/pull'], 'entity.coming.bite': ['coming/bite'],
@@ -2080,8 +2167,8 @@ EVENTS = {
     'item.spell.shard': ['item/spell_shard'], 'item.spell.shard_hit': ['item/spell_shard_hit'], 'item.spell.mend': ['item/spell_mend'],
     'item.spell.rebuke': ['item/spell_rebuke'], 'item.spell.fire': ['item/spell_fire'], 'item.spell.fire_burst': ['item/spell_fire_burst'],
     'item.spell.fizzle': ['item/spell_fizzle'],
-    'player.roll': ['player/roll'], 'player.backstab': ['player/backstab'], 'player.guard_break': ['player/guard_break'],
-    'player.weapon_swing_heavy': ['player/weapon_swing_heavy'],
+    'player.roll': ['player/roll'], 'player.backstab': ['player/backstab1', 'player/backstab2', 'player/backstab3'], 'player.guard_break': ['player/guard_break1', 'player/guard_break2', 'player/guard_break3'],
+    'player.weapon_swing_heavy': ['player/weapon_swing_heavy1', 'player/weapon_swing_heavy2', 'player/weapon_swing_heavy3', 'player/weapon_swing_heavy4', 'player/weapon_swing_heavy5'],
     'music.boss': ['music/boss'],
 }
 
@@ -2089,6 +2176,23 @@ EVENTS = {
 # and both quiet, so that they are heard under the game's music and not over it
 WEIGHTS = {'shore/wave1': {'weight': 3, 'volume': 0.55}, 'shore/wave2': {'weight': 3, 'volume': 0.55}, 'shore/wave3': {'weight': 3, 'volume': 0.55},
            'shore/gull1': {'weight': 1, 'volume': 0.45}, 'shore/gull2': {'weight': 1, 'volume': 0.45}, 'shore/gull3': {'weight': 1, 'volume': 0.45}}
+
+LEVELS = json.load(open('tools/recordings/levels.json'))
+
+
+def even(name, x):
+    """A recorded blow has a point far above its body, and the game's volumes were set for what was there before it. The point is
+    pressed down (9 dB at most), or the whole turned down, until the loudest tenth of a second is where levels.json has it."""
+    x = x / (np.max(np.abs(x)) + 1e-9)
+    n = min(len(x), int(0.1 * SR))
+    want = 10 ** (LEVELS.get(name, LEVELS.get(name.rstrip('0123456789'), -12.0)) / 20) / 0.89
+    for drive in np.arange(1.0, 2.85, 0.1):
+        y = np.tanh(x * drive) / np.tanh(drive) if drive > 1 else x
+        loud = np.sqrt(np.max(np.convolve(y ** 2, np.ones(n) / n, 'valid')))
+        if loud >= want:
+            break
+    return y * min(1.0, want / loud)
+
 
 if __name__ == '__main__':
     check = sys.argv[1] if len(sys.argv) > 1 else None
@@ -2098,14 +2202,18 @@ if __name__ == '__main__':
     # SOUNDS_NEW=1: only what has no file yet is written (an encoder never writes the same file twice, and nothing is
     # gained by every sound of the mod changing in the repository whenever one is added)
     only_new = bool(os.environ.get('SOUNDS_NEW'))
+    # SOUNDS_RECORDED=1: only what stands on recordings, after a change of the clips or of how they are played
+    only_recorded = bool(os.environ.get('SOUNDS_RECORDED'))
     for name, x in S.items():
         if only_new and os.path.exists(f'{A}/sounds/{name}.ogg'):
+            continue
+        if only_recorded and name not in S.recorded:
             continue
         x = highpass(np.asarray(x, float), 25)
         if name not in ('music/boss',):                                         # (a loop keeps its ends)
             x[:64] *= np.linspace(0, 1, 64)
             x[-400:] *= np.linspace(1, 0, 400)
-        x = x / (np.max(np.abs(x)) + 1e-9) * (0.8 if name.startswith('music') else 0.89)
+        x = even(name, x) * 0.89 if name in S.recorded else x / (np.max(np.abs(x)) + 1e-9) * (0.8 if name.startswith('music') else 0.89)
         pcm = (x * 32767).astype(np.int16)
         out = f'{A}/sounds/{name}.ogg'
         os.makedirs(os.path.dirname(out), exist_ok=True)
