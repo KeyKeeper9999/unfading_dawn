@@ -28,7 +28,7 @@ Both grates are `locked_gate[lock=old]`; one key opens both. The check's names f
 - The hollow behind the Mother's grove (`HOLLOW`), under four trunks of root, the chest `mire_sealed`. `OldLankyEntity` is a `LankyEntity` a third
   larger: the bog heaves up on along the line of its slam, and at two thirds and one third of its health it calls two marsh lights.
 
-Both are `isBoss()` (a bar, music, slain for good) and their marks are `boss`; their size is the attribute SCALE, so model, box and all grow
+Each leaves 4500 souls, once. Both are `isBoss()` (a bar, music, slain for good) and their marks are `boss`; their size is the attribute SCALE, so model, box and all grow
 together, and their reach is multiplied in `hitArc`. They wear their kin's meshes and sounds with textures of their own (`gen_unhewn.first_hewn`,
 `gen_lanky.old_one`). Each leaves a charm: `first_chisel` (the first blow at an unhurt foe, `Charm.opening`) and `bog_heart` (hurt less under a
 third of one's health, `Charm.enduring`).

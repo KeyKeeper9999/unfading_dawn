@@ -3,6 +3,8 @@
 import json
 import os
 
+from lore import LORE, SETS
+
 A = 'src/main/resources/assets'
 M = 'unfading_dawn'
 T = {}
@@ -995,6 +997,11 @@ SUBTITLES.update({
     'entity.folk.bellman': ('Звонарь переспрашивает', 'Bellman asks again')})
 for event, (ru, en) in SUBTITLES.items():
     t(f'subtitles.{M}.{event}', ru, en)
+
+for name, (ru, en) in LORE.items():
+    t(f'lore.{M}.{name}', ru, en)
+for name, (ru, en) in SETS.items():
+    t(f'lore.{M}.set.{name}', ru, en)
 
 if __name__ == '__main__':
     for lang, index in (('ru_ru', 0), ('en_us', 1)):

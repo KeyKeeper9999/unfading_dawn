@@ -65,7 +65,7 @@ public class HandwalkerEntity extends SoulsMob {
 
     @Override
     public int soulReward() {
-        return 1500;
+        return 1250;
     }
 
     @Override

@@ -68,7 +68,7 @@ public class ClockhandEntity extends SoulsMob {
 
     @Override
     public int soulReward() {
-        return 1700;
+        return 1400;
     }
 
     public boolean wound() {

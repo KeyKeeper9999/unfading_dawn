@@ -15,6 +15,7 @@ import os
 import sys
 from collections import deque
 
+import gen_data
 import gen_map as castle
 import gen_quarry
 import gen_shore
@@ -714,6 +715,21 @@ if __name__ == '__main__':
                 known_shards.add((sx, sy, sz))
                 entry['shards'] += 1
         census[name] = entry
+    # the way through the whole game: the key of every gate lies in a chest that is reached before that gate is opened, and with the last lord
+    # down the seven sockets of the clock and the keykeeper, who holds the seventh key, can be walked to
+    order = [opened for opened, _ in analyse.seen_at]
+    for gate in [name for name in names if '_key' in name]:
+        key = f"{MOD}:{'old_key' if gate == 'old_key_grove' else gate}"
+        before = reached[order[order.index(gate) - 1]]
+        lies = [(chest, x, y, z) for chest, x, y, z in b.chests if any(item == key for item, _ in gen_data.MAP_CHESTS[chest])]
+        if not any((x + dx, y + dy, z + dz) in before for _, x, y, z in lies for dx in range(-2, 3) for dy in (-1, 0, 1) for dz in range(-2, 3)):
+            print(f'  PROBLEM: {key} is not in reach before its gate is opened: {lies}')
+    end = reached[order[-1]]
+    sockets = [c for c, s in b.cells.items() if 'clock_socket' in str(s)]
+    for x, y, z in sockets + [(x, y, z) for kind, x, y, z in b.marks if kind == 'keykeeper']:
+        if not any((x + dx, y + dy, z + dz) in end for dx in range(-2, 3) for dy in (-2, -1, 0, 1) for dz in range(-2, 3)):
+            print(f'  PROBLEM: the end cannot be reached: {b.cells[(x, y, z)]} at {(x, y, z)}')
+    print(f'  the way through: {len([n for n in names if "_key" in n])} keys before their gates, {len(sockets)} sockets of the clock')
     with open('map/census.json', 'w') as f:
         json.dump(census, f, indent=1, sort_keys=True)
         f.write('\n')

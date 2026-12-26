@@ -122,6 +122,19 @@ for name, entry in sounds.items():
             problems.append(f'{l}: no subtitle for {name}')
 for k in set(lang['ru_ru']) ^ set(lang['en_us']):
     problems.append(f'text {k} is not in both languages')
+# every thing a player can hold says something of itself (tools/lore.py): spells have their own line, a suit one for its four pieces
+spells = {k.split('.')[2] for k in lang['ru_ru'] if k.startswith('spell.') and k.endswith('.desc')}
+unspoken = spells | set(armour) | {i for i in items if i.endswith('_spawn_egg') or i.endswith('_bolt')} | {'soul_stain', 'mud_glob'}
+told = {k.split('.', 2)[2] for k in lang['ru_ru'] if k.startswith('lore.')}
+for name in told - {'set.' + n.split('_')[0] for n in armour}:
+    if name not in items:
+        problems.append(f'lore of {name}, which is no item')
+for name in sorted(set(items) - unspoken - told):
+    if f'item.{M}.{name}' in lang['ru_ru']:
+        problems.append(f'{name} has no lore')
+for name in {n.split('_')[0] for n in armour}:
+    if 'set.' + name not in told:
+        problems.append(f'the suit {name} has no lore')
 # recipes, chest loot and plans may only name items and loot tables that exist
 DATA = 'src/main/resources/data/unfading_dawn'
 names = set()

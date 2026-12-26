@@ -24,6 +24,7 @@ import net.minecraft.client.CameraType;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
@@ -31,8 +32,10 @@ import net.minecraft.client.tutorial.TutorialSteps;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -84,6 +87,23 @@ public final class ClientSelfTest {
     private static final List<String> SHOT_NAME = new ArrayList<>();
     /** The steps that make the stage itself: kept whatever is asked for. */
     private static int stageBuilt;
+
+    /** An empty screen with what is told of a thing when the mouse rests on it. */
+    private static Screen told(String thing) {
+        ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath(Dushi.MODID, thing)));
+        return new Screen(stack.getHoverName()) {
+            @Override
+            public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+                super.extractRenderState(graphics, mouseX, mouseY, a);
+                graphics.setTooltipForNextFrame(this.font, stack, this.width / 4, this.height / 3);
+            }
+
+            @Override
+            public boolean isPauseScreen() {
+                return false;
+            }
+        };
+    }
 
     /** A trader's screen, with nobody behind it. */
     private static ShopScreen shop(String who, boolean all) {
@@ -1713,7 +1733,8 @@ public final class ClientSelfTest {
             LocalPlayer player = Minecraft.getInstance().player;
             for (ItemStack stack : new ItemStack[] {new ItemStack(Items.IRON_SWORD), new ItemStack(Items.DIAMOND_AXE), new ItemStack(Items.BOW),
                     new ItemStack(Items.SHIELD), new ItemStack(Items.IRON_CHESTPLATE), new ItemStack(ArmorSet.GUARD.piece(1)),
-                    new ItemStack(ArmorSet.CHAPLAIN.piece(0)), new ItemStack(Dushi.FLASK_SHARD.get()), new ItemStack(Dushi.LONGSWORD.get())}) {
+                    new ItemStack(ArmorSet.CHAPLAIN.piece(0)), new ItemStack(Dushi.FLASK_SHARD.get()), new ItemStack(Dushi.LONGSWORD.get()),
+                    new ItemStack(Dushi.QUARRY_KEY.get()), new ItemStack(Dushi.MOTHER_SOUL.get()), new ItemStack(Dushi.BOLT_BOB.get())}) {
                 StringBuilder text = new StringBuilder();
                 for (Component line : stack.getTooltipLines(Item.TooltipContext.EMPTY, player, TooltipFlag.NORMAL)) {
                     text.append(" | ").append(line.getString());
@@ -1772,6 +1793,10 @@ public final class ClientSelfTest {
         shot("33_hearth_screen");
         client(() -> Minecraft.getInstance().gui.setScreen(shop(Shop.KEYKEEPER, false)));
         shot("34_shop_screen");
+        for (String thing : List.of("quarry_key", "mother_soul", "pillory_shield", "bolt_bob", "guard_hat", "bog_heart")) {
+            client(() -> Minecraft.getInstance().gui.setScreen(told(thing)));
+            shot("35_told_" + thing);
+        }
         client(() -> Minecraft.getInstance().gui.setScreen(null));
         pause(5);
 

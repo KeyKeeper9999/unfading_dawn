@@ -74,7 +74,7 @@ public class StrayShadowEntity extends SoulsMob {
 
     @Override
     public int soulReward() {
-        return 1200;
+        return 950;
     }
 
     /** Up out of the floor: when a blow lands on it whole. */

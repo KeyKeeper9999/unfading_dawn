@@ -11,7 +11,10 @@ import com.keykeeper.dushi.item.WeaponItem;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -24,7 +27,8 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 /**
  * Shows what the mod's rules make of any piece of gear: the game's own weapons, bows and shields get the lines the mod's
- * have, armour says what it weighs, and the mod's suits say what they give.
+ * have, armour says what it weighs, the mod's suits say what they
+ * give, and every thing of the mod's says a word of its own.
  */
 @EventBusSubscriber(modid = Dushi.MODID, value = Dist.CLIENT)
 public final class GearTooltips {
@@ -89,6 +93,17 @@ public final class GearTooltips {
         float weight = Gear.weight(stack);
         if (weight > 0.0F) {
             lines.add(Component.translatable("tooltip.unfading_dawn.weight", String.valueOf(Math.round(weight * 10.0F) / 10.0F)).withStyle(ChatFormatting.DARK_GRAY));
+        }
+        // Last, what the thing says of itself (tools/lore.py): one text for a whole suit, a line of the tooltip for each of its lines.
+        Identifier id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if (id.getNamespace().equals(Dushi.MODID)) {
+            String key = "lore.unfading_dawn." + (set != null ? "set." + set.id : id.getPath());
+            Language language = Language.getInstance();
+            if (language.has(key)) {
+                for (String line : language.getOrDefault(key).split("\n")) {
+                    lines.add(Component.literal(line).withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
+                }
+            }
         }
     }
 }

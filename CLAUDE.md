@@ -227,7 +227,7 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
     source with "right" turned to "left" in the name: a part whose parent is named otherwise (`leg_r1`, `wing_r`) must be
     given its `parent=`, or the left shin hangs from the right leg - which the preview shows only if one looks, and the
     game refuses outright;
-  - `gen_items.py` (icons), `gen_mask.py` (the mask of the Coming, worn as a box model), `gen_shields.py` and `gen_blocks.py` (box models), `gen_sounds.py`, `gen_lang.py` (all texts);
+  - `gen_items.py` (icons), `gen_mask.py` (the mask of the Coming, worn as a box model), `gen_shields.py` and `gen_blocks.py` (box models), `gen_sounds.py`, `gen_lang.py` (all texts), `lore.py` (what each thing says of itself, the last lines of its tooltip: a new item needs one, `check_assets.py` asks);
   - `recorded.py` - the recorded side of `gen_sounds.py`: `clang`, `plate`, `rattle`, `chain`, `whoosh` (a swing; `gust` is air nobody
     swings), `wood_knock`, `splash` and `recorded.church` play clips of `tools/recordings/` (origin of each in `SOURCES.md`), sized and
     drawn out to what is asked. A swing is never slowed down to make it longer (it turns into a thud): `stretch` keeps its pitch.

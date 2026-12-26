@@ -23,6 +23,17 @@
 отмель и маяк. Там утро: солнце только что встало из моря. Ключ от Морских ворот - в скиту, в свечной
 кладовой за Белым шатром. Море там переходят вброд, а не плавают: где глубже колена, тянет на дно.
 С пирсов и с мола лучше не падать.
+Напротив Лесной калитки, в скале того же двора, - Жнецкие ворота. За ними Жнивьё: поля, Сторожевое поле, гумно и Большая мельница,
+где день застрял после полудня. Ключ от Жнецких ворот - наверху маяка, в фонарной комнате. Пугала сходят
+с места, когда на них не смотришь; под навесами солнце не достаёт.
+В самом низу Белого карьера, в Зумпфе, - Нижняя решётка. За ней Исподнее небо, последнее место с боями.
+Ключ от решётки - в амбаре за Большой мельницей. Там же начинается ход под полями: в нём лежит ключ от
+двух старых решёток, в карьере и в Топи. За ними не дорога, а тайники.
+Ключи не выбрасывай и после того, как ворота открыты: они ещё понадобятся. Когда падёт последний хозяин,
+загляни к ключнику. Чем всё кончится, выбираешь ты, и выбор один на весь мир.
+
+В мире остались живые: щёлкни по ним правой кнопкой, и не один раз. Говорят они о том, что уже случилось,
+а кое-кто и торгует; когда падёт хозяин его места, товара станет больше.
 Обереги: возьми в руку и нажми правую кнопку; носят один, снять можно у очага.
 
 Карта идёт в режиме приключения: блоки не ломаются, границы - стены и скалы ущелья.
@@ -43,4 +54,13 @@ The old south gate of the yard of the first hearth is the Sea Gate: behind it a 
 a port, a long pier with the cog "Daybreak" at its end, an old mole, the Long Spit, a strand of boulders, a shoal and a
 lighthouse, at sunrise. Its key lies in the skete, in the candle store behind the White Tent. The sea there is waded, not
 swum: where it is deeper than the knee it takes you under.
+The Reapers' Gate, across from the Wood Wicket, leads to the Stubble: fields, a threshing yard and the Great Mill, in an
+afternoon that does not pass. Its key hangs at the top of the lighthouse, in the lamp room.
+At the very bottom of the White Pit, in the Sump, is the Lower Grate, and behind it the Sky Beneath, the last place with
+fighting. Its key lies in the granary behind the Great Mill. A way under the fields begins there too: in it is the key of two
+old grates, one in the pit and one in the Mire, with hiding places behind them.
+Keep the keys when their gates are open: you will need them again. When the last lord has fallen, go and see the keykeeper.
+How it ends is yours to choose, once for the whole world.
+Some of those you meet are alive: right click them, and more than once. They talk of what has happened, and some of them trade;
+when the lord of their place falls they have more to sell.
 Charms: take one in your hand and right click; one is worn at a time, and it is taken off at a hearth.

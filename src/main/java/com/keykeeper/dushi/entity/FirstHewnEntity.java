@@ -46,7 +46,7 @@ public class FirstHewnEntity extends UnhewnEntity {
 
     @Override
     public int soulReward() {
-        return 9000;
+        return 4500;
     }
 
     @Override

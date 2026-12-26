@@ -87,7 +87,7 @@ public class GutEntity extends SoulsMob {
 
     @Override
     public int soulReward() {
-        return 4200;
+        return 3400;
     }
 
     /** Its shell open: when a blow tells. */

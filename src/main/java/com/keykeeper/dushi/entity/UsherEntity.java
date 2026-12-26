@@ -75,7 +75,7 @@ public class UsherEntity extends SoulsMob {
 
     @Override
     public int soulReward() {
-        return 4200;
+        return 3400;
     }
 
     @Override

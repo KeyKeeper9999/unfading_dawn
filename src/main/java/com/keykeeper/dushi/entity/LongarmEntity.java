@@ -64,7 +64,7 @@ public class LongarmEntity extends SoulsMob {
 
     @Override
     public int soulReward() {
-        return 1400;
+        return 1200;
     }
 
     @Override

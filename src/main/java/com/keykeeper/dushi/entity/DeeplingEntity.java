@@ -74,7 +74,7 @@ public class DeeplingEntity extends SoulsMob {
 
     @Override
     public int soulReward() {
-        return 1400;
+        return 1100;
     }
 
     @Override

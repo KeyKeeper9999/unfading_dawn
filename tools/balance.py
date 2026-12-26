@@ -117,6 +117,7 @@ FARM = 0.25                                                 # and a quarter of a
 # little farming (FARM: a quarter of a clearing of that part), or a level short.
 TARGET = {'gravedigger': 12, 'overseer': 18, 'chaplain': 29, 'taskmaster': 35, 'stone_eater': 39, 'wallower': 46, 'weeping_mother': 50,
           'shatun': 55, 'elder': 60, 'helmsman': 66, 'capsized': 70, 'scorched_warden': 76, 'hollow_miller': 80, 'bolt': 86, 'coming': 90}
+ONCE = ('first_hewn', 'old_lanky')                          # the strong ones of the hiding places: slain, they stay slain
 # A lord leaves about two and a half times what a level costs at the level he is met at; the dead of his place are
 # priced so that the sums above come out. A new place: ten levels, six before its first lord and four before its second.
 
@@ -138,13 +139,16 @@ if __name__ == '__main__':
     gulps = 5
     for i, boss in enumerate(BOSSES):
         part = census[boss]
-        kinds, souls, withered, knights = {}, 0.0, 0, 0
+        kinds, souls, once, withered, knights = {}, 0.0, 0.0, 0, 0
         for key, n in part['mobs'].items():
             kind, t = key.split(':')
             t = int(t)
             if kind in BOSSES or kind in ('keykeeper', 'candlewife', 'debtor', 'carver', 'ferryman', 'hangman', 'cellarer', 'bellman'):                 # (the folk give nothing)
                 continue
             kinds[(kind, t)] = n
+            if kind in ONCE:
+                once += n * M[kind]['souls'] * TS[t]
+                continue
             souls += n * M[kind]['souls'] * TS[t] * (KNEELING if kind == 'wakeful' else 1.0)
             withered += n * (kind in WITHERED)
             knights += n * (kind in ('knight', 'gilded'))
@@ -159,10 +163,10 @@ if __name__ == '__main__':
         boss_mob = dict(M[boss], health=M[boss]['health'] * TH[bt], damage=M[boss]['damage'] * TD[bt])
         print()
         print(f'before the {boss.replace("_", "-").title()}: ' + ', '.join(f'{n} {k}' + (f' (tier {t})' if t else '') for (k, t), n in sorted(kinds.items())))
-        print(f'  one clearing: {souls:.0f} for kills, about {drops:.0f} in souls dropped, {chest_souls} in chests (+{chest_great} in great souls, if not kept for the anvil)')
+        print(f'  one clearing: {souls:.0f} for kills{f' (and {once:.0f} once, for the hidden ones)' if once else ''}, about {drops:.0f} in souls dropped, {chest_souls} in chests (+{chest_great} in great souls, if not kept for the anvil)')
         spent = (350, 1500, 2500, 2500, 1500, 2000, 1500, 2500, 2000, 3000, 2000, 3500, 2500, 3500, 2500)[i]  # arms and armour bought or forged on the way
-        played = total + (souls + drops) * PLAYED + chest_souls + chest_great * 0.5 - spent
-        for label, have in (('one clean clearing', total + souls + drops + chest_souls + chest_great * 0.5 - spent), ('as it is played', played),
+        played = total + (souls + drops) * PLAYED + once + chest_souls + chest_great * 0.5 - spent
+        for label, have in (('one clean clearing', total + souls + drops + once + chest_souls + chest_great * 0.5 - spent), ('as it is played', played),
                             ('with a quarter of a clearing of farming', played + (souls + drops) * FARM)):
             print(f'  {label}: {have:.0f} souls for levels after {spent} more spent on gear -> level {level_for(have)}')
         need = sum(level_cost(l) for l in range(1, TARGET[boss])) - played
@@ -200,5 +204,5 @@ if __name__ == '__main__':
             wname = arms[1]
             nh, blow = hits(WPN[wname], st, 0, mob)
             print(f'    a {kind}: {mob["health"]:.0f} health, hits for {after_armor(mob["damage"], 5 if i == 0 else 12):.1f}; falls to {nh} blows of a {wname}')
-        total += (souls + drops) * (PLAYED + FARM) + chest_souls + chest_great * 0.5 - spent + M[boss]['souls'] * TS[bt]
+        total += (souls + drops) * (PLAYED + FARM) + once + chest_souls + chest_great * 0.5 - spent + M[boss]['souls'] * TS[bt]
         gulps = flask + 1                                     # each lord leaves a shard
