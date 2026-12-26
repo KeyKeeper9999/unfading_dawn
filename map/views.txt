@@ -256,9 +256,9 @@ ways_cleft_steps 229.00 -0.40 58.00 249.50 6.00 58.00
 ways_keepers_store 224.00 -0.20 56.50 227.00 -1.20 48.50
 ways_under_the_sea 210.50 -0.40 52.00 178.50 -0.60 52.00
 ways_where_the_sea_came_in 163.50 0.00 52.00 152.50 -1.00 52.00
-ways_steps_to_the_port 76.50 -0.40 34.00 91.50 10.00 34.00
+ways_steps_to_the_port 78.00 -0.40 34.00 91.50 10.00 34.00
 time 23600
-ways_port_door 98.50 11.60 34.00 93.50 11.00 34.00
+ways_port_door 97.00 11.60 38.00 94.00 11.00 34.00
 time 18000
 ways_granary_door -112.00 11.60 82.50 -113.00 10.60 73.50
 ways_granary_stairs -125.00 -1.40 68.00 -114.50 4.00 68.00
