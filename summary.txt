@@ -1,0 +1,140 @@
+commit c2ad465608294cf367c18c6742254f9b0d8fd8c8
+switches: client map mapshots
+RESULT: LOOK (2)
+  - server: 1 suspicious test lines
+  - server: what the checks say changed (see the end)
+
+== BUILD
+ok, unfading_dawn.jar 12998 KB
+
+== SERVER
+197 test lines
+reached its end: yes
+spawned 68 of 68 mobs
+spawn eggs: 69, weapons: 42, shields: 12, spells: 16, sounds: 334
+mobs fought: 68; dead after the fight: withered_prisoner, withered_guard, withered_archer, withered_acolyte, withered_townsman, withered_butcher, withered_watchman, withered_digger, withered_barrowman, withered_sapper, withered_drowned, rust_knight, carrion_hound, gravedigger, blind_crawler, unhewn, bone_pike, lanky, wisp, wakeful, waker, sleeper, waxen, sleep_moth, dockhand, harpooner, scarecrow, stray_shadow, longarm, deepling, clockhand, keykeeper, cellarer; made no move: withered_prisoner, withered_guard, withered_archer, withered_townsman, withered_sapper, carrion_hound, sand_crab, skua
+drills: 55; moves not finished: withered_sapper 1/2
+suspicious lines:
+  clock: a wrong key refused=true, seven keys went in and stayed=true, the clock runs=true, the keys are used up=true
+game errors: none
+
+== CLIENT
+642 test lines, 617 pictures
+reached its end: yes
+missing resources: none
+  sludge: 21 pools
+  burden in chaplain: 24.0/70.0 medium
+  burden in netherite with the great key and the tower shield: 75.4/70.0 over
+  roll, 4 ticks in: pose=SWIMMING rollTicks=8
+  roll: moved 6.45 blocks, pose=STANDING forced=null rollTicks=0 stamina 100.0 -> 100.0
+  roll, server side: pose=STANDING forced=null rollTicks=0
+  after death: souls=0 lost=777 main hand=unfading_dawn:longsword off hand=unfading_dawn:guard_shield flask=unfading_dawn:warmth_flask
+  after walking into the stain: souls=777 lost=0
+  outpost: found at 40, 66, -168 turned 180
+  stockade: found at -168, 68, 40 turned 180
+  rest near the stockade: 14 marks reset
+game errors: none
+
+== MAP
+saved: yes
+High_Stockade.zip: 12931 KB
+  plan 492x194x1012, box BoundingBox{minX=-552, minY=9, minZ=-273, maxX=459, maxY=130, maxZ=218}, the world's ground under the origin is Block{minecraft:grass_block}, over it Block{minecraft:air}
+  cleared 858191 blocks of forest in 50118 ms
+  blocks set in 70582 ms
+  biomes: 326 boxes, 1514040 cells changed, 0 failed
+  rules set: time 18000, regeneration false, game type ADVENTURE, spawn RespawnData[globalPos=ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=0, y=10, z=0}, yaw=90.0, pitch=0.0]
+  what stands in the world: {BannerBlockEntity=20, BarrelBlockEntity=270, BellBlockEntity=1, BlastFurnaceBlockEntity=1, CampfireBlockEntity=45, ChestBlockEntity=72, DecoratedPotBlockEntity=9, LecternBlockEntity=2, MobMarkBlockEntity=401, SkullBlockEntity=32, S ...
+  saved=true, done
+light probes: 83
+game errors: none
+
+== MAPCLIENT
+719 test lines, 305 pictures
+reached its end: yes
+missing resources: none
+  menu reached, 351 views, opening High_Stockade
+  the world is called "Вышний Острог"
+  after a while: at 0, 10, 0, health 20.0, on the ground true
+  on the server: game mode ADVENTURE, respawn RespawnData[globalPos=ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=0, y=10, z=0}, yaw=90.0, pitch=0.0]
+  lever at -25, 11, -1 is Block{minecraft:lever}, thrown: Success; the door at -24, 10, 0 was Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=true,powered=true]
+  lever at -317, 19, 15 is Block{minecraft:lever}, thrown: Success; the door at -316, 18, 16 was Block{minecraft:iron_door}[facing=east,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=east,half=lower,hinge=left,open=true,powered=true]
+  lever at -434, 36, 9 is Block{minecraft:lever}, thrown: Success; the door at -433, 35, 10 was Block{minecraft:iron_door}[facing=east,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=east,half=lower,hinge=left,open=true,powered=true]
+  lever at -441, 36, 38 is Block{minecraft:lever}, thrown: Success; the door at -440, 35, 39 was Block{minecraft:iron_door}[facing=south,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=south,half=lower,hinge=left,open=true,powered=true]
+  lever at -455, 33, 59 is Block{minecraft:lever}, thrown: Success; the door at -454, 32, 60 was Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=true,powered=true]
+  lever at -21, 5, 155 is Block{minecraft:lever}, thrown: Success; the door at -20, 4, 156 was Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=true,powered=true]
+  lever at 19, 11, -186 is Block{minecraft:lever}, thrown: Success; the door at 20, 10, -185 was Block{minecraft:iron_door}[facing=south,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=south,half=lower,hinge=left,open=true,powered=true]
+  lever at -153, 11, 117 is Block{minecraft:lever}, thrown: Success; the door at -154, 10, 118 was Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=true,powered=true]
+  lever at -109, -2, 178 is Block{minecraft:lever}, thrown: Success; the door at -108, -3, 179 was Block{minecraft:iron_door}[facing=east,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=east,half=lower,hinge=left,open=true,powered=true]
+  lever at -135, 11, -230 is Block{minecraft:lever}, thrown: Success; the door at -134, 10, -231 was Block{minecraft:iron_door}[facing=north,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=north,half=lower,hinge=left,open=true,powered=true]
+  killed unfading_dawn:gravedigger: the seal at -143, 10, 1 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:overseer: the seal at -393, 26, 18 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:chaplain: the seal at -496, 35, -8 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:taskmaster: the seal at -18, -3, 189 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:stone_eater: the seal at -94, -3, 180 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:wallower: the seal at -56, 10, -201 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:weeping_mother: the seal at 40, 10, -221 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:shatun: the seal at -258, 10, -167 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:elder: the seal at -129, 10, -208 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:helmsman: the seal at 182, 12, -37 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:capsized: the seal at 259, 9, 29 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:scorched_warden: the seal at -144, 10, 161 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:hollow_miller: the seal at -115, 10, 89 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:bolt: the seal at 170, -47, 141 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:coming: the seal at 231, -41, 137 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  gate at -18, 10, 55: holds without its key=true, opens with it=true
+  gate at -18, 10, -56: holds without its key=true, opens with it=true
+  gate at -151, 10, -8: holds without its key=true, opens with it=true
+  gate at 4, 10, 1: holds without its key=true, opens with it=true
+  gate at -152, 10, 7: holds without its key=true, opens with it=true
+  gate at -12, -3, 202: holds without its key=true, opens with it=true
+  gate at -45, -3, 190: holds without its key=true, opens with it=true
+  gate at 62, 10, -221: holds without its key=true, opens with it=true
+  travel: rested at yard -7, 10, 0 (Block{unfading_dawn:hearth}), seat -7, 10, -1: Success
+  travel: rested at keeper -270, 18, 3 (Block{unfading_dawn:hearth}), seat -270, 18, 2: Success
+  travel: the client knows of 2 hearths, screen is HearthScreen
+  travel: from -270, 18, 2, went=true, now at -7, 10, -1, 1 from the yard's hearth, time 18000
+game errors: none
+
+== AGAINST THE RUN BEFORE (lines by topic, pictures by name, the server checks with numbers left out)
+  new in client#shots: 31_armour_winder_back 31_armour_winder_front 31_held_bolt_bob_front 31_held_minute_hand_front 31_held_usher_nail_front 31_mask_back 31_mask_front 31_spells_wave_and_ray 32_held_bolt_bob_first_person 32_held_minute_hand_first_person 32_held_usher_nail_first_person q3_first_hewn q3_first_hewn_smash s3_old_lanky s3_old_lanky_slam
+  client:shot: 602 -> 617 lines
+  client:waiting: 3 -> 2 lines
+  map:light: 79 -> 83 lines
+  gone from mapclient#shots: m100_mire_marsh_from_above m101_mire_gallows m102_mire_log_road_south m103_mire_weir_door m104_mire_weir m105_mire_weir_from_above m106_mire_mill m107_mire_wood m108_mire_wood_from_above m109_mire_ridge_door m110_mire_isle_door m111_mire_isle m112_mire_grove m114_firwood_wicket_from_the_yard m116_firwood_passage m117_firwood_old_fir m118_firwood_old_fir_up m119_firwood_track m120_firwood_under_the_firs m121_firwood_stakes m122_firwood_shrine m123_firwood_from_above m124_firwood_den_door m125_firwood_den m126_firwood_den_from_above m127_skete_edge m128_skete_vigil_from_behind m129_skete_vigil_from_the_side m130_skete_vigil_faces m131_skete_west_lane m132_skete_wax_yard m133_skete_from_above m134_skete_white_tent m135_skete_white_tent_from_above m136_skete_in_the_white_tent m137_skete_white_tent_roof m138_skete_candle_store m140_shore_sea_gate_from_the_yard m142_shore_passage_bend m143_shore_out_of_the_passage m144_shore_sea_lane m145_shore_back_street m146_shore_quay_east m147_shore_quay_west m148_shore_port_from_above m149_shore_harbour_office m150_shore_long_pier m151_shore_pier_looking_back m152_shore_the_daybreak_from_the_pier m153_shore_the_daybreak_gangway m154_shore_the_daybr ...
+  new in mapclient#shots: m100_mire_gallows m101_mire_log_road_south m102_mire_weir_door m103_mire_weir m104_mire_weir_from_above m105_mire_mill m106_mire_wood m107_mire_wood_from_above m108_mire_ridge_door m109_mire_isle_door m110_mire_isle m111_mire_grove m113_firwood_wicket_from_the_yard m115_firwood_passage m116_firwood_old_fir m117_firwood_old_fir_up m118_firwood_track m119_firwood_under_the_firs m120_firwood_stakes m121_firwood_shrine m122_firwood_from_above m123_firwood_den_door m124_firwood_den m125_firwood_den_from_above m126_skete_edge m127_skete_vigil_from_behind m128_skete_vigil_from_the_side m129_skete_vigil_faces m130_skete_west_lane m131_skete_wax_yard m132_skete_from_above m133_skete_white_tent m134_skete_white_tent_from_above m135_skete_in_the_white_tent m136_skete_white_tent_roof m137_skete_candle_store m139_shore_sea_gate_from_the_yard m141_shore_passage_bend m142_shore_out_of_the_passage m143_shore_sea_lane m144_shore_back_street m145_shore_quay_east m146_shore_quay_west m147_shore_port_from_above m148_shore_harbour_office m149_shore_long_pier m150_shore_pier_looking_back m151_shore_the_daybreak_from_the_pier m152_shore_the_daybreak_gangway m153_shore_the_daybreak_deck m154_shore_the_day ...
+  mapclient:gate: 6 -> 8 lines
+  mapclient:lever: 8 -> 10 lines
+  mapclient:quarry_barred_drift: 1 -> 0 lines
+  mapclient:shot: 291 -> 305 lines
+  mapclient:time: 13 -> 15 lines
+  mapclient:ways_court_door: 0 -> 1 lines
+  mapclient:ways_diggers_camp: 0 -> 1 lines
+  mapclient:ways_drift_grate: 0 -> 1 lines
+  mapclient:ways_drift_hall: 0 -> 1 lines
+  mapclient:ways_drift_hole: 0 -> 1 lines
+  mapclient:ways_fissure_door: 0 -> 1 lines
+  mapclient:ways_fissure_door_from_the_breach: 0 -> 1 lines
+  mapclient:ways_granary_door: 0 -> 1 lines
+  mapclient:ways_granary_stairs: 0 -> 1 lines
+  mapclient:ways_grove_grate: 0 -> 1 lines
+  mapclient:ways_hollow: 0 -> 1 lines
+  mapclient:ways_hollow_from_the_side: 0 -> 1 lines
+  mapclient:ways_mouth_in_the_mire: 0 -> 1 lines
+  mapclient:ways_road_of_the_three: 0 -> 1 lines
+  mapclient:ways_under_the_fields: 0 -> 1 lines
+  gone from server#checks:
+      chaplain was already dead
+      on the floor after N ticks: {bellman=N, bolt=N, candlewife=N, capsized=N, carver=N, cellarer=N, coming=N, coming_face=N, debtor=N, elder=N, ferryman=N, gear=N, gut=N, hangman=N, harpooner=N, helmsman=N, hollow_miller=N, iron_golem=N, item=N, mower=N, oarsman=N, pilot=N, reaper=N, sackman=N, sand_cra
+      overseer was already dead
+      spawned N of N mobs: [withered_prisoner, withered_guard, withered_archer, withered_acolyte, withered_townsman, withered_butcher, withered_watchman, withered_digger, withered_barrowman, withered_sapper, withered_drowned, rust_knight, carrion_hound, gravedigger, blind_crawler, unhewn, taskmaster, ston
+      spells: soul_shard=ok(N/N) heavy_soul_shard=ok(N/N) mend=ok(N/N) rebuke=ok(N/N) fire_orb=ok(N/N) flare=ok(N/N) soul_scatter=ok(N/N) root_snare=ok(N/N) marsh_fire=ok(N/N) hot_wax=ok(N/N) dry_wind=ok(N/N) sun_patch=ok(N/N)
+  new in server#checks:
+      chaplain killed: alive=false drops=[minecraft:poppy, minecraft:iron_ingot, minecraft:poppy, minecraft:iron_ingot, minecraft:iron_ingot, minecraft:poppy, minecraft:iron_ingot, minecraft:poppy, minecraft:iron_ingot, unfading_dawn:chaplain_soul, unfading_dawn:prayer_beads, unfading_dawn:mend, unfading_
+      late gear: the dial and the rudder catch for nothing what they should=true, a swing in the winder's coat comes xN=true, the mask=true, a roll lets blows through for N ticks, with the charm N
+      late gear: the ray goes through two and not through a wall=true, the wave runs over both once and is gone=true, the ebb takes both=true, the hour stands still for the near one only=true
+      on the floor after N ticks: {bellman=N, bolt=N, candlewife=N, capsized=N, carver=N, chaplain=N, coming=N, coming_face=N, debtor=N, elder=N, ferryman=N, first_hewn=N, gear=N, gut=N, handwalker=N, hangman=N, helmsman=N, hollow_miller=N, iron_golem=N, item=N, mower=N, oarsman=N, old_lanky=N, overseer=N
+      overseer killed: alive=false drops=[minecraft:poppy, minecraft:iron_ingot, minecraft:poppy, minecraft:iron_ingot, unfading_dawn:overseer_soul, unfading_dawn:flask_shard, unfading_dawn:rust_scrap, m ...
+  server:drill: 54 -> 56 lines
+  server:first_hewn: 0 -> 1 lines
+  server:late: 0 -> 2 lines
+  server:old_lanky: 0 -> 1 lines
