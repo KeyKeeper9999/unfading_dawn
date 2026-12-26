@@ -32,6 +32,9 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
  */
 @EventBusSubscriber(modid = Dushi.MODID, value = Dist.CLIENT)
 public final class GearTooltips {
+    /** The colour of what a thing says of itself: old paper. */
+    private static final int LORE = 0xC2B08E;
+
     private GearTooltips() {}
 
     private static String number(double value) {
@@ -101,7 +104,7 @@ public final class GearTooltips {
             Language language = Language.getInstance();
             if (language.has(key)) {
                 for (String line : language.getOrDefault(key).split("\n")) {
-                    lines.add(Component.literal(line).withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
+                    lines.add(Component.literal(line).withStyle(style -> style.withColor(LORE).withItalic(true)));
                 }
             }
         }

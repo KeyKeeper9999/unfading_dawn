@@ -5,8 +5,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="KeyKeeper"
-logoFile="unfading_dawn_logo.png"
-logoBlur=false
+iconFile="unfading_dawn_logo.png"
 description='''
 The Unfading Dawn (Немеркнущий рассвет): соулс-лайк внутри Minecraft. Души, очаги, выносливость, перекаты, фляга, магия и хозяева мест.
 Карта-прохождение к моду - «Вышний Острог».
