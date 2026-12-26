@@ -595,7 +595,8 @@ def views(w):
     out += w.depths.views()
     out.append(('time', 18000))
     for view in w.ways.views():                                  # what is behind the old grates (one mouth opens on the Mire's day)
-        out += [('time', MURK), view, ('time', 18000)] if view[0] == 'ways_mouth_in_the_mire' else [view]
+        out += [('time', MURK), view, ('time', 18000)] if view[0] == 'ways_mouth_in_the_mire' else \
+            [('time', SUNRISE), view, ('time', 18000)] if view[0] in ('ways_cleft_behind_the_light', 'ways_port_door') else [view]
     out += [v for v in clock_views(w) if not clock_ending(v[0])]
     return out
 

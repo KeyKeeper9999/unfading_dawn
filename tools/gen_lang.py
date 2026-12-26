@@ -36,6 +36,7 @@ for key, ru, en in (
         ('waker_board', 'Било будильщика', "Waker's Board"), ('kiln_door', 'Заслонка овина', 'Kiln Door'),
         ('millstone_shield', 'Жёрнов Пустомола', "The Hollow Miller's Stone"),
         ('shell_shield', 'Щит из панциря', 'Shell Shield'), ('rudder_shield', 'Перо руля', 'Rudder Blade'), ('dial_shield', 'Циферблат', 'The Dial'),
+        ('pillory_shield', 'Позорная колодка', 'The Pillory'),
         ('scholar_staff', 'Посох школяра', "Scholar's Staff"), ('prayer_beads', 'Чётки', 'Prayer Beads'),
         ('ember_glove', 'Тлеющая рукавица', 'Ember Glove'),
         ('soul_shard', 'Осколок души', 'Soul Shard'), ('heavy_soul_shard', 'Тяжёлый осколок души', 'Heavy Soul Shard'), ('mend', 'Исцеление', 'Mend'),
@@ -45,6 +46,7 @@ for key, ru, en in (
         ('dry_wind', 'Суховей', 'Dry Wind'), ('sun_patch', 'Солнечное пятно', 'Patch of Sun'),
         ('ninth_wave', 'Девятый вал', 'The Ninth Wave'), ('ebb', 'Отлив', 'Ebb'),
         ('dusk_ray', 'Сумеречный луч', 'Ray of Dusk'), ('still_hour', 'Стоячий час', 'The Still Hour'),
+        ('last_light', 'Последний свет', 'The Last Light'),
         ('warmth_flask', 'Фляга тепла', 'Flask of Warmth'), ('flask_shard', 'Осколок фляги', 'Flask Shard'),
         ('nameless_soul', 'Душа безымянного', 'Soul of a Nameless One'), ('great_soul', 'Большая душа', 'Great Soul'),
         ('overseer_soul', 'Душа Надзирателя', 'Soul of the Overseer'), ('chaplain_soul', 'Душа Капеллана', 'Soul of the Chaplain'),
@@ -67,7 +69,7 @@ for key, ru, en in (
         ('powder_pot', 'Пороховой горшок', 'Powder Pot'), ('quarry_key', 'Ключ от Ломовых ворот', "Key to the Quarrymen's Gate"),
         ('taskmaster_soul', 'Душа Десятника', 'Soul of the Taskmaster'), ('stone_eater_soul', 'Душа Камнееда', 'Soul of the Stone-Eater'),
         ('mire_key', 'Ключ от Топких ворот', 'Key to the Mire Gate'),
-        ('boat_hook', 'Багор перевозчика', "Ferryman's Boat Hook"), ('wallower_fang', 'Зуб Омутника', "Wallower's Fang"),
+        ('boat_hook', 'Багор перевозчика', "Ferryman's Boat Hook"), ('fish_spear', 'Острога', 'Leister'), ('wallower_fang', 'Зуб Омутника', "Wallower's Fang"),
         ('withe_scourge', 'Плакучая плеть', 'Weeping Scourge'), ('bone_scale', 'Костяная чешуя', 'Bone Scale'), ('withe', 'Ивовая лоза', 'Withe'),
         ('mud_glob', 'Ком тины', 'Clot of Sludge'), ('wisp_flame_bolt', 'Болотный огонь', 'Marsh Fire'),
         ('wallower_soul', 'Душа Омутника', 'Soul of the Wallower'), ('mother_soul', 'Душа Плакучей', 'Soul of the Weeping Mother'),
@@ -405,6 +407,7 @@ t(f'tooltip.{M}.shield.stone', 'Камень: держит любой удар �
 t(f'tooltip.{M}.shield.shell', 'Колется: треть удара достаётся тому, кто ударил', 'It pricks: a third of the blow goes back to whoever struck')
 t(f'tooltip.{M}.shield.rudder', 'Стрелы и всё, что бросают, вязнут в нём даром', 'Arrows and whatever is thrown stick in it at no cost')
 t(f'tooltip.{M}.shield.dial', 'Удар, пойманный в первый миг, не стоит сил', 'A blow caught in the first moment costs nothing')
+t(f'tooltip.{M}.shield.pillory', 'Держит: кто по ней ударил, на миг вязнет', 'It holds: whoever strikes it is caught for a moment')
 t(f'tooltip.{M}.catalyst.sorcery', 'Катализатор чародейства', 'Catalyst of sorcery')
 t(f'tooltip.{M}.catalyst.miracle', 'Катализатор чудес', 'Catalyst of miracles')
 t(f'tooltip.{M}.catalyst.pyromancy', 'Катализатор пиромантии', 'Catalyst of pyromancy')
@@ -452,6 +455,8 @@ t(f'spell.{M}.ninth_wave.desc', 'Волна бежит по земле от тв
 t(f'spell.{M}.ebb.desc', 'Вода уходит к тебе и тащит за собой всех, кто впереди; дальше они бредут', 'The water draws back to you and drags along whoever is ahead; after that they wade')
 t(f'spell.{M}.dusk_ray.desc', 'Луч на двадцать шагов: проходит сквозь всех, кто на нём стоит', 'A ray twenty paces long, through everyone who stands on it')
 t(f'spell.{M}.still_hour.desc', 'После короткой молитвы день останавливается: все вокруг едва ползут, а ты нет', 'After a short prayer the day stands still: everyone around barely crawls, and you do not')
+
+t(f'spell.{M}.last_light.desc', 'После короткой молитвы свет встаёт вокруг тебя: пока он не погас, удары слабее на пятую часть', 'After a short prayer the light stands round you: until it goes out, blows land a fifth softer')
 
 t(f'message.{M}.need_catalyst.sorcery', 'Нужен посох в другой руке', 'You need a staff in the other hand')
 t(f'message.{M}.need_catalyst.miracle', 'Нужны чётки в другой руке', 'You need prayer beads in the other hand')
@@ -682,11 +687,86 @@ t(f'ending.{M}.2.subtitle', 'Немеркнущий.', 'Unfading.')
 for i, (ru, en) in enumerate((
         ('Грядущий лёг? Слышал, как земля вздохнула. Значит, и мне пора отдать, что держал.',
          'The Coming is down? I heard the ground sigh. Then it is time for me to give up what I kept.'),
-        ('Этот ключ не от ворот. Он от часов, что идут под вашими сапогами. Седьмое гнездо — моё, остальные шесть вы сами собрали.',
-         'This key opens no gate. It is for the clock that runs beneath your boots. The seventh socket is mine; the other six you gathered yourself.'),
+        ('Этот ключ не от ворот. Он от часов, что стоят у тебя под сапогами. Седьмое гнездо — моё, остальные шесть ключей ты уже носишь.',
+         'This key opens no gate. It is for the clock that stands beneath your boots. The seventh socket is mine; the other six keys you carry already.'),
         ('Вставишь — часы пойдут. Что они поднимут, не знаю. Я слеп, а башен не видел и зрячим.',
          'Set it, and the clock will run. What it raises I cannot say. I am blind, and I never saw towers even when I could.'))):
     t(f'dialogue.{M}.keykeeper.clock.{i}', ru, en)
+
+# what the keykeeper says of the world as its lords fall (Folk.KEEPER_TOPICS): he says "light" and nothing else of it
+KEEPER = {
+    'gravedigger': (
+        ('Заступ замолчал. Сколько я под него засыпал... Тихо теперь, не уснуть.',
+         'The spade has stopped. All the nights I fell asleep to it... It is quiet now, and I cannot.'),
+        ('Он закапывал, они вставали, он закапывал снова. Кто там кого держал, я так и не понял.',
+         'He buried them, they got up, he buried them again. Which of them was keeping which, I never did make out.'),
+    ),
+    'overseer': (
+        ('Надзиратель лёг? Он ключи у меня принимал. По счёту, каждый день. Потом день остался один, а он всё считал.',
+         'The Overseer is down? He used to take the keys in from me. Counted them, every day. Then there was only the one day left, and he went on counting.'),
+        ('Большой ключ при нём был? Им он никого не выпустил. Только запирал.',
+         'Had he the big key on him? He never let anyone out with it. He only locked.'),
+    ),
+    'chaplain': (
+        ('Капеллан всё просил у меня один ключ. Говорил, у него сохраннее. Я сказал, что потерял.',
+         'The Chaplain kept asking me for a certain key. Safer with him, he said. I told him I had lost it.'),
+        ('Не терял. Но ты про него пока не спрашивай, рано.',
+         'I had not. But do not ask me about it yet. It is early.'),
+    ),
+    'stone_eater': (
+        ('В каменоломне, говорят, режут лицо Основателю, а оно всё гладкое. Правильно режут.',
+         'They say that in the quarry they are carving the Founder a face, and it stays smooth. They are carving it right.'),
+        ('Я его видел. Снизу, против света. Там лица было не разобрать.',
+         'I saw him. From below, against the light. There was no making out a face.'),
+    ),
+    'mother': (
+        ('Плакучую вели мимо меня. Я тогда ещё видел. Она попросила открыть ворота, а я сказал: не мой ключ.',
+         'They led the Weeping Mother past me. I could still see then. She asked me to open the gate, and I said: not one of mine.'),
+        ('И ведь не соврал. Не мой.',
+         'And it was no lie. It was not.'),
+        ('Только с тех пор я про любой ключ так говорю.',
+         'Only, I have said it of every key since.'),
+    ),
+    'elder': (
+        ('Неусыпающие звали меня к себе. Слепому, мол, не спать легче: нечего закрывать.',
+         'The Unsleeping asked me to join them. Easier for a blind man to stay awake, they said: nothing to close.'),
+        ('Я не пошёл. Я один раз уже досмотрелся.',
+         'I did not go. I have stared too long once already.'),
+    ),
+    'capsized': (
+        ('От тебя солью пахнет. Значит, море на месте. Я уж думал, и его остановили.',
+         'You smell of salt. So the sea is still there. I had thought they stopped that as well.'),
+        ('Там, говорят, светло по-настоящему. Не рассказывай. Захочу ведь посмотреть.',
+         'They say the light there is real. Do not tell me. I might want to look.'),
+    ),
+    'miller': (
+        ('Мельница встала? Нет, она-то давно стояла. Это встал тот, кто в ней ходил.',
+         'The mill has stopped? No, the mill stopped long ago. It is the one walking in it that has stopped.'),
+        ('Хлеб в посад не везли с того самого дня. И никто не спросил, где хлеб. Вот что страшно: никто не спросил.',
+         'No bread has come to the borough since that day. And nobody asked where the bread was. That is what frightens me: nobody asked.'),
+    ),
+    'started': (
+        ('Слышишь? Тикает. Подо мной, под посадом, подо всеми. Отвык я.',
+         'Do you hear? It ticks. Under me, under the borough, under everyone. I had lost the habit of it.'),
+        ('Пока глаза были, я этого звука не замечал. Никто не замечал. А как он кончился, все посмотрели вверх.',
+         'While I had eyes I never noticed that sound. Nobody did. Then it ended, and everyone looked up.'),
+    ),
+    'raised': (
+        ('Рядом встало что-то большое. Ветер теперь его обходит, я слышу.',
+         'Something big has got up beside us. The wind goes round it now, I can hear.'),
+        ('Ты туда пойдёшь, я знаю. Ключи для того и делают, чтобы кто-нибудь пошёл.',
+         'You will go up there, I know. That is what keys are made for: so that somebody goes.'),
+    ),
+    'seat': (
+        ('Тепло по лицу. То же, что вчера, если тут было вчера.',
+         'Warm on my face. The same as yesterday, if there was a yesterday here.'),
+        ('Что ж, свет как свет. Я на него своё отсмотрел. Теперь твоя очередь.',
+         'Well, light is light. I have done my share of looking at it. Your turn now.'),
+    ),
+}
+for topic, lines in KEEPER.items():
+    for i, (ru, en) in enumerate(lines):
+        t(f'dialogue.{M}.keykeeper.{topic}.{i}', ru, en)
 
 # ---- subtitles of the sounds (the events themselves are listed in tools/gen_sounds.py)
 SUBTITLES = {

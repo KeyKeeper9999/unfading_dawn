@@ -280,6 +280,18 @@ final class WorldTest {
         boolean given = Forge.count(player, Dushi.CLOCK_KEY.get()) == 1;
         player.interactOn(keeper, net.minecraft.world.InteractionHand.MAIN_HAND, keeper.position());
         boolean once = Forge.count(player, Dushi.CLOCK_KEY.get()) == 1;
+        // what he says of the world: nothing of a lord that stands, a topic a click of those that fell, each once
+        soul.heard.clear();
+        clock.slain.clear();
+        player.interactOn(keeper, net.minecraft.world.InteractionHand.MAIN_HAND, keeper.position());
+        boolean told = soul.heard.isEmpty();
+        clock.slain.addAll(List.of("gravedigger", "overseer", "chaplain", "stone_eater", "weeping_mother", "elder", "capsized", "hollow_miller"));
+        for (int click = 1; click <= 10; click++) {
+            player.interactOn(keeper, net.minecraft.world.InteractionHand.MAIN_HAND, keeper.position());
+            told &= soul.heard.size() == Math.min(click, 8);
+        }
+        soul.heard.clear();
+        say("folk: the keykeeper tells of what has fallen, a topic a click=" + told + (told ? "" : " FAILED"));
         keeper.discard();
         clock.slain.clear();
         say("clock: the keykeeper keeps the key until the Coming falls=" + early + ", gives it=" + given + ", gives only one=" + once
@@ -901,6 +913,11 @@ final class WorldTest {
                 && !player.hasEffect(net.minecraft.world.effect.MobEffects.SLOWNESS);
         say("late gear: the ray goes through two and not through a wall=" + ray + ", the wave runs over both once and is gone=" + ran + ", the ebb takes both=" + ebb
                 + ", the hour stands still for the near one only=" + still + (ray && ran && ebb && still ? "" : " FAILED"));
+        Spell.LAST_LIGHT.cast(level, player, 1.0F);
+        var light = player.getEffect(net.minecraft.world.effect.MobEffects.RESISTANCE);
+        boolean lit = light != null && light.getAmplifier() == 0 && light.getDuration() == Spell.LIGHT_FOR && !first.hasEffect(net.minecraft.world.effect.MobEffects.RESISTANCE);
+        player.removeAllEffects();
+        say("late gear: the last light stands round the caster alone=" + lit + (lit ? "" : " FAILED"));
         for (var golem : golems) {
             golem.discard();
         }

@@ -77,6 +77,34 @@ public enum Folk {
             topic("first", 3),
             topic("seat", 2, s -> s.ending == ClockState.SEAT));
 
+    /**
+     * The blind keykeeper is not one of these (he has a flask to give, a key to keep and a shop of his own: KeykeeperEntity),
+     * but what he has to say of the world he says the same way. He says "light", never which.
+     */
+    public static final String KEEPER = "keykeeper";
+    public static final List<Topic> KEEPER_TOPICS = List.of(
+            topic("gravedigger", 2, slain("gravedigger")),
+            topic("overseer", 2, slain("overseer")),
+            topic("chaplain", 2, slain("chaplain")),
+            topic("stone_eater", 2, slain("stone_eater")),
+            topic("mother", 3, slain("weeping_mother")),
+            topic("elder", 2, slain("elder")),
+            topic("capsized", 2, slain("capsized")),
+            topic("miller", 2, slain("hollow_miller")),
+            topic("started", 2, s -> s.started),
+            topic("raised", 2, s -> s.raised),
+            topic("seat", 2, s -> s.ending == ClockState.SEAT));
+
+    /** What the keykeeper says next, or null when this player has heard all that the world allows by now. */
+    public static Topic keeperNext(ClockState clock, Set<String> heard) {
+        for (Topic topic : KEEPER_TOPICS) {
+            if (topic.when.test(clock) && !heard.contains(KEEPER + "." + topic.id)) {
+                return topic;
+            }
+        }
+        return null;
+    }
+
     public enum Pose {
         /** On his feet, hands before him. */
         STAND,

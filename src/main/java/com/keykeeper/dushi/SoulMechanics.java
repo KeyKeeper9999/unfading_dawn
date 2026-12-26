@@ -651,6 +651,13 @@ public final class SoulMechanics {
         if (free && shield.is(Dushi.DIAL_SHIELD.get())) {
             player.level().playSound(null, player.getX(), player.getY(), player.getZ(), Dushi.sound("entity.bolt.tock"), SoundSource.PLAYERS, 0.8F, 1.6F);
         }
+        // A pillory holds whoever put their hands into it.
+        if (held && shield != null && shield.is(Dushi.PILLORY_SHIELD.get()) && !thrown && struckBy instanceof LivingEntity caught && caught != player
+                && caught.distanceToSqr(player) < 25.0) {
+            boolean lord = caught instanceof com.keykeeper.dushi.entity.SoulsMob dead && dead.isBoss();
+            caught.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.SLOWNESS, Gear.PILLORY_HOLDS, Gear.pilloryGrip(lord),
+                    false, true, true), player);
+        }
         // A crab's shell is as sharp as it was on the crab.
         if (held && shield != null && shield.is(Dushi.SHELL_SHIELD.get()) && !thrown && struckBy instanceof LivingEntity pricked && pricked != player
                 && pricked.distanceToSqr(player) < 25.0) {

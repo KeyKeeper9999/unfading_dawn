@@ -247,6 +247,13 @@ public final class Gear {
     /** How hard a waker's board throws back whoever struck it. */
     public static final double BOARD_THROWS = 0.9;
 
+    /** For so many ticks whoever struck a pillory with their own hands is caught in it; a lord only loses its step. */
+    public static final int PILLORY_HOLDS = 30;
+
+    public static int pilloryGrip(boolean lord) {
+        return lord ? 1 : 4;
+    }
+
     /** The share of a blocked blow that comes back at whoever struck a crab's shell with their own hands. */
     public static final float SHELL_PRICKS = 0.35F;
     /** For so many ticks after it is raised a dial of the clock catches a blow for nothing. */

@@ -497,6 +497,30 @@ sp.pts([(23, 9), (24, 9)], R)
 sp.pts([(6, 26), (8, 24), (10, 22)], C)                  # a turn of cord where the hands go
 sp.outline(0.45, inner=False)
 
+# the fishers' leister: a peeled pole, a binding of withe, and three barbed tines set side by side
+sp = icon('fish_spear', 32, big=True)
+for i in range(20):
+    xx, yy = 2 + i, 29 - i
+    sp.px(xx, yy, C if i % 6 else c)
+    sp.px(xx + 1, yy, c)
+    sp.px(xx + 1, yy + 1, k)
+for i in range(4):                                       # the crosspiece, square to the pole, and the withe that ties it on
+    sp.px(19 + i, 6 + i, s)
+    sp.px(20 + i, 6 + i, d)
+    sp.px(23 + i, 10 + i, s)
+    sp.px(24 + i, 10 + i, d)
+for xx, yy in ((20, 11), (21, 10), (21, 11), (22, 9), (22, 10)):
+    sp.px(xx, yy, (118, 128, 70) if (xx + yy) % 2 else (84, 94, 50))
+for ox, oy, long in ((19, 5, 5), (23, 8, 7), (27, 12, 4)):   # the tines: the middle one longest
+    for i in range(long):
+        if ox + i < 32 and oy - i >= 0:
+            sp.px(ox + i, oy - i, S if i > long - 3 else s)
+            if ox + i + 1 < 32 and i < long - 1:
+                sp.px(ox + i + 1, oy - i, d)
+    sp.px(min(31, ox + long - 2), oy - long + 4, s)           # a barb, turned back
+sp.pts([(6, 26), (8, 24), (10, 22)], (118, 128, 70))
+sp.outline(0.45, inner=False)
+
 # ---- the Black Firwood
 WAXL, WAXM, WAXD = (244, 236, 204), (214, 200, 156), (164, 146, 104)
 LINL, LINM, LIND = (236, 232, 220), (198, 192, 176), (150, 144, 130)
@@ -813,6 +837,7 @@ GLYPHS = {
     'ebb': ((86, 134, 150), ["....##", "..##..", "##..##", "..##..", "##..##", "..##.."]),
     'dusk_ray': ((112, 72, 200), [".###..", "##+##.", "#+..#.", "##.##+", ".###+.", "....++"]),
     'still_hour': ((150, 112, 44), [".####.", "#.#..#", "#.#..#", "#.##.#", "#....#", ".####."]),
+    'last_light': ((222, 150, 60), ["..##..", ".#++#.", "#+..+#", "#+..+#", "######", ".#..#."]),
 }
 for name, (col, glyph) in GLYPHS.items():
     scroll(name, col, glyph)
@@ -2155,7 +2180,7 @@ def big_display(grip):
     return out
 
 
-BIG_GRIP = {'rust_greatsword': 5.5, 'great_key': 10.5, 'grave_spade': 8.0, 'pitchfork': 10.0, 'quarry_pick': 9.0, 'great_maul': 8.0, 'boat_hook': 10.0,
+BIG_GRIP = {'rust_greatsword': 5.5, 'great_key': 10.5, 'grave_spade': 8.0, 'pitchfork': 10.0, 'quarry_pick': 9.0, 'great_maul': 8.0, 'boat_hook': 10.0, 'fish_spear': 10.0,
             'vigil_staff': 10.0, 'bear_spear': 10.0, 'great_candle': 9.0,
             'oar': 9.0, 'harpoon': 10.0, 'ship_anchor': 6.0, 'scythe': 9.0, 'warden_pole': 9.0, 'bolt_bob': 8.0}
 

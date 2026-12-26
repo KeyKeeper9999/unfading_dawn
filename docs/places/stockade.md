@@ -15,3 +15,10 @@ Part of the map "Вышний Острог". What is common to the whole map is 
 ## The folk
 
 The folk (2026-11-02): the Debtor sits in the middle cell of the cell block (25, L0 + 1, 210), where a withered prisoner was; the view `cells_debtor` looks in. See `docs/story.md`, «Народ».
+
+## Its shield and its spell
+
+- `pillory_shield` (the chest `far_tower`, an anvil, the Debtor once the Overseer is down): whoever strikes it with their own hands is slowed for
+  `Gear.PILLORY_HOLDS` ticks (`Gear.pilloryGrip`: a lord only a little; `SoulMechanics.onShieldBlock`). What is thrown is not held.
+- `LAST_LIGHT` (the chest `belfry`, an anvil, the Candlewife once the Chaplain is down): the first spell that is put on oneself. The game's own
+  Resistance, a fifth off every blow; a stronger caster has it longer (`Spell.LIGHT_FOR`, `LIGHT_LONGEST`), never thicker.

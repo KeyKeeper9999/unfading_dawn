@@ -2,6 +2,7 @@ package com.keykeeper.dushi.entity;
 
 import com.keykeeper.dushi.Clock;
 import com.keykeeper.dushi.Dushi;
+import com.keykeeper.dushi.Folk;
 import com.keykeeper.dushi.Forge;
 import com.keykeeper.dushi.Net;
 import com.keykeeper.dushi.PlayerSoul;
@@ -34,6 +35,8 @@ public class KeykeeperEntity extends PathfinderMob {
     private static final int FIRST_LINES = 4;
     private static final int CLOCK_LINES = 3;
     private static final int IDLE_LINES = 10;
+    private static final int DIGGING = 0;
+    private static final int QUARRY_KEY = 8;
 
     public KeykeeperEntity(EntityType<? extends KeykeeperEntity> type, Level level) {
         super(type, level);
@@ -83,12 +86,31 @@ public class KeykeeperEntity extends PathfinderMob {
                     this.playSound(Dushi.sound("entity.keykeeper.give"), 1.0F, 1.0F);
                     return InteractionResult.SUCCESS;
                 }
-                // After the first meeting he trades: a word of advice and then his wares.
-                this.say(serverPlayer, "dialogue.unfading_dawn.keykeeper.idle." + this.random.nextInt(IDLE_LINES));
+                // What has happened in the world since: a click, a topic, each once.
+                Folk.Topic topic = Folk.keeperNext(Clock.state(level), soul.heard);
+                if (topic != null) {
+                    for (int line = 0; line < topic.lines(); line++) {
+                        this.say(serverPlayer, "dialogue.unfading_dawn.keykeeper." + topic.id() + "." + line);
+                    }
+                    soul.heard.add(Folk.KEEPER + "." + topic.id());
+                    this.playSound(this.getAmbientSound(), 0.8F, 1.0F);
+                    return InteractionResult.SUCCESS;
+                }
+                // Then he trades: a word of advice and his wares.
+                this.say(serverPlayer, "dialogue.unfading_dawn.keykeeper.idle." + this.advice(level));
                 Net.OpenShop.send(serverPlayer, this);
             }
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /** A line of advice that is still true: not of the Gravedigger's digging once he lies still, nor of a key that has been found. */
+    private int advice(ServerLevel level) {
+        int line;
+        do {
+            line = this.random.nextInt(IDLE_LINES);
+        } while (line == DIGGING && Clock.slain(level, "gravedigger") || line == QUARRY_KEY && Clock.slain(level, "chaplain"));
+        return line;
     }
 
     private void say(ServerPlayer player, String key) {

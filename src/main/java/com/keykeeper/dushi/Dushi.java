@@ -340,6 +340,8 @@ public class Dushi {
 
     /** The Mire: a ferryman's boat hook, a tooth of the Wallower on a grip of its hide, and a scourge plaited of the Weeping Mother's withes. */
     public static final DeferredItem<WeaponItem> BOAT_HOOK = weapon("boat_hook", 8.0F, 1.4F, 1.0F, 18.0F, 0.4F, 0.7F, 1.4F, 400, Rarity.UNCOMMON);
+    /** The fishers' leister: three barbed tines on the longest pole of the Mire. It wounds less than the hook, and from further off. */
+    public static final DeferredItem<WeaponItem> FISH_SPEAR = weapon("fish_spear", 7.0F, 1.6F, 1.75F, 15.0F, 0.2F, 0.9F, 1.6F, 400, Rarity.UNCOMMON);
     public static final DeferredItem<WeaponItem> WALLOWER_FANG = weapon("wallower_fang", 11.0F, 1.7F, 0.0F, 16.0F, 0.5F, 0.8F, 2.0F, 800, Rarity.EPIC);
     public static final DeferredItem<WeaponItem> WITHE_SCOURGE = weapon("withe_scourge", 9.5F, 1.5F, 1.75F, 20.0F, 0.1F, 1.0F, 1.5F, 800, Rarity.EPIC);
     /** A fisher's knife, long and narrow, for opening what was caught: quick, and at its best in a back. */
@@ -435,6 +437,8 @@ public class Dushi {
     public static final DeferredItem<Item> RUDDER_SHIELD = shield("rudder_shield", 1.0F, 0.72F, -1.0F, "rudder", Rarity.UNCOMMON);
     /** The Sky Beneath's: a dial off the great clock. A blow caught in the first moment of raising it costs nothing. */
     public static final DeferredItem<Item> DIAL_SHIELD = shield("dial_shield", 0.95F, 0.75F, -1.0F, "dial", Rarity.RARE);
+    /** The Stockade's: a pillory taken off its post. Whoever strikes it is caught in it for a moment, as in what it is. */
+    public static final DeferredItem<Item> PILLORY_SHIELD = shield("pillory_shield", 0.9F, 0.55F, -1.0F, "pillory", Rarity.UNCOMMON);
 
     /**
      * The mask with the black sun in it, made of the Coming's soul: worn on the head as the thing it is, a box model and not

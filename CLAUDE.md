@@ -148,7 +148,7 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
   seven textures by `tools/gen_folk.py`). A click says the next topic the world allows (a lord fallen, the clock started, the
   tower raised, the seat taken: read off `ClockState`) that this player has not heard (`PlayerSoul.heard`), then idle talk.
   A topic is an entry in the enum with its count of lines; its texts are `dialogue.unfading_dawn.<who>.<topic>.<n>` in
-  `gen_lang.py` (FOLK), and `check_assets.py` checks that the counts and the texts agree. Their marks are left alone at a
+  `gen_lang.py` (FOLK), and `check_assets.py` checks that the counts and the texts agree. The keykeeper tells of the world the same way (`Folk.KEEPER_TOPICS`), before his advice and wares. Their marks are left alone at a
   rest unless they were killed (`MobMarkBlock.Kind.folk`, like the keykeeper's). The hangman goes for good once the
   Weeping Mother has fallen, and gives the talker a charm, the `hanging_rope`. When a trader among them has nothing new to say, a click
   is idle talk and his wares (`Shop`).
@@ -178,7 +178,7 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
 - Shields are `item/GuardShieldItem` (`Dushi.shield`): how much of a blow they take, how much of it costs no stamina, and,
   for those that are more than their numbers, a weight of their own and a trait - the carver's buckler does not slow the
   return of stamina while it is up (`Gear.tiresTheArm`), the scale shield weighs half of what its stability would make
-  it, a waker's board throws back whoever struck it (`SoulMechanics.onShieldBlock`), a shell pricks, a rudder's blade and a dial catch some blows free (`Gear.caughtFree`).
+  it, a waker's board throws back whoever struck it (`SoulMechanics.onShieldBlock`), a shell pricks, a rudder's blade and a dial catch some blows free (`Gear.caughtFree`), a pillory holds whoever struck it (`Gear.pilloryGrip`).
 - `block/MobMarkBlock` + `MobMarkBlockEntity` - a ring of ash where a mob of a building rises: when a player comes near,
   and again after any rest at a hearth or death within 96 blocks. A slain boss stays slain; a living one goes back and heals.
   A mark has a `tier` (0-3): the same mob with more health, harder blows and more souls (`SoulsMob.TIER_*`), so that a

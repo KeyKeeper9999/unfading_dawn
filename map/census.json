@@ -188,12 +188,17 @@
   "chests": [
    "lighthouse_cellar",
    "lighthouse_lamp",
-   "stubble_field"
+   "stubble_field",
+   "under_light",
+   "under_sea"
   ],
   "mobs": {
+   "dockhand:1": 1,
    "mower:0": 1,
+   "oarsman:1": 1,
    "pilot:0": 1,
    "reaper:0": 6,
+   "sand_crab:1": 3,
    "scarecrow:0": 6,
    "scorched:0": 1,
    "scorched_warden:0": 1,

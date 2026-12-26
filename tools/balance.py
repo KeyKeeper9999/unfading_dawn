@@ -177,7 +177,7 @@ if __name__ == '__main__':
               f'against level {lv} (vitality {vit}, endurance {end}, strength {st}; {health:.0f} health, {flask} gulps of {gulp:.0f}):')
         arms = (('broken_sword', 'club', 'pitchfork', 'hatchet'), ('club', 'shortsword', 'longsword', 'cleaver', 'grave_spade'), ('longsword', 'broadsword', 'rust_greatsword', 'great_key'),
                 ('longsword', 'broadsword', 'rust_greatsword', 'great_key', 'censer_flail'), ('broadsword', 'quarry_pick', 'great_key', 'censer_flail', 'great_maul'),
-                ('broadsword', 'boat_hook', 'great_maul', 'eater_claw', 'censer_flail'), ('broadsword', 'boat_hook', 'great_maul', 'eater_claw', 'wallower_fang'),
+                ('broadsword', 'boat_hook', 'fish_spear', 'great_maul', 'eater_claw', 'censer_flail'), ('broadsword', 'boat_hook', 'fish_spear', 'great_maul', 'eater_claw', 'wallower_fang'),
                 ('broadsword', 'vigil_staff', 'waker_mallet', 'great_maul', 'wallower_fang', 'withe_scourge'),
                 ('broadsword', 'vigil_staff', 'waker_mallet', 'great_maul', 'wallower_fang', 'bear_spear'),
                 ('broadsword', 'cargo_hook', 'harpoon', 'oar', 'great_maul', 'bear_spear', 'great_candle'),

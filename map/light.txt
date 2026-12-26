@@ -75,6 +75,9 @@ depths_way 190 -41 173
 depths_tear 238 -41 150
 depths_veil 154 -20 140
 depths_under_the_lid 154 -19 140
+ways_store 223 -2 52
+ways_sea 154 -2 52
+ways_under_sea 188 -2 52
 ways_camp -118 -3 134
 ways_road -100 10 -237
 ways_drift -42 -3 170

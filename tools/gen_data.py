@@ -139,13 +139,13 @@ MAP_CHESTS = {
     'gatehouse': [(SCRAP, 3), (M + 'tar_pot', 2), (SOUL, 1)],
     'cells': [(CLOTH, 3), (SOUL, 1), (M + 'shiv', 1), (M + 'fetter_link', 1)],
     'store': [(SCRAP, 4), (M + 'tar_pot', 3), (MC + 'arrow', 12)],
-    'far_tower': [(SOUL, 2), (SCRAP, 2)],
+    'far_tower': [(SOUL, 2), (SCRAP, 2), (M + 'pillory_shield', 1)],
     'bridge_tower': [(M + 'short_bow', 1), (MC + 'arrow', 16), (M + 'return_ember', 1)],
     'smithy': [(SCRAP, 4), (CLOTH, 4), (SOUL, 1)],
     'chapter': [(M + 'rebuke', 1), (M + 'prayer_beads', 1), (GREAT, 1)],
     'chapter_arms': [(M + 'guard_hauberk', 1), (SOUL, 2), (SCRAP, 3)],
     'tower_nook': [(M + 'tar_pot', 4), (M + 'return_ember', 2)],
-    'belfry': [(GREAT, 1), (M + 'return_ember', 1)],
+    'belfry': [(GREAT, 1), (M + 'return_ember', 1), (M + 'last_light', 1)],
     'west_gallery': [(M + 'guard_shield', 1), (GREAT, 1), (SCRAP, 4)],
     'sacristy': [(M + 'mend', 1), (M + 'return_ember', 2), (SOUL, 2), (M + 'candle_stub', 1)],
     'crypt': [(GREAT, 1), (M + 'rust_cuirass', 1)],
@@ -166,7 +166,7 @@ MAP_CHESTS = {
     'mire_loft': [(GREAT, 2), (M + 'return_ember', 2), (M + 'withe', 2), (M + 'scale_coat', 1)],
     'mire_gallows': [(GREAT, 2), (SCRAP, 6), (M + 'withe', 3), (M + 'marsh_fire', 1)],
     'mire_stage': [(M + 'boat_hook', 1), (M + 'bone_scale', 3), (M + 'return_ember', 1), (M + 'pike_tooth', 1)],      # the fishers' stage: what they fished with
-    'mire_cove': [(GREAT, 3), (M + 'heavy_soul_shard', 1), (M + 'bone_scale', 2)],
+    'mire_cove': [(GREAT, 3), (M + 'heavy_soul_shard', 1), (M + 'bone_scale', 2), (M + 'fish_spear', 1)],
     'mire_mill': [(GREAT, 2), (M + 'return_ember', 3), (SCRAP, 6), (M + 'scale_shield', 1)],
     'mire_hollow': [(GREAT, 3), (M + 'tar_pot', 4), (M + 'withe', 3), (M + 'root_snare', 1)],
     'mire_grove': [(GREAT, 5), (M + 'return_ember', 3), (M + 'bone_scale', 4), (M + 'weeping_herb', 1), (M + 'firwood_key', 1)],      # the key of the Wood Wicket
@@ -187,6 +187,8 @@ MAP_CHESTS = {
     'spit_wreck': [(GREAT, 3), (M + 'oilskin_boots', 1), (M + 'crab_shell', 3), (M + 'tarred_rope', 2)],
     'boulders_cache': [(GREAT, 4), (M + 'return_ember', 3), (M + 'oilskin_trousers', 1), (M + 'shell_shield', 1)],
     'lighthouse_cellar': [(GREAT, 4), (M + 'sailcloth', 4), (M + 'tarred_rope', 4), (M + 'crab_shell', 4), (M + 'ninth_wave', 1)],
+    'under_light': [(GREAT, 5), (M + 'return_ember', 3), (M + 'tarred_rope', 4), (M + 'sailcloth', 4), (M + 'tar_pot', 4)],     # under the rock: what the keeper kept dry
+    'under_sea': [(GREAT, 4), (M + 'crab_shell', 5), (M + 'powder_pot', 3)],                          # half way ashore, where the sea has seeped in
     'lighthouse_lamp': [(GREAT, 6), (M + 'sea_knot', 1), (M + 'return_ember', 3), (M + 'stubble_key', 1)],          # the key of the Reapers' Gate
     # the Stubble (tools/gen_stubble.py)
     'stubble_field': [(GREAT, 3), (M + 'rye_straw', 4), (M + 'return_ember', 2), (M + 'reaper_sickle', 1), (M + 'reaper_hat', 1)],   # what somebody left in the corn

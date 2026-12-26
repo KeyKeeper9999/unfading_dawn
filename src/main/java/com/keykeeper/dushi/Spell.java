@@ -48,7 +48,9 @@ public enum Spell {
     /** The Sky Beneath's: a ray of the Coming's own light, through everybody on the line of it. */
     DUSK_RAY("dusk_ray", SpellSchool.SORCERY, 10, 18.0F, 28, 0),
     /** The Sky Beneath's: for the space of a breath the day is stopped again, for everyone near but the caster. */
-    STILL_HOUR("still_hour", SpellSchool.MIRACLE, 4, 18.0F, 40, 16);
+    STILL_HOUR("still_hour", SpellSchool.MIRACLE, 4, 18.0F, 40, 16),
+    /** The Stockade's, from under the bell of its cathedral: the last light stands round the caster a while, and blows land softer through it. */
+    LAST_LIGHT("last_light", SpellSchool.MIRACLE, 5, 14.0F, 30, 20);
 
     /** How far the flare reaches, measured to the nearest of its prey, not to the middle of it. */
     public static final double FLARE_REACH = 3.5;
@@ -61,6 +63,9 @@ public enum Spell {
     public static final double STILL_RADIUS = 7.0;
     /** How long the day stands still for whoever is near, in ticks. */
     public static final int STILL_FOR = 90;
+    /** How long the last light stands round an untrained caster, in ticks, and the longest it can stand round anyone. */
+    public static final int LIGHT_FOR = 240;
+    public static final int LIGHT_LONGEST = 480;
     /** How far off somebody can be picked out for a root. */
     public static final double SNARE_RANGE = 14.0;
     public static final int SNARE_WARNING = 12;
@@ -243,6 +248,18 @@ public enum Spell {
                 com.keykeeper.dushi.entity.SunShaftEntity.ray(level, end, hand, 0.3F, 1, 3, 12, com.keykeeper.dushi.entity.SunShaftEntity.DUSK);
                 level.sendParticles(ParticleTypes.END_ROD, end.x, end.y, end.z, 10, 0.15, 0.15, 0.15, 0.06);
                 sound(level, caster, "entity.coming.gaze", 0.8F, 1.7F);
+            }
+            case LAST_LIGHT -> {
+                // a fifth of every blow is lost in it: a better hand makes it stand longer, not thicker
+                caster.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, Math.min(LIGHT_LONGEST, Math.round(LIGHT_FOR * power)), 0, false, false, true));
+                for (int i = 0; i < 48; i++) {
+                    // it comes down in a slow turn, wide over the head and close at the feet
+                    double angle = i * Math.PI / 8.0;
+                    double r = 0.6 + 0.02 * i;
+                    level.sendParticles(i % 3 == 0 ? ParticleTypes.END_ROD : ParticleTypes.WAX_ON, caster.getX() + Math.cos(angle) * r, caster.getY() + 0.1 + 0.055 * i,
+                            caster.getZ() + Math.sin(angle) * r, 1, 0.02, 0.02, 0.02, 0.0);
+                }
+                sound(level, caster, "item.spell.mend", 1.0F, 0.8F);
             }
             case STILL_HOUR -> {
                 for (LivingEntity target : nearby(level, caster, STILL_RADIUS)) {

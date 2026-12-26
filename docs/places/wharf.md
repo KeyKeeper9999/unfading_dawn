@@ -18,7 +18,7 @@ Part of the map "Вышний Острог". What is common to the whole map is 
   at its foot, a hearth inside, a stair round the wall, the lamp room - kept empty of people for a keeper to come).
   Levels: quay, piers and dry sand are the valley's ground; the sea's top layer of water is one below it; wet sand
   lies in that layer under a film (`sea_shallows`); where the sea is waded there is sand a layer lower, where it is
-  deep, two. Left for later: nothing barred yet (a way into the rock under the lighthouse is thought of).
+  deep, two. Under the rock of the lighthouse the keeper's road goes back to the port (`gen_ways.keepers_road`, `ways.md`).
 
 ## Its dead and its lords
 

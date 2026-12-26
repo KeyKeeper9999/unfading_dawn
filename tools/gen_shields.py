@@ -574,12 +574,55 @@ def dial_shield():
     return m
 
 
+def pillory_shield():
+    m = JsonModel(128, 'pillory_shield')
+    # a pillory taken off its post: two boards that close on a neck and two wrists, the straps that hold them shut, a length of
+    # its chain; somebody has nailed a sheet of iron behind the holes
+    for x0, x1, hole in ((0, 2, None), (2, 4, (7, 9)), (4, 6, None), (6, 10, (6, 10)), (10, 12, None), (12, 14, (7, 9)), (14, 16, None)):
+        if hole is None:
+            m.add(x0, 2, 7.4, x1, 14, 8.8, 'board', f'post{x0}')
+        else:
+            m.add(x0, 2, 7.4, x1, hole[0], 8.8, 'board', f'low{x0}')
+            m.add(x0, hole[1], 7.4, x1, 14, 8.8, 'board', f'high{x0}')
+    m.add(1, 5, 7.0, 15, 11, 7.4, 'sheet', 'sheet')
+    for i, x in enumerate((4, 11)):
+        m.add(x, 5, 8.8, x + 1, 11, 9.3, 'iron', f'strap{i}')
+    m.add(14.5, 7, 8.8, 15.5, 9, 9.6, 'iron', 'hasp')
+    for i, y in enumerate((5, 3, 1, -1)):
+        m.add(14.5 + (i % 2) * 0.25, y, 8.9, 15.5 - (i % 2) * 0.25, y + 1.6, 9.5, 'iron', f'link{i}')
+    m.add(7, 5, 5.8, 9, 11, 7.0, 'leather', 'grip')
+    m.pack()
+
+    def paint(e, d, px, py, w, h, rnd):
+        if e.mat == 'board':
+            if d not in ('south', 'north'):
+                return shade(WOOD_D, 0.62)
+            gx, gy = whole(e, d, px, py)
+            c = (134, 102, 66) if (gy * 5 + gx // 3) % 7 == 0 else (112, 84, 54)
+            if gy in (7, 8):
+                c = (66, 48, 34) if gy == 8 else (92, 68, 44)    # where the upper board meets the lower
+            near = min(math.hypot(gx - 7.5, gy - 7.5) - 2.2, math.hypot(gx - 2.5, gy - 7.5) - 1.2, math.hypot(gx - 12.5, gy - 7.5) - 1.2)
+            if near < 1.0 and blotch('worn', gx, gy, 1.4) < 0.7:
+                c = (164, 128, 88)                               # rubbed pale by those who stood in it
+            if gy in (2, 13) and gx % 5 == 1:
+                c = IRON_D
+            return shade(c, 1.08 - 0.016 * gy)
+        if e.mat == 'sheet':
+            return RUST if blotch(f'sheet{d}', px, py, 1.8) > 0.66 else IRON_D
+        if e.mat == 'iron':
+            return iron(e, d, px, py, w, h, rnd)
+        return LEATHER
+    m.paint(paint, 34)
+    return m
+
+
 if __name__ == '__main__':
     shots = []
     held = []
     for name, build in (('plank_shield', plank_shield), ('round_shield', round_shield), ('guard_shield', guard_shield), ('tower_shield', tower_shield),
                         ('carver_buckler', carver_buckler), ('scale_shield', scale_shield), ('waker_board', waker_board), ('kiln_door', kiln_door),
-                        ('millstone_shield', millstone_shield), ('shell_shield', shell_shield), ('rudder_shield', rudder_shield), ('dial_shield', dial_shield)):
+                        ('millstone_shield', millstone_shield), ('shell_shield', shell_shield), ('rudder_shield', rudder_shield), ('dial_shield', dial_shield),
+                        ('pillory_shield', pillory_shield)):
         m = build()
         m.display = DISPLAY
         m.gui_light = 'front'

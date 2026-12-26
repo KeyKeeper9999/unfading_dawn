@@ -11,10 +11,14 @@ Two hiding places behind old grates that one key opens (locked_gate[lock=old]), 
 - the barred drift of the quarry's lower workings, which broke through into the sky: the First-Hewn;
 - the hollow under the rock behind the Mother's grove: the Old Lanky One.
 
+And one way that no grate shut: the keeper's road, from a cleft in the lighthouse's rock down and under the sea to an iron door in
+the cliff behind the port, its lever on the inside - from the far end of the Wharf back to its hearth on dry feet.
+
 Built after every place (it cuts into what they left): Ways(b, gy).build(). Views' names begin with `ways_`."""
 import math
 
 import gen_quarry
+import gen_shore
 import gen_swamp
 from gen_map import FLOOR_LANTERN, LANTERN, hsh, stairs
 from gen_structures import AIR, MOD
@@ -31,6 +35,10 @@ CAMP = (84, 434)                     # the diggers' camp, half way under the fie
 HALL, HALL_R = (48, 508), 9          # where the drift broke through
 PIT = (49, 502)                      # and the hole in its floor
 HOLLOW, HOLLOW_R = (440, 637), 10    # under the rock behind the grove
+CLEFT = (gen_shore.LIGHT[0] - 6, gen_shore.LIGHT[1] + 5)     # the first step down, on the rock behind the lighthouse
+STORE, STORE_R = (166, 777), 6       # the keeper's store, under the north edge of the rock
+SEEP, SEEP_R = (166, 706), 8         # half way ashore: where the sea has come in
+CLIFF = (184, 645)                   # the door in the cliff behind the port's back yards
 
 
 class Ways:
@@ -202,6 +210,81 @@ class Ways:
             b.set(ex + side, g + 1, z, 'minecraft:candle[candles=%d,lit=true,waterlogged=false]' % (3 - i))
         self.skin(before, self.stone)
 
+    def keepers_road(self):
+        """The keeper of the light went ashore for oil and bread when the sea would not let him: under it."""
+        b, g = self.b, self.g
+        b.zone = 'lighthouse'
+        before = set(b.cells)
+        floor, under = gen_shore.stack, g - 12
+        cx, cz = CLEFT
+        top = g + 2                                              # the rock the tower stands on
+        # the cleft: steps down along the back of the tower, a lamp at their head
+        y = self.flight(cx, cz, 'north', top, top - under, 'cobblestone', floor)
+        if y != under:
+            raise ValueError(f'the steps under the lighthouse come to {y}, not to {under}')
+        for x in (cx - 1, cx, cx + 1):                           # (the edge of the rock is ragged: a level sill before the first step)
+            for z in (cz + 1, cz + 2):
+                b.set(x, top, z, floor(x, top, z))
+                b.set(x, top - 1, z, floor(x, top - 1, z))
+                b.fill(x, top + 1, z, x, top + 3, z, AIR)
+        b.set(cx + 1, top + 1, cz + 2, FLOOR_LANTERN)
+        foot = cz - (top - under)                                # the first level row
+        sx, sz = STORE
+        store = self.round(sx, sz, STORE_R, under, 5, floor, 1540)
+        self.drive([(cx, foot), (cx, sz), (sx, sz)], under, floor, every=30)
+        # what he kept dry: oil for the light, rope, and a bed for the nights the sea was over the causeway
+        b.barrels(((sx + 4, under + 1, sz - 2), (sx + 4, under + 1, sz - 1), (sx + 4, under + 2, sz - 1), (sx + 3, under + 1, sz - 3)))
+        b.loot(sx + 4, under + 1, sz + 1, 'under_light', 'west')
+        for x, z in ((sx + 1, sz + 4), (sx + 2, sz + 4)):
+            b.set(x, under + 1, z, 'minecraft:gray_carpet')
+        b.set(sx + 3, under + 1, sz + 3, FLOOR_LANTERN)
+        self.strong('oarsman', sx + 1, under + 1, sz, 'west', 1)
+        # under the sea: his lamps are still alight, and nobody says who fills them
+        wx, wz = SEEP
+        px, pz = CLIFF
+        turn = pz - 15
+        self.drive([(sx, sz - STORE_R + 1), (sx, turn), (px, turn)], under, floor, every=9)
+        seep = self.round(wx, wz, SEEP_R, under, 6, floor, 1541)
+        for (x, z) in seep:
+            if gen_shore.smooth(x, z, 4, 1542) > 0.34 and b.free(x, under + 1, z) and abs(x - wx) + abs(z - wz) > 1:
+                b.set(x, under, z, gen_shore.sand(x, under, z))
+                b.set(x, under + 1, z, gen_shore.FILM)
+        for x, z in ((wx - 6, wz + 1), (wx + 5, wz - 3)):        # the timbers it was propped with when it began to come in
+            b.set(x, under, z, floor(x, under, z))
+            top_y = under + 1
+            while top_y < under + 9 and (b.free(x, top_y, z) or gen_shore.FILM in str(b.get(x, top_y, z))):
+                b.set(x, top_y, z, LOG % 'y')
+                top_y += 1
+            b.set(x + (1 if x < wx else -1), under + 3, z, 'minecraft:wall_torch[facing=%s]' % ('east' if x < wx else 'west'))
+        for x, z in ((wx + 6, wz + 1), (wx - 4, wz - 3), (wx + 3, wz + 3), (wx - 3, wz + 4), (wx + 2, wz - 4)):
+            b.set(x, under + 1, z, AIR)                          # (nothing is set in a film of water)
+        b.loot(wx + 6, under + 1, wz + 1, 'under_sea', 'west')
+        self.strong('sand_crab', wx - 4, under + 1, wz - 3, 'south', 1)
+        self.strong('sand_crab', wx + 3, under + 1, wz + 3, 'south', 1)
+        self.strong('sand_crab', wx - 3, under + 1, wz + 4, 'south', 1)
+        self.strong('dockhand', wx + 2, under + 1, wz - 4, 'south', 1)
+        b.ambient((wx - 4, wx, wx + 4), under + 4, (wz - 4, wz, wz + 4), 9)
+        # up to the port: the door is in the cliff, the lever on this side of it
+        up = self.flight(px, pz - 3, 'north', g, 12, 'cobblestone', floor)
+        if up != under:
+            raise ValueError(f'the steps behind the port come to {up}, not to {under}')
+        self.cut(px - 1, pz - 2, px + 1, pz - 1, g, 3, floor)
+        for x in (px - 1, px, px + 1):
+            for high in (1, 2, 3):
+                b.set(x, g + high, pz, 'minecraft:stone_bricks')
+            b.set(x, g, pz, 'minecraft:stone_bricks')
+            for z in range(pz + 1, pz + 5):                      # and nothing stands before it in the yard
+                if self.port_yard(x, z):
+                    b.fill(x, g + 1, z, x, g + 3, z, AIR)
+        b.door(px, g + 1, pz, 'south', (px + 1, g + 2, pz - 1), 'north')
+        b.set(px - 1, g + 1, pz - 1, FLOOR_LANTERN)
+        self.skin(before, floor)
+        return store
+
+    def port_yard(self, x, z):
+        """Whether this column before the door is still cliff or the port's open back yard (not one of its houses)."""
+        return z < gen_shore.PZ + gen_shore.T
+
     # ------------------------------------------------------------------ the hiding places
 
     def broken_drift(self):
@@ -279,6 +362,7 @@ class Ways:
                 self.b.set(*cell, f'{MOD}:locked_gate[axis={axis},lock=old]')
         self.reapers_road()
         self.road_of_the_three()
+        self.keepers_road()
         self.broken_drift()
         self.hollow()
 
@@ -289,7 +373,19 @@ class Ways:
         hx, hz = HALL
         ox, oz = HOLLOW
         ex = COURT[0] + 6
+        lx, lz = CLEFT
+        sx, sz = STORE
+        wx, wz = SEEP
+        px, pz = CLIFF
+        under = g - 12
         return [
+            ('ways_cleft_behind_the_light', (lx + 0.5, g + 5.2, lz + 5.5), (lx + 0.5, g, lz - 4)),
+            ('ways_cleft_steps', (lx + 0.5, under + 2.6, sz + 3.5), (lx + 0.5, under + 9, lz)),
+            ('ways_keepers_store', (sx - 4, under + 2.8, sz - 1.5), (sx + 4, under + 1.8, sz + 1.5)),
+            ('ways_under_the_sea', (wx + 0.5, under + 2.6, 762), (wx + 0.5, under + 2.4, 730)),
+            ('ways_where_the_sea_came_in', (wx + 0.5, under + 3, wz + 9), (wx + 0.5, under + 2, wz - 2)),
+            ('ways_steps_to_the_port', (px + 0.5, under + 2.6, pz - 17), (px + 0.5, g + 1, pz - 2)),
+            ('ways_port_door', (px + 0.5, g + 2.6, pz + 5), (px + 0.5, g + 2, pz)),
             ('ways_granary_door', (gx - 5, g + 2.6, gz + 1.5), (gx + 4, g + 1.6, gz + 0.5)),
             ('ways_granary_stairs', (gx + 9.5, low + 2.6, gz - 11.5), (gx + 9.5, low + 8, gz - 1)),
             ('ways_under_the_fields', (112, low + 2.6, cz + 0.5), (90, low + 2.4, cz + 0.5)),
@@ -308,5 +404,6 @@ class Ways:
         ]
 
     def probes(self):
-        return [('ways_camp', (CAMP[0], self.LOW + 1, CAMP[1])), ('ways_road', (COURT[0] + 6, self.g + 1, 452)),
+        return [('ways_store', (STORE[0], self.g - 11, STORE[1] - 2)), ('ways_sea', (SEEP[0], self.g - 11, SEEP[1])),
+                ('ways_under_sea', (STORE[0], self.g - 11, 740)), ('ways_camp', (CAMP[0], self.LOW + 1, CAMP[1])), ('ways_road', (COURT[0] + 6, self.g + 1, 452)),
                 ('ways_drift', (HALL[0], self.LOW + 1, HALL[1] + 2)), ('ways_hollow', (HOLLOW[0], self.DEN + 1, HOLLOW[1] - 1))]

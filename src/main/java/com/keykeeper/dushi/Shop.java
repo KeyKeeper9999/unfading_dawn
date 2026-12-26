@@ -99,6 +99,7 @@ public final class Shop {
         add(list, Dushi.TATTERED_CLOTH, 2, 120);
         add(list, Dushi.SPELLS.get(Spell.REBUKE), 1, 1200, "gravedigger");
         add(list, Dushi.RETURN_EMBER, 5, 900, "gravedigger");
+        add(list, Dushi.SPELLS.get(Spell.LAST_LIGHT), 1, 2200, "chaplain");
         suit(list, ArmorSet.CHAPLAIN, "chaplain", 1600, 2400, 2000, 1600);
         return List.copyOf(list);
     }
@@ -114,6 +115,7 @@ public final class Shop {
         add(list, Dushi.DAGGER, 1, 700, "overseer");
         add(list, Dushi.SABRE, 1, 1500, "overseer");
         add(list, Dushi.GUARD_SHIELD, 1, 1500, "overseer");
+        add(list, Dushi.PILLORY_SHIELD, 1, 1500, "overseer");
         add(list, () -> Items.ARROW, 64, 350, "chaplain");
         add(list, Dushi.RUST_SCRAP, 8, 750, "chaplain");
         return List.copyOf(list);
@@ -139,6 +141,7 @@ public final class Shop {
         add(list, Dushi.WITHE, 3, 700);
         add(list, Dushi.BONE_SCALE, 2, 700);
         add(list, Dushi.BOAT_HOOK, 1, 4200);
+        add(list, Dushi.FISH_SPEAR, 1, 4200);
         suit(list, ArmorSet.SCALE, null, 2600, 3800, 3200, 2600);
         add(list, Dushi.SCALE_SHIELD, 1, 5000, "wallower");
         add(list, Dushi.FISH_KNIFE, 1, 4500, "wallower");

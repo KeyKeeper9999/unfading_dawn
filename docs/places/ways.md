@@ -13,6 +13,11 @@ Each is shut by an iron door at its far end, the lever on the side a player come
 - The road of the three: a door in the court behind the White Tent -> a way through the rock at the valley's level, a candle at each of three
   stops -> a mouth in the cliff north of the Mire's mill. The hour is turned in its long leg.
 
+- The keeper's road (nobody barred it): a cleft in the rock behind the lighthouse (`CLEFT`) -> fourteen steps down -> the keeper's store (`STORE`,
+  the chest `under_light`, an oarsman of tier 1) -> under the sea, thirteen under the port's ground -> a hall the sea has seeped into (`SEEP`:
+  three crabs and a dockhand of tier 1, the chest `under_sea`) -> steps up to an iron door in the cliff behind the port's back yards (`CLIFF`), its
+  lever inside. A minute from the lighthouse to the port's hearth. Its lamps are lit, and nobody says who fills them (the keeper is not decided).
+
 ## The hiding places
 
 Both grates are `locked_gate[lock=old]`; one key opens both. The check's names for them are `old_key` and `old_key_grove` (a seal is one sheet).

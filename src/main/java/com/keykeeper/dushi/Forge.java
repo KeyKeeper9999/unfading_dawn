@@ -84,6 +84,7 @@ public final class Forge {
             // what the Mire grows
             add(list, Dushi.FISH_KNIFE, 600, new Part(Dushi.BONE_SCALE, 2), scrap(2));
             add(list, Dushi.BOAT_HOOK, 700, new Part(Dushi.WITHE, 3), scrap(3));
+            add(list, Dushi.FISH_SPEAR, 700, new Part(Dushi.WITHE, 2), new Part(Dushi.BONE_SCALE, 1), scrap(3));
             add(list, Dushi.WALLOWER_FANG, 0, new Part(Dushi.WALLOWER_SOUL, 1), new Part(Dushi.BONE_SCALE, 4));
             add(list, Dushi.WITHE_SCOURGE, 0, new Part(Dushi.MOTHER_SOUL, 1), new Part(Dushi.WITHE, 6));
             // what the Unsleeping kept themselves awake with, and their bear
@@ -112,6 +113,7 @@ public final class Forge {
             shelf = Category.SHIELDS;
             add(list, Dushi.ROUND_SHIELD, 100, scrap(2), cloth(2));
             add(list, Dushi.GUARD_SHIELD, 400, scrap(6));
+            add(list, Dushi.PILLORY_SHIELD, 450, scrap(4), cloth(3));
             add(list, Dushi.TOWER_SHIELD, 0, scrap(12), new Part(Dushi.GREAT_SOUL, 1));
             add(list, Dushi.CARVER_BUCKLER, 500, new Part(Dushi.IRON_WEDGE, 2), scrap(2));
             add(list, Dushi.SCALE_SHIELD, 700, new Part(Dushi.BONE_SCALE, 5), new Part(Dushi.WITHE, 2));
@@ -170,6 +172,7 @@ public final class Forge {
             add(list, Dushi.SPELLS.get(Spell.HEAVY_SOUL_SHARD), 500, new Part(Dushi.GREAT_SOUL, 1));
             add(list, Dushi.SPELLS.get(Spell.REBUKE), 300, new Part(Dushi.NAMELESS_SOUL, 2));
             add(list, Dushi.SPELLS.get(Spell.FIRE_ORB), 500, new Part(Dushi.GREAT_SOUL, 1));
+            add(list, Dushi.SPELLS.get(Spell.LAST_LIGHT), 600, new Part(Dushi.GREAT_SOUL, 1), new Part(Dushi.NAMELESS_SOUL, 1));
             // what the later places taught
             add(list, Dushi.SPELLS.get(Spell.SOUL_SCATTER), 800, new Part(Dushi.GREAT_SOUL, 1), new Part(Dushi.IRON_WEDGE, 1));
             add(list, Dushi.SPELLS.get(Spell.ROOT_SNARE), 900, new Part(Dushi.WITHE, 4), new Part(Dushi.NAMELESS_SOUL, 2));
