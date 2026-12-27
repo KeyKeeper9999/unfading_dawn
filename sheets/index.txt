@@ -1,0 +1,3 @@
+buildings_01.jpg: 39_coop_lying 39_coop_raised 39_coop_raising 39_coop_watching 39_shard_taken_and_not
+map_borough_01.jpg: m00_first_sight
+map_depths_01.jpg: m249_depths_clock_hall m250_depths_clock_sockets

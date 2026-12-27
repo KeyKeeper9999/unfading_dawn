@@ -1,0 +1,82 @@
+commit 8e0c065b0a759d1a72a36af43775a22a2e81c2ff
+switches: client map mapshots
+RESULT: LOOK (2)
+  - server: 1 suspicious test lines
+  - server: what the checks say changed (see the end)
+
+== BUILD
+ok, unfading_dawn.jar 13073 KB
+
+== SERVER
+226 test lines
+reached its end: yes
+spawned 68 of 68 mobs
+spawn eggs: 69, weapons: 43, shields: 13, spells: 17, sounds: 334
+mobs fought: 68; dead after the fight: withered_prisoner, withered_guard, withered_archer, withered_acolyte, withered_townsman, withered_butcher, withered_watchman, withered_digger, withered_barrowman, withered_sapper, withered_drowned, rust_knight, carrion_hound, gravedigger, blind_crawler, unhewn, bone_pike, lanky, wisp, wakeful, waker, waxen, sleep_moth, dockhand, harpooner, sand_crab, reaper, scarecrow, sungazer, stray_shadow, longarm, handwalker, deepling, overseer; made no move: withered_prisoner, withered_archer, withered_sapper, carrion_hound, skua
+drills: 55; moves not finished: withered_sapper 1/2
+suspicious lines:
+  clock: a wrong key refused=true, seven keys went in and stayed=true, the clock runs=true, the keys are used up=true
+game errors: none
+
+== CLIENT
+11 test lines, 5 pictures
+reached its end: yes
+missing resources: none
+game errors: none
+
+== MAP
+saved: yes
+High_Stockade.zip: 14495 KB
+  plan 492x194x1012, box BoundingBox{minX=-552, minY=9, minZ=-273, maxX=459, maxY=130, maxZ=218}, the world's ground under the origin is Block{minecraft:grass_block}, over it Block{minecraft:air}
+  cleared 856141 blocks of forest in 47840 ms
+  blocks set in 59996 ms
+  biomes: 326 boxes, 1514040 cells changed, 0 failed
+  rules set: time 18000, regeneration false, game type ADVENTURE, spawn RespawnData[globalPos=ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=0, y=10, z=0}, yaw=90.0, pitch=0.0]
+  what stands in the world: {BannerBlockEntity=20, BarrelBlockEntity=274, BellBlockEntity=1, BlastFurnaceBlockEntity=1, CampfireBlockEntity=45, ChestBlockEntity=74, DecoratedPotBlockEntity=9, LecternBlockEntity=2, MobMarkBlockEntity=406, SkullBlockEntity=32, S ...
+  saved=true, done
+light probes: 86
+game errors: none
+
+== MAPCLIENT
+30 test lines, 3 pictures
+reached its end: yes
+missing resources: none
+  menu reached, 363 views, opening High_Stockade
+  the world is called "Вышний Острог"
+  after a while: at 0, 10, 0, health 20.0, on the ground true
+  on the server: game mode ADVENTURE, respawn RespawnData[globalPos=ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=0, y=10, z=0}, yaw=90.0, pitch=0.0], players harm each other false
+game errors: none
+
+== AGAINST THE RUN BEFORE (lines by topic, pictures by name, the server checks with numbers left out)
+  client:waiting: 1 -> 2 lines
+  map:biomes: 0 -> 1 lines
+  map:blocks: 0 -> 1 lines
+  map:cleared: 0 -> 1 lines
+  map:light: 0 -> 86 lines
+  map:plan: 0 -> 1 lines
+  map:rules: 0 -> 1 lines
+  map:saved: 0 -> 1 lines
+  map:what: 0 -> 1 lines
+  new in mapclient#shots: m00_first_sight m249_depths_clock_hall m250_depths_clock_sockets
+  mapclient:after: 0 -> 1 lines
+  mapclient:depths_clock_hall: 0 -> 1 lines
+  mapclient:depths_clock_sockets: 0 -> 1 lines
+  mapclient:done: 0 -> 1 lines
+  mapclient:in: 0 -> 1 lines
+  mapclient:menu: 0 -> 1 lines
+  mapclient:on: 0 -> 1 lines
+  mapclient:shot: 0 -> 3 lines
+  mapclient:the: 0 -> 1 lines
+  mapclient:time: 0 -> 19 lines
+  gone from server#checks:
+      chaplain killed: alive=false drops=[minecraft:poppy, minecraft:iron_ingot, minecraft:iron_ingot, minecraft:iron_ingot, unfading_dawn:chaplain_soul, unfading_dawn:prayer_beads, unfading_dawn:mend, unfading_dawn:flask_shard, unfading_dawn:chaplain_mitre, unfading_dawn:chaplain_cassock, minecraft:poppy
+      on the floor after N ticks: {bolt=N, candlewife=N, capsized=N, carver=N, chaplain=N, clockhand=N, coming=N, coming_face=N, debtor=N, elder=N, ferryman=N, first_hewn=N, gear=N, gut=N, hangman=N, helmsman=N, hollow_miller=N, iron_golem=N, item=N, keykeeper=N, mower=N, oarsman=N, old_lanky=N, pilot=N, 
+      world: outpost in the wild: N blocks from the origin, floor at y=N at N, N, N turned counterclockwise_N, ground outside the corners N N N N above the floor; blocks=N marks={archer=N, guard=N, prisoner=N} hearths=N fog=N chests=N/N with loot, bars joined=N/N
+      world: stockade in the wild: N blocks from the origin, floor at y=N at N, N, N turned none, ground outside the corners N N N N above the floor; blocks=N marks={archer=N, chaplain=N, guard=N, keykeeper=N, knight=N, overseer=N, prisoner=N} hearths=N fog=N chests=N/N with loot, bars joined=N/N
+  new in server#checks:
+      chaplain killed: alive=false drops=[minecraft:iron_ingot, minecraft:iron_ingot, minecraft:poppy, minecraft:poppy, minecraft:iron_ingot, minecraft:iron_ingot, unfading_dawn:chaplain_soul, unfading_dawn:prayer_beads, unfading_dawn:mend, unfading_dawn:flask_shard, unfading_dawn:chaplain_mitre, unfading
+      coop: partners do each other no harm on the map=true
+      on the floor after N ticks: {bellman=N, bolt=N, candlewife=N, capsized=N, carver=N, cellarer=N, chaplain=N, clockhand=N, coming=N, coming_face=N, debtor=N, elder=N, ferryman=N, first_hewn=N, gear=N, gut=N, hangman=N, helmsman=N, hollow_miller=N, iron_golem=N, item=N, keykeeper=N, mower=N, oarsman=N,
+      world: outpost in the wild: N blocks from the origin, floor at y=N at N, N, N turned clockwise_N, ground outside the corners N N N N above the floor; blocks=N marks={archer=N, guard=N, prisoner=N} hearths=N fog=N chests=N/N with loot, bars joined=N/N
+      world: stockade in the wild: N blocks from the origin, floor at y=N at N, N, N turned N, ground outside the corners N N N N above the floor; blocks=N marks={archer=N, chaplain=N, guard=N, keykeeper=N, knight=N, overseer=N, prisoner=N} hearths=N fog=N chests=N/N with loo ...
+  server:coop: 26 -> 27 lines
