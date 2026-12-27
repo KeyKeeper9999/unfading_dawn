@@ -575,7 +575,8 @@ public final class MapSelfTest {
                 if (minecraft.gui.screen() instanceof TravelMapScreen map) {
                     double[] at = map.lightOf("smithy");
                     if (at != null) {
-                        map.mouseScrolled(at[0], at[1], 0.0, 6.0);
+                        map.mouseScrolled(at[0], at[1], 0.0, 4.0);
+                        map.pointer = map.lightOf("smithy");
                     }
                 }
                 stage = 533;

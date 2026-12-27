@@ -48,6 +48,8 @@ public class TravelMapScreen extends Screen {
     private boolean holding;
     private double dragged;
     private int ticks;
+    /** For the test of the map: where the cursor is taken to be. */
+    double[] pointer;
 
     public TravelMapScreen() {
         super(Component.translatable("screen.unfading_dawn.travel"));
@@ -287,6 +289,10 @@ public class TravelMapScreen extends Screen {
         graphics.enableScissor(left, top, left + this.viewWidth(), top + this.viewHeight());
         this.drawPicture(graphics);
         this.drawNames(graphics);
+        if (this.pointer != null) {
+            mouseX = (int) this.pointer[0];
+            mouseY = (int) this.pointer[1];
+        }
         int hovered = this.stopAt(mouseX, mouseY);
         for (int i = 0; i < this.stops.size(); i++) {
             if (this.stops.get(i).layer() == this.layer && i != hovered) {
@@ -327,7 +333,7 @@ public class TravelMapScreen extends Screen {
         graphics.pose().popMatrix();
     }
 
-    /** The names of the places that are open, small, over their middles. */
+    /** The names of the places that are open, each on a dark strip: the country under it is too motley to read letters on. */
     private void drawNames(GuiGraphicsExtractor graphics) {
         for (int i = 0; i < TravelMap.ZONES.size(); i++) {
             TravelMap.Zone zone = TravelMap.ZONES.get(i);
@@ -344,8 +350,11 @@ public class TravelMapScreen extends Screen {
             }
             graphics.pose().pushMatrix();
             graphics.pose().translate((float) this.screenX(x), (float) this.screenY(y));
-            graphics.pose().scale(0.75F, 0.75F);
-            graphics.centeredText(this.font, Component.translatable("place.unfading_dawn." + zone.id()), 0, -4, 0xE0E9DFC8);
+            Component name = Component.translatable("place.unfading_dawn." + zone.id());
+            int half = this.font.width(name) / 2 + 4;
+            graphics.fill(-half, -7, half, 7, 0xB0100C09);
+            graphics.fill(-half, 6, half, 7, 0xB06B5A40);
+            graphics.centeredText(this.font, name, 0, -4, 0xFFE9DFC8);
             graphics.pose().popMatrix();
         }
     }

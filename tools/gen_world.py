@@ -752,7 +752,8 @@ if __name__ == '__main__':
     figure_at = tuple(math.floor(v_) for v_ in world(FIGURE[0], w.shore.sea, FIGURE[1], spawn))
     with open('src/main/resources/data/unfading_dawn/clock_sites.txt', 'w') as f:
         f.write('tower %d %d %d\nfigure %d %d %d\n' % (tower_at + figure_at))
-    gen_travel_map.draw(b, analyse.seen_at, spawn, world)     # (the picture a player travels by)
+    gen_travel_map.draw(b, analyse.seen_at, spawn, world, {
+        'mire': w.swamp.biome_columns(), 'wharf': w.shore.biome_columns(), 'stubble': w.stubble.biome_columns()})     # (the picture a player travels by)
     with open('map/views.txt', 'w') as f:
         for view in views(w):
             if view[0] == 'time':

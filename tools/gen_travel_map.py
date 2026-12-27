@@ -38,6 +38,8 @@ ZONES = (
 SITES = {'posad': ('yard', 'lodge'), 'stockade': ('keeper', 'smithy', 'sacristy', 'terrace'), 'quarry': ('maw', 'sump'), 'mire': ('ferry', 'mill'),
          'firwood': ('old_fir', 'skete', 'reliquary'), 'wharf': ('harbour', 'karbas', 'lighthouse'), 'stubble': ('balk', 'kiln', 'granary'),
          'under_sky': ('brink', 'works', 'tear')}
+# where a place's name is written on the picture: beside what there is to see, not over it
+NAMES = {'posad': (481, 206), 'stockade': (170, 204), 'quarry': (541, 484), 'mire': (532, 12), 'firwood': (240, 64), 'wharf': (800, 352), 'stubble': (230, 436)}
 UNDER_SITES = ('maw', 'sump', 'brink', 'works', 'tear')
 # not there to the eye
 UNSEEN = ('place_name', 'mob_mark', 'shard_heap', 'fog_gate', 'locked_gate', 'barrier', 'light[', 'structure_void', 'torch', 'lantern', 'glow_lichen')
@@ -100,8 +102,9 @@ def relief(rgb, height, strength):
     return rgb * (1 + slope - shade)[..., None]
 
 
-def draw(b, seen_at, spawn, world):
-    """b: the finished Map; seen_at: analyse.seen_at; world: the function from the plan to the world."""
+def draw(b, seen_at, spawn, world, scenery):
+    """b: the finished Map; seen_at: analyse.seen_at; world: the function from the plan to the world;
+    scenery: the columns (x, z) that are a place's own to the eye, walked or not (its biome's), by the place's id."""
     cells, W, D, low = b.cells, b.w, b.d, b.low
     H = b.h - low
     kinds, palette, unseen, veil, water, void = {}, [], [], [], [], []
@@ -221,6 +224,8 @@ def draw(b, seen_at, spawn, world):
     for name, layer, seal, stages in ZONES:
         m = np.zeros((W, D), bool)
         m[zones[name][:, 0], zones[name][:, 2]] = True
+        for x, z in scenery.get(name, ()):                 # (fields nobody can walk to are the Stubble's, not whoever's is nearer)
+            m[x, z] = True
         spots[name] = picture(m)
     on_ground = [z[0] for z in ZONES if z[1] == GROUND]
     fog = mists(on_ground, spots)
@@ -261,8 +266,7 @@ def draw(b, seen_at, spawn, world):
             gate = [int(np.floor(v)) for v in world(*sorted(b.seals[seal])[0], spawn)]
         else:
             box, gate = (0, 0, 0, 0), None
-        rows, cols = np.nonzero(spots[name] if layer == GROUND else open_zone[name])
-        lines.append(f'zone {name} {layer} ' + (' '.join(map(str, gate)) if gate else '- - -') + ' ' + ' '.join(str(v * 2) for v in box) + f' {int(np.median(cols))} {int(np.median(rows))}')
+        lines.append(f'zone {name} {layer} ' + (' '.join(map(str, gate)) if gate else '- - -') + ' ' + ' '.join(str(v * 2) for v in box) + ' %d %d' % NAMES.get(name, (0, 0)))
         if name in open_zone:                               # what is looked at when the picture of what lies under is opened
             rows, cols = np.nonzero(open_zone[name])
             lines.append(f'under {name} {cols.min()} {rows.min()} {cols.max()} {rows.max()}')
