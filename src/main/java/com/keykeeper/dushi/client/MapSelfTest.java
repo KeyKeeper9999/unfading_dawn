@@ -207,7 +207,8 @@ public final class MapSelfTest {
                 }
                 server.execute(() -> {
                     ServerPlayer player = server.getPlayerList().getPlayers().get(0);
-                    say("on the server: game mode " + player.gameMode.getGameModeForPlayer() + ", respawn " + player.level().getRespawnData());
+                    say("on the server: game mode " + player.gameMode.getGameModeForPlayer() + ", respawn " + player.level().getRespawnData()
+                            + ", players harm each other " + player.level().isPvpAllowed() + (player.level().isPvpAllowed() ? " FAILED" : ""));
                     player.setGameMode(GameType.CREATIVE);
                     player.getAbilities().flying = true;
                     player.onUpdateAbilities();

@@ -244,6 +244,12 @@ final class CoopTest {
         long clock = level.getDefaultClockTime();
         SoulMechanics.hour(first, 6000);
         SoulMechanics.hour(second, 18000);
+        boolean harmed = first.canHarmPlayer(second);
+        Coop.calm(level.getServer());
+        first.setHealth(first.getMaxHealth());
+        boolean struck = first.hurtServer(level, level.damageSources().playerAttack(second), 5.0F);
+        check("partners do each other no harm on the map", harmed && !first.canHarmPlayer(second) && !struck && first.getHealth() == first.getMaxHealth());
+        level.getGameRules().set(GameRules.PVP, true, level.getServer());
         check("each their own hour", SoulMechanics.hourNow(first) == 6000 && SoulMechanics.hourNow(second) == 18000 && level.getDefaultClockTime() == clock);
         level.getGameRules().set(GameRules.ADVANCE_TIME, true, level.getServer());
 

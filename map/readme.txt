@@ -47,6 +47,7 @@ difficulty=normal, spawn-protection=0.
 (стоит глотка из фляги). Не подняли - вернётся к своему очагу, и враги от этого не воскреснут. Павший в бою
 с хозяином смотрит за напарником, пока не падёт хозяин или последний из вас. Отдых у очага поднимает врагов для
 всех. Сундуки, осколки и добыча у каждого свои, души идут всем, ворота и хозяева общие. Чем вас больше, тем враги крепче.
+Друг друга вы не раните.
 Осколки фляги тлеют в золе там, куда ещё надо дойти, и остаются от хозяев мест.
 Умирая, теряешь только души: вернись за ними.
 
@@ -76,4 +77,5 @@ gamemode=adventure, difficulty=normal, spawn-protection=0. Whoever is struck dow
 crouch beside them to raise them for a gulp of the flask. Otherwise they come back at their hearth and the dead do not rise for it;
 whoever fell in a fight with a lord watches until the lord or the last of you falls. Resting raises the dead for everyone. Chests,
 shards and loot are each player's own, souls go to all, gates and lords are shared. The more of you, the hardier the dead.
+You do each other no harm.
 Charms: take one in your hand and right click; one is worn at a time, and it is taken off at a hearth.

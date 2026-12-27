@@ -468,6 +468,22 @@ public final class Coop {
 
     // ------------------------------------------------------------------ what cannot be done, and what cannot hurt
 
+    /**
+     * On the map (a world whose time stands still) players do each other no harm, whenever its save was made. It is the game's own
+     * rule, so that swings, arrows and spells all ask it; any other world keeps what its owner has set.
+     */
+    @SubscribeEvent
+    static void onServerStarted(net.neoforged.neoforge.event.server.ServerStartedEvent event) {
+        calm(event.getServer());
+    }
+
+    static void calm(MinecraftServer server) {
+        var rules = server.overworld().getGameRules();
+        if (!rules.get(net.minecraft.world.level.gamerules.GameRules.ADVANCE_TIME)) {
+            rules.set(net.minecraft.world.level.gamerules.GameRules.PVP, false, server);
+        }
+    }
+
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     static void onHurt(LivingIncomingDamageEvent event) {
         if (event.getEntity() instanceof ServerPlayer player && !event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)
