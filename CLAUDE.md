@@ -154,7 +154,7 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
   is idle talk and his wares (`Shop`).
 - `Shop` - the lists of the keykeeper and five of the folk: a thing, its price, and the lord who has to fall before it is laid out
   (`Ware.after`). `Net.OpenShop` carries whose list it is and what of it is out; `Net.Buy` names the trader's entity and the place in the whole
-  list, and the server checks both. A new ware is a line there; a new trader also needs a title, `screen.unfading_dawn.shop.<id>`.
+  list, and the server checks both. Every trader also buys (`Shop.gives`, `Net.Sell`, the second tab of `ShopScreen`). A new material or a thing in neither list needs its price in `Shop.worth`. A new ware is a line there; a new trader also needs a title, `screen.unfading_dawn.shop.<id>`.
 - `MapBuilder` (build only) and `client/MapSelfTest` (build only) - see "The map".
 - `Coop` - playing together: who plays (`party`), the struck down who lie and are raised for a gulp, the fallen who watch a lord's fight
   (spectators for that time; `PlayerOwn.owed` keeps the death owed by whoever leaves the game meanwhile), and how much hardier the
@@ -183,6 +183,8 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
   `RootEntity` called by a player (`aimed` picks whom the eyes are on); `MARSH_FIRE` is a wisp's flame that, thrown by a
   player, bends towards what is near its way (`SpellBoltEntity.seek`) and clings. A new spell is an entry, its `cast`,
   a glyph in `gen_items.py`, two texts, a recipe and a place it is found.
+- Catalysts are `item/CatalystItem` (`Dushi.CATALYSTS`), three to a school: what a spell's strength and its stamina are multiplied by.
+- Whatever changes the hand it was used from must return `InteractionResult.SUCCESS.heldItemTransformedTo(...)`: the game puts the thing used back over it otherwise (charms were lost that way until 1.1.2). Test such a thing with `player.gameMode.useItem`, not `stack.use`.
 - Shields are `item/GuardShieldItem` (`Dushi.shield`): how much of a blow they take, how much of it costs no stamina, and,
   for those that are more than their numbers, a weight of their own and a trait - the carver's buckler does not slow the
   return of stamina while it is up (`Gear.tiresTheArm`), the scale shield weighs half of what its stability would make

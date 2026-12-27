@@ -786,6 +786,107 @@ ascii_icon('ember_glove', [
     "................"], lock='fFe').outline()
 
 
+# the better catalysts: a carver's rod, a splinter of the sky beneath on a stick, a willow bough, a bell, a hand of wax, a mitten
+sp = icon('measuring_rod', handheld=True)
+for i in range(12):
+    sp.px(2 + i, 13 - i, W)
+    sp.px(3 + i, 13 - i, w)
+    if i % 3 == 1:
+        sp.px(2 + i, 13 - i, C)
+        sp.px(3 + i, 13 - i, b)
+sp.pts([(13, 1), (14, 1), (14, 2)], S)
+sp.pts([(13, 2), (12, 1), (14, 3)], d)
+sp.pts([(1, 14), (2, 14), (1, 13)], d)
+sp.px(8, 5, B, lock=True)
+sp.px(9, 4, a, lock=True)
+sp.outline()
+
+sp = icon('dusk_wand', handheld=True)
+for i in range(8):
+    sp.px(2 + i, 13 - i, x if i % 3 else X)
+    sp.px(3 + i, 13 - i, m)
+sp.art(["....pP",
+        "..upBp",
+        ".uuPpu",
+        ".uBuu.",
+        "uupu..",
+        ".u...."], PAL, ox=9, oy=1, lock='BP')
+sp.pts([(8, 6), (9, 7), (10, 7)], L)
+sp.outline()
+
+ascii_icon('weeping_bough', [
+    "..........wW....",
+    ".......wWWWbV...",
+    ".....wWWbVv.vV..",
+    "....wWbV.vV.vv..",
+    "...wWb.v.vv..V..",
+    "...Wb.Vv..v..v..",
+    "..wWv.vV..V..v..",
+    "..Wb.V.v..v.a...",
+    "..Wbvv.V....B...",
+    ".wW..V.v........",
+    ".Wb..v.a........",
+    ".Wb..a.B........",
+    "wWb..B..........",
+    "wW..............",
+    "Wb..............",
+    "b..............."], handheld=True, lock='B').outline(inner=False)
+
+ascii_icon('hand_bell', [
+    "......bb........",
+    ".....bWWb.......",
+    ".....bWwb.......",
+    ".....bWwb.......",
+    "......gg........",
+    ".....gGgh.......",
+    "....gGGggh......",
+    "....gFGggh......",
+    "....gFGggh......",
+    "....gGGggh......",
+    "...gFGGgghh.....",
+    "...gGGGgghh.....",
+    "..gGGGGggghh....",
+    "..hhhhhhhhhh....",
+    "......dD........",
+    "......DD........"], lock='F').outline(inner=False)
+
+ascii_icon('wax_palm', [
+    "................",
+    "......F..F......",
+    "...F..f..f.F....",
+    "...f..C..C.f....",
+    "...C.cC.cC.C....",
+    "...CccC.cCcC....",
+    "...cCcC.cCcC.F..",
+    "...cCcCccCcC.f..",
+    "....CCCCCCCc.C..",
+    "....CCCCCCCccC..",
+    "....cCCCCCCCCc..",
+    "....cCCCCCCCc...",
+    ".....cCCCCCk....",
+    ".....kcCCCck....",
+    ".....kkcckkk....",
+    "................"], lock='Ff').outline()
+
+ascii_icon('kiln_mitten', [
+    "................",
+    ".....MMMMM......",
+    "....MddddMm.....",
+    "...MdfdddfdM....",
+    "...MddddeddM....",
+    "...MdedddddM....",
+    "...MddddfddM.M..",
+    "...MdfdddddMMdM.",
+    "...MdddeddddddM.",
+    "...MddddddfddMm.",
+    "...mMddfddddMm..",
+    "....mMdddddMm...",
+    "....GgGgGgGg....",
+    "....gGgGgGgh....",
+    "....hghghghg....",
+    "................"], lock='fe').outline()
+
+
 def scroll(name, seal, glyph, spent=False):
     """A rolled parchment with a wax seal in the colour of the school and the sign of the spell on it."""
     rows = [

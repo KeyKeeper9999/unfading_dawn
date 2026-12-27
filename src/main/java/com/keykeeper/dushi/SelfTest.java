@@ -224,6 +224,24 @@ public final class SelfTest {
             }
         }
         say("spells:" + spells);
+        // A better catalyst: the same spell costs less or more, and bites harder.
+        StringBuilder catalysts = new StringBuilder();
+        for (var item : Dushi.CATALYSTS) {
+            Spell spell = switch (item.get().school) {
+                case SORCERY -> Spell.SOUL_SHARD;
+                case MIRACLE -> Spell.REBUKE;
+                case PYROMANCY -> Spell.FLARE;
+            };
+            ItemStack scroll = new ItemStack(Dushi.SPELLS.get(spell).get());
+            player.setItemInHand(InteractionHand.MAIN_HAND, scroll);
+            player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(item.get()));
+            soul.stamina = soul.maxStamina();
+            boolean cast = scroll.use(level, player, InteractionHand.MAIN_HAND).consumesAction();
+            float spent = soul.maxStamina() - soul.stamina;
+            boolean right = cast && Math.abs(spent - spell.stamina * item.get().cost) < 0.01F;
+            catalysts.append(' ').append(item.getId().getPath()).append("=x").append(item.get().power).append('/').append(spent).append(right ? "" : " FAILED");
+        }
+        say("catalysts:" + catalysts);
         // Without the catalyst a spell must refuse.
         player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
         ItemStack lone = new ItemStack(Dushi.SPELLS.get(Spell.SOUL_SHARD).get());
@@ -256,6 +274,8 @@ public final class SelfTest {
         say("shop: " + Shop.wares(Shop.KEYKEEPER).size() + " wares, refused without a keykeeper=" + refused + " bought=" + bought + " paid=" + (purse - soul.souls)
                 + " has it=" + player.getInventory().contains(stack -> stack.is(Dushi.CLUB.get())));
         if (keeper != null) {
+            // and he buys: a club for less than he asked, nothing from an empty slot, no key, nothing that is not what was seen
+            sells(player, soul, keeper.getId());
             keeper.discard();
         }
 
@@ -539,5 +559,44 @@ public final class SelfTest {
             say(boss + " killed: alive=" + mob.isAlive() + " drops=" + drops + " fog gate lifted=" + !level.getBlockState(gate).is(Dushi.FOG_GATE.get()));
         }
         say("done");
+    }
+
+    private static void sells(ServerPlayer player, PlayerSoul soul, int keeper) {
+        var inventory = player.getInventory();
+        int free = 20;
+        ItemStack[] kept = {inventory.getItem(free), inventory.getItem(free + 1), inventory.getItem(free + 2)};
+        inventory.setItem(free, new ItemStack(Dushi.CLUB.get()));
+        inventory.setItem(free + 1, new ItemStack(Dushi.QUARRY_KEY.get()));
+        inventory.setItem(free + 2, new ItemStack(Dushi.RUST_SCRAP.get(), 10));
+        var items = net.minecraft.core.registries.BuiltInRegistries.ITEM;
+        int club = items.getId(Dushi.CLUB.get());
+        int scrap = items.getId(Dushi.RUST_SCRAP.get());
+        int purse = soul.souls;
+        boolean refused = Net.Sell.apply(player, -1, free, club, 1) == 0 && Net.Sell.apply(player, keeper, free, scrap, 1) == 0
+                && Net.Sell.apply(player, keeper, free + 1, items.getId(Dushi.QUARRY_KEY.get()), 1) == 0
+                && Net.Sell.apply(player, keeper, free + 2, scrap, 11) == 0 && Net.Sell.apply(player, keeper, 40, club, 1) == 0 && soul.souls == purse;
+        int one = Net.Sell.apply(player, keeper, free, club, 1);
+        int four = Net.Sell.apply(player, keeper, free + 2, scrap, 4);
+        boolean sold = one > 0 && four > 0 && inventory.getItem(free).isEmpty() && inventory.getItem(free + 2).getCount() == 6 && soul.souls == purse + one + four;
+        // nothing may be bought or made to be sold at a gain, and everything a trader or the anvil has, but souls, is taken
+        StringBuilder wrong = new StringBuilder();
+        for (String who : java.util.List.of(Shop.KEYKEEPER, "candlewife", "debtor", "carver", "ferryman", "cellarer")) {
+            for (Shop.Ware ware : Shop.wares(who)) {
+                ItemStack stack = ware.stack().get();
+                int given = Shop.gives(stack, stack.getCount());
+                if (given <= 0 || given >= ware.price()) {
+                    wrong.append(' ').append(items.getKey(stack.getItem()).getPath()).append('=').append(given);
+                }
+            }
+        }
+        StringBuilder prices = new StringBuilder();
+        for (var item : java.util.List.of(Dushi.DAGGER, Dushi.LONGSWORD, Dushi.GRAVE_SPADE, Dushi.USHER_NAIL, Dushi.BOLT_BOB)) {
+            prices.append(' ').append(item.getId().getPath()).append('=').append(Shop.gives(new ItemStack(item.get()), 1));
+        }
+        say("selling: refused what it should=" + refused + ", a club for " + one + ", four scraps for " + four + ", sold=" + sold + ", prices" + prices
+                + (wrong.isEmpty() ? "" : ", wrong prices" + wrong) + (refused && sold && wrong.isEmpty() ? "" : " FAILED"));
+        for (int i = 0; i < 3; i++) {
+            inventory.setItem(free + i, kept[i]);
+        }
     }
 }

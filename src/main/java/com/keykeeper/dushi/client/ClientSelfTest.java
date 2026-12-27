@@ -429,6 +429,12 @@ public final class ClientSelfTest {
             client(() -> Minecraft.getInstance().gui.setScreen(shop(who, true)));
             shot("n4_shop_" + who + "_all");
         }
+        // what the player has to sell
+        command("give @p unfading_dawn:grave_spade", "give @p unfading_dawn:rust_scrap 23", "give @p unfading_dawn:bone_scale 7", "give @p unfading_dawn:quarry_key",
+                "give @p unfading_dawn:fetter_link", "give @p unfading_dawn:hand_bell", "give @p unfading_dawn:warden_pole");
+        pause(10);
+        client(() -> Minecraft.getInstance().gui.setScreen(shop("carver", false).selling()));
+        shot("n5_selling");
         client(() -> Minecraft.getInstance().gui.setScreen(null));
         pause(5);
         rest();
@@ -1706,7 +1712,8 @@ public final class ClientSelfTest {
                 {"cargo_hook", "round_shield"}, {"harpoon", "guard_shield"}, {"oar", "plank_shield"}, {"lead_line", "carver_buckler"},
                 {"ship_anchor", "tower_shield"}, {"capsized_claw", "scale_shield"},
                 {"reaper_sickle", "kiln_door"}, {"scythe", "round_shield"}, {"thresh_flail", "millstone_shield"}, {"warden_pole", "kiln_door"},
-                {"minute_hand", "dial_shield"}, {"usher_nail", "shell_shield"}, {"bolt_bob", "rudder_shield"}, {"sabre", "pillory_shield"}, {"fish_spear", "scale_shield"}}) {
+                {"minute_hand", "dial_shield"}, {"usher_nail", "shell_shield"}, {"bolt_bob", "rudder_shield"}, {"sabre", "pillory_shield"}, {"fish_spear", "scale_shield"},
+                {"measuring_rod", "weeping_bough"}, {"dusk_wand", "hand_bell"}, {"wax_palm", "kiln_mitten"}}) {
             command("item replace entity @p weapon.mainhand with unfading_dawn:" + set[0], "item replace entity @p weapon.offhand with unfading_dawn:" + set[1]);
             camera(CameraType.THIRD_PERSON_FRONT);
             shot("31_held_" + set[0] + "_front", 20);

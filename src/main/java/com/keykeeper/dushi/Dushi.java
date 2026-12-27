@@ -325,16 +325,16 @@ public class Dushi {
     public static final DeferredItem<WeaponItem> LONGSWORD = weapon("longsword", 6.5F, 1.6F, 0.25F, 15.0F, 0.6F, 0.5F, 1.5F, 400, Rarity.COMMON);
     public static final DeferredItem<WeaponItem> BROADSWORD = weapon("broadsword", 7.5F, 1.4F, 0.0F, 17.0F, 0.8F, 0.3F, 1.5F, 450, Rarity.COMMON);
     public static final DeferredItem<WeaponItem> SABRE = weapon("sabre", 6.0F, 2.0F, 0.0F, 12.0F, 0.2F, 0.9F, 1.75F, 320, Rarity.COMMON);
-    public static final DeferredItem<WeaponItem> HATCHET = weapon("hatchet", 6.5F, 1.5F, -0.25F, 15.0F, 0.8F, 0.2F, 1.5F, 300, Rarity.COMMON);
+    public static final DeferredItem<WeaponItem> HATCHET = weapon("hatchet", 6.5F, 1.6F, -0.25F, 14.0F, 0.5F, 0.7F, 1.5F, 300, Rarity.COMMON);
     public static final DeferredItem<WeaponItem> BATTLE_AXE = weapon("battle_axe", 8.5F, 1.1F, 0.0F, 21.0F, 1.0F, 0.1F, 1.5F, 420, Rarity.COMMON);
     public static final DeferredItem<WeaponItem> CLUB = weapon("club", 6.0F, 1.3F, 0.0F, 16.0F, 0.9F, 0.0F, 1.5F, 200, Rarity.COMMON);
     public static final DeferredItem<WeaponItem> FLANGED_MACE = weapon("flanged_mace", 8.0F, 1.2F, 0.0F, 19.0F, 1.0F, 0.0F, 1.5F, 450, Rarity.COMMON);
-    public static final DeferredItem<WeaponItem> PITCHFORK = weapon("pitchfork", 5.0F, 1.5F, 0.75F, 14.0F, 0.3F, 0.7F, 1.4F, 240, Rarity.COMMON);
+    public static final DeferredItem<WeaponItem> PITCHFORK = weapon("pitchfork", 5.5F, 1.5F, 0.75F, 14.0F, 0.3F, 0.8F, 1.4F, 240, Rarity.COMMON);
     public static final DeferredItem<WeaponItem> CLEAVER = weapon("cleaver", 6.5F, 1.7F, -0.25F, 14.0F, 0.8F, 0.2F, 1.5F, 300, Rarity.COMMON);
     public static final DeferredItem<WeaponItem> RUST_GREATSWORD = weapon("rust_greatsword", 11.0F, 0.9F, 1.0F, 30.0F, 1.0F, 0.3F, 1.5F, 600, Rarity.UNCOMMON);
     public static final DeferredItem<WeaponItem> GREAT_KEY = weapon("great_key", 14.0F, 0.7F, 1.0F, 38.0F, 1.0F, 0.0F, 1.5F, 900, Rarity.EPIC);
-    public static final DeferredItem<WeaponItem> GRAVE_SPADE = weapon("grave_spade", 10.0F, 1.0F, 0.75F, 26.0F, 1.0F, 0.1F, 1.5F, 600, Rarity.EPIC);
-    public static final DeferredItem<WeaponItem> CENSER_FLAIL = weapon("censer_flail", 9.0F, 1.2F, 1.0F, 22.0F, 0.4F, 0.6F, 1.5F, 700, Rarity.EPIC);
+    public static final DeferredItem<WeaponItem> GRAVE_SPADE = weapon("grave_spade", 9.5F, 1.2F, 0.75F, 22.0F, 0.5F, 0.85F, 1.5F, 600, Rarity.EPIC);
+    public static final DeferredItem<WeaponItem> CENSER_FLAIL = weapon("censer_flail", 9.0F, 1.2F, 1.0F, 20.0F, 0.3F, 0.9F, 1.5F, 700, Rarity.EPIC);
     /** The quarry: a digger's pick, the Taskmaster's maul, and a blade of the Stone-Eater's claw bound to a haft. */
     public static final DeferredItem<WeaponItem> QUARRY_PICK = weapon("quarry_pick", 9.0F, 1.1F, 0.25F, 22.0F, 0.9F, 0.2F, 1.5F, 500, Rarity.UNCOMMON);
     public static final DeferredItem<WeaponItem> GREAT_MAUL = weapon("great_maul", 16.0F, 0.65F, 1.0F, 42.0F, 1.0F, 0.0F, 1.5F, 900, Rarity.EPIC);
@@ -355,9 +355,9 @@ public class Dushi {
      * The Black Firwood: the staff a wakeful one holds his candle on, the mallet a waker beats his board with, the spear
      * the bear was kept awake with, and the Elder's great candle on its pole (it sets alight what it strikes).
      */
-    public static final DeferredItem<WeaponItem> VIGIL_STAFF = weapon("vigil_staff", 10.0F, 1.35F, 0.75F, 19.0F, 0.5F, 0.6F, 1.5F, 600, Rarity.UNCOMMON);
+    public static final DeferredItem<WeaponItem> VIGIL_STAFF = weapon("vigil_staff", 10.0F, 1.4F, 0.75F, 18.0F, 0.4F, 0.85F, 1.5F, 600, Rarity.UNCOMMON);
     public static final DeferredItem<WeaponItem> WAKER_MALLET = weapon("waker_mallet", 12.0F, 1.05F, 0.0F, 25.0F, 1.0F, 0.0F, 1.5F, 600, Rarity.UNCOMMON);
-    public static final DeferredItem<WeaponItem> BEAR_SPEAR = weapon("bear_spear", 12.5F, 1.25F, 1.5F, 24.0F, 0.7F, 0.6F, 1.6F, 900, Rarity.EPIC);
+    public static final DeferredItem<WeaponItem> BEAR_SPEAR = weapon("bear_spear", 12.5F, 1.35F, 1.5F, 22.0F, 0.5F, 0.9F, 1.6F, 900, Rarity.EPIC);
     public static final DeferredItem<WeaponItem> GREAT_CANDLE = weapon("great_candle", 12.0F, 1.1F, 1.0F, 26.0F, 0.5F, 0.5F, 1.5F, 900, Rarity.EPIC);
 
     /**
@@ -365,12 +365,12 @@ public class Dushi {
      * line (it reaches far), the anchor of the Daybreak (two hands, and the slowest thing there is) and the lesser claw of
      * the Capsized on a grip of tarred rope.
      */
-    public static final DeferredItem<WeaponItem> CARGO_HOOK = weapon("cargo_hook", 11.0F, 1.75F, -0.25F, 14.0F, 0.5F, 0.6F, 2.0F, 600, Rarity.UNCOMMON);
+    public static final DeferredItem<WeaponItem> CARGO_HOOK = weapon("cargo_hook", 11.0F, 1.75F, -0.25F, 14.0F, 0.4F, 0.85F, 2.0F, 600, Rarity.UNCOMMON);
     public static final DeferredItem<WeaponItem> HARPOON = weapon("harpoon", 12.0F, 1.35F, 1.25F, 20.0F, 0.4F, 0.8F, 1.5F, 600, Rarity.UNCOMMON);
     public static final DeferredItem<WeaponItem> OAR = weapon("oar", 15.0F, 0.85F, 1.25F, 34.0F, 1.0F, 0.0F, 1.5F, 600, Rarity.UNCOMMON);
     public static final DeferredItem<WeaponItem> LEAD_LINE = weapon("lead_line", 12.5F, 1.3F, 2.0F, 22.0F, 0.3F, 0.9F, 1.5F, 900, Rarity.EPIC);
     public static final DeferredItem<WeaponItem> SHIP_ANCHOR = weapon("ship_anchor", 19.5F, 0.6F, 1.0F, 46.0F, 1.0F, 0.0F, 1.5F, 900, Rarity.EPIC);
-    public static final DeferredItem<WeaponItem> CAPSIZED_CLAW = weapon("capsized_claw", 13.5F, 1.6F, 0.0F, 17.0F, 0.6F, 0.6F, 1.75F, 900, Rarity.EPIC);
+    public static final DeferredItem<WeaponItem> CAPSIZED_CLAW = weapon("capsized_claw", 13.5F, 1.7F, 0.0F, 17.0F, 0.4F, 0.95F, 1.75F, 900, Rarity.EPIC);
 
     /**
      * The Stubble: a reaper's sickle (quick, and at its best in a back), a mower's scythe (two hands, and as wide a
@@ -378,9 +378,9 @@ public class Dushi {
      * hands; it is still alight, and what it strikes burns).
      */
     public static final DeferredItem<WeaponItem> REAPER_SICKLE = weapon("reaper_sickle", 12.0F, 2.2F, -0.25F, 10.0F, 0.2F, 0.9F, 2.5F, 600, Rarity.UNCOMMON);
-    public static final DeferredItem<WeaponItem> SCYTHE = weapon("scythe", 17.0F, 0.9F, 1.5F, 32.0F, 0.6F, 0.6F, 1.5F, 600, Rarity.UNCOMMON);
+    public static final DeferredItem<WeaponItem> SCYTHE = weapon("scythe", 17.0F, 1.0F, 1.5F, 28.0F, 0.4F, 0.9F, 1.5F, 600, Rarity.UNCOMMON);
     public static final DeferredItem<WeaponItem> THRESH_FLAIL = weapon("thresh_flail", 13.0F, 1.1F, 0.75F, 23.0F, 0.9F, 0.2F, 1.5F, 600, Rarity.UNCOMMON);
-    public static final DeferredItem<WeaponItem> WARDEN_POLE = weapon("warden_pole", 18.0F, 0.95F, 1.75F, 30.0F, 0.6F, 0.6F, 1.5F, 900, Rarity.EPIC);
+    public static final DeferredItem<WeaponItem> WARDEN_POLE = weapon("warden_pole", 18.0F, 1.05F, 1.75F, 28.0F, 0.5F, 0.85F, 1.5F, 900, Rarity.EPIC);
 
     /**
      * The Sky Beneath: a hand of the clock taken off a clockhand (thin, quick, for one hand), a nail of an usher's finger
@@ -495,6 +495,27 @@ public class Dushi {
             props -> new CatalystItem(props.stacksTo(1), SpellSchool.MIRACLE));
     public static final DeferredItem<CatalystItem> EMBER_GLOVE = ITEMS.registerItem("ember_glove",
             props -> new CatalystItem(props.stacksTo(1), SpellSchool.PYROMANCY));
+    // One of each kind that is easy on the caster, and one that asks more and gives more.
+    /** The quarry: what the carvers measured their blocks with. */
+    public static final DeferredItem<CatalystItem> MEASURING_ROD = ITEMS.registerItem("measuring_rod",
+            props -> new CatalystItem(props.stacksTo(1).rarity(Rarity.UNCOMMON), SpellSchool.SORCERY, 1.2F, 0.85F));
+    /** The Sky Beneath: a splinter of its sky on a stick. */
+    public static final DeferredItem<CatalystItem> DUSK_WAND = ITEMS.registerItem("dusk_wand",
+            props -> new CatalystItem(props.stacksTo(1).rarity(Rarity.RARE), SpellSchool.SORCERY, 1.45F, 1.2F));
+    /** The Mire: a bough of the willow the Mother wept under. */
+    public static final DeferredItem<CatalystItem> WEEPING_BOUGH = ITEMS.registerItem("weeping_bough",
+            props -> new CatalystItem(props.stacksTo(1).rarity(Rarity.UNCOMMON), SpellSchool.MIRACLE, 1.2F, 0.85F));
+    /** The Sky Beneath: brass of the great clock, cast small enough for one hand. */
+    public static final DeferredItem<CatalystItem> HAND_BELL = ITEMS.registerItem("hand_bell",
+            props -> new CatalystItem(props.stacksTo(1).rarity(Rarity.RARE), SpellSchool.MIRACLE, 1.45F, 1.2F));
+    /** The Firwood: a hand of wax with a wick in every finger. */
+    public static final DeferredItem<CatalystItem> WAX_PALM = ITEMS.registerItem("wax_palm",
+            props -> new CatalystItem(props.stacksTo(1).rarity(Rarity.UNCOMMON), SpellSchool.PYROMANCY, 1.2F, 0.85F));
+    /** The Stubble: what the hot sheaves were taken out of the kiln with. */
+    public static final DeferredItem<CatalystItem> KILN_MITTEN = ITEMS.registerItem("kiln_mitten",
+            props -> new CatalystItem(props.stacksTo(1).rarity(Rarity.RARE), SpellSchool.PYROMANCY, 1.45F, 1.2F));
+    public static final List<DeferredItem<CatalystItem>> CATALYSTS = List.of(SCHOLAR_STAFF, PRAYER_BEADS, EMBER_GLOVE,
+            MEASURING_ROD, DUSK_WAND, WEEPING_BOUGH, HAND_BELL, WAX_PALM, KILN_MITTEN);
 
     public static final Map<Spell, DeferredItem<SpellItem>> SPELLS = new LinkedHashMap<>();
 
@@ -900,9 +921,7 @@ public class Dushi {
                 output.accept(CRAB_SHELL.get());
                 output.accept(CLOCK_BRASS.get());
                 output.accept(DUSK_SLIVER.get());
-                output.accept(SCHOLAR_STAFF.get());
-                output.accept(PRAYER_BEADS.get());
-                output.accept(EMBER_GLOVE.get());
+                CATALYSTS.forEach(item -> output.accept(item.get()));
                 SPELLS.values().forEach(item -> output.accept(item.get()));
                 CHARMS.values().forEach(item -> output.accept(item.get()));
                 SPAWN_EGGS.forEach(item -> output.accept(item.get()));
@@ -988,6 +1007,7 @@ public class Dushi {
             registrar.playToClient(Net.Cutscene.TYPE, Net.Cutscene.CODEC);
             registrar.playToClient(Net.OpenShop.TYPE, Net.OpenShop.CODEC);
             registrar.playToServer(Net.Buy.TYPE, Net.Buy.CODEC, Net.Buy::handle);
+            registrar.playToServer(Net.Sell.TYPE, Net.Sell.CODEC, Net.Sell::handle);
             registrar.playToClient(Net.OpenForge.TYPE, Net.OpenForge.CODEC);
             registrar.playToServer(Net.Make.TYPE, Net.Make.CODEC, Net.Make::handle);
             registrar.playToServer(Net.Unwear.TYPE, Net.Unwear.CODEC, Net.Unwear::handle);

@@ -228,6 +228,51 @@ public final class Net {
         }
     }
 
+    /**
+     * Client to server: sell what lies in {@code slot} of the player's own inventory to a trader standing close by. {@code item} is what the player saw
+     * there: if something else has got into the slot since, nothing is sold.
+     */
+    public record Sell(int entityId, int slot, int item, int count) implements CustomPacketPayload {
+        public static final Type<Sell> TYPE = new Type<>(Dushi.id("sell"));
+        public static final StreamCodec<ByteBuf, Sell> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Sell::entityId, ByteBufCodecs.VAR_INT, Sell::slot,
+                ByteBufCodecs.VAR_INT, Sell::item, ByteBufCodecs.VAR_INT, Sell::count, Sell::new);
+
+        @Override
+        public Type<Sell> type() {
+            return TYPE;
+        }
+
+        public static void handle(Sell payload, IPayloadContext context) {
+            if (context.player() instanceof ServerPlayer player) {
+                apply(player, payload.entityId(), payload.slot(), payload.item(), payload.count());
+            }
+        }
+
+        /** Returns the souls given for it: 0 if nothing was sold. */
+        public static int apply(ServerPlayer player, int entityId, int slot, int item, int count) {
+            ServerLevel level = player.level();
+            Entity trader = level.getEntity(entityId);
+            if (!player.isAlive() || player.isSpectator() || trader == null || !trader.isAlive() || trader.distanceToSqr(player) > Buy.REACH * Buy.REACH
+                    || Shop.wares(Shop.trader(trader)).isEmpty() || slot < 0 || slot >= net.minecraft.world.entity.player.Inventory.INVENTORY_SIZE) {
+                return 0;
+            }
+            net.minecraft.world.item.ItemStack stack = player.getInventory().getItem(slot);
+            if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getId(stack.getItem()) != item || count < 1 || count > stack.getCount()) {
+                return 0;
+            }
+            int price = Shop.gives(stack, count);
+            if (price <= 0) {
+                return 0;
+            }
+            stack.shrink(count);
+            player.getInventory().setChanged();
+            PlayerSoul.of(player).souls += price;
+            player.syncData(Dushi.PLAYER_SOUL);
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), Dushi.sound("entity.keykeeper.give"), SoundSource.NEUTRAL, 0.8F, 0.9F);
+            return price;
+        }
+    }
+
     /** Server to client: the player touched an anvil, show what can be made. */
     public record OpenForge(BlockPos pos) implements CustomPacketPayload {
         public static final Type<OpenForge> TYPE = new Type<>(Dushi.id("open_forge"));

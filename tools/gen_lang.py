@@ -41,6 +41,9 @@ for key, ru, en in (
         ('pillory_shield', 'Позорная колодка', 'The Pillory'),
         ('scholar_staff', 'Посох школяра', "Scholar's Staff"), ('prayer_beads', 'Чётки', 'Prayer Beads'),
         ('ember_glove', 'Тлеющая рукавица', 'Ember Glove'),
+        ('measuring_rod', 'Мерная рейка', 'Measuring Rod'), ('dusk_wand', 'Сумеречный прут', 'Dusk Wand'),
+        ('weeping_bough', 'Плакучая ветвь', 'Weeping Bough'), ('hand_bell', 'Ручной колокол', 'Hand Bell'),
+        ('wax_palm', 'Восковая ладонь', 'Wax Palm'), ('kiln_mitten', 'Овинная рукавица', 'Kiln Mitten'),
         ('soul_shard', 'Осколок души', 'Soul Shard'), ('heavy_soul_shard', 'Тяжёлый осколок души', 'Heavy Soul Shard'), ('mend', 'Исцеление', 'Mend'),
         ('rebuke', 'Отпор', 'Rebuke'), ('fire_orb', 'Огненный ком', 'Fire Orb'), ('flare', 'Огненная ладонь', 'Burning Palm'),
         ('soul_scatter', 'Россыпь душ', 'Soul Scatter'), ('root_snare', 'Корень из-под ног', 'Root from Underfoot'),
@@ -414,6 +417,9 @@ t(f'tooltip.{M}.shield.pillory', 'Держит: кто по ней ударил,
 t(f'tooltip.{M}.catalyst.sorcery', 'Катализатор чародейства', 'Catalyst of sorcery')
 t(f'tooltip.{M}.catalyst.miracle', 'Катализатор чудес', 'Catalyst of miracles')
 t(f'tooltip.{M}.catalyst.pyromancy', 'Катализатор пиромантии', 'Catalyst of pyromancy')
+t(f'tooltip.{M}.catalyst_power', 'Заклинания сильнее на %s%%', 'Spells are %s%% stronger')
+t(f'tooltip.{M}.catalyst_cheaper', 'Заклинания стоят на %s%% меньше сил', 'Spells cost %s%% less stamina')
+t(f'tooltip.{M}.catalyst_dearer', 'Заклинания стоят на %s%% больше сил', 'Spells cost %s%% more stamina')
 t(f'tooltip.{M}.catalyst_use', 'Держи в одной руке, заклинание — в другой', 'Hold it in one hand and a spell in the other')
 t(f'tooltip.{M}.school.sorcery', 'Чародейство', 'Sorcery')
 t(f'tooltip.{M}.school.miracle', 'Чудо', 'Miracle')
@@ -461,9 +467,9 @@ t(f'spell.{M}.still_hour.desc', 'После короткой молитвы де
 
 t(f'spell.{M}.last_light.desc', 'После короткой молитвы свет встаёт вокруг тебя: пока он не погас, удары слабее на пятую часть', 'After a short prayer the light stands round you: until it goes out, blows land a fifth softer')
 
-t(f'message.{M}.need_catalyst.sorcery', 'Нужен посох в другой руке', 'You need a staff in the other hand')
-t(f'message.{M}.need_catalyst.miracle', 'Нужны чётки в другой руке', 'You need prayer beads in the other hand')
-t(f'message.{M}.need_catalyst.pyromancy', 'Нужна тлеющая рукавица в другой руке', 'You need the ember glove in the other hand')
+t(f'message.{M}.need_catalyst.sorcery', 'Нужен посох или другой катализатор чародейства в другой руке', 'You need a staff or another catalyst of sorcery in the other hand')
+t(f'message.{M}.need_catalyst.miracle', 'Нужны чётки или другой катализатор чудес в другой руке', 'You need prayer beads or another catalyst of miracles in the other hand')
+t(f'message.{M}.need_catalyst.pyromancy', 'Нужна тлеющая рукавица или другой катализатор пиромантии в другой руке', 'You need the ember glove or another catalyst of pyromancy in the other hand')
 t(f'message.{M}.flask_empty', 'Фляга пуста. Отдохни у очага', 'The flask is empty. Rest at a hearth')
 t(f'message.{M}.flask_enlarged', 'Теперь во фляге помещается глотков: %s', 'The flask now holds %s gulps')
 t(f'message.{M}.flask_shard_useless', 'Нет фляги, или она уже больше некуда', 'No flask, or it cannot grow any more')
@@ -583,6 +589,10 @@ for who, ru, en in (('keykeeper', 'Товары ключника', "The Keykeepe
                     ('ferryman', 'Скарб перевозчика', "The Ferryman's Goods"), ('cellarer', 'Кладовая келаря', "The Cellarer's Stores")):
     t(f'screen.{M}.shop.{who}', ru, en)
 t(f'screen.{M}.shop.more', 'Есть и ещё, да пока не время.', 'There is more, but it is not time yet.')
+t(f'screen.{M}.shop.buy', 'Купить', 'Buy')
+t(f'screen.{M}.shop.sell', 'Продать', 'Sell')
+t(f'screen.{M}.shop.sell_hint', 'Нажми на вещь, чтобы выбрать. С Shift - одну', 'Click a thing to pick it. With Shift - one of it')
+t(f'screen.{M}.shop.sell_again', 'Нажми ещё раз, чтобы продать', 'Click again to sell')
 t(f'screen.{M}.shop.leave', 'Уйти', 'Leave')
 t(f'screen.{M}.forge', 'Старая наковальня', 'The Old Anvil')
 t(f'screen.{M}.forge.make', 'Ковать', 'Make')

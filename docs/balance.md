@@ -22,4 +22,8 @@ the map change, run it again.
 
 Prices (`Shop`): a level of the place is the measure. A weapon, a shield or a spell costs from two thirds to nearly the whole of
 what a level costs at the lord it waits for, a suit's four pieces two or three levels, two or three of a material about a seventh of one.
-No soul is sold, and nothing is bought back.
+No soul is sold. Every trader buys whatever has a price, for a quarter of it (`Shop.gives`): the least it can be bought or made
+for, so nothing pays to be made for sale; keys, the flask and souls are not taken.
+
+Of the 43 weapons 24 lean to dexterity, 15 to strength; of the 14 the strong ones leave, nine and four. The sums of `balance.py` put
+every point into strength.

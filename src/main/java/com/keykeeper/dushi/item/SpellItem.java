@@ -75,9 +75,10 @@ public class SpellItem extends Item {
 
     private void release(ServerLevel level, Player player, ItemStack stack) {
         PlayerSoul soul = PlayerSoul.of(player);
-        soul.spend(this.spell.stamina);
+        CatalystItem catalyst = CatalystItem.held(player, this.spell.school);
+        soul.spend(this.spell.stamina * (catalyst == null ? 1.0F : catalyst.cost));
         player.syncData(Dushi.PLAYER_SOUL);
-        this.spell.cast(level, player, soul.spellBonus(this.spell.school) * Gear.spellBonus(player));
+        this.spell.cast(level, player, soul.spellBonus(this.spell.school) * Gear.spellBonus(player) * (catalyst == null ? 1.0F : catalyst.power));
         if (!player.getAbilities().instabuild) {
             stack.setDamageValue(stack.getDamageValue() + 1);
         }

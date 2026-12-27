@@ -169,6 +169,12 @@ public final class Forge {
             add(list, Dushi.SCHOLAR_STAFF, 300, cloth(2), scrap(1));
             add(list, Dushi.PRAYER_BEADS, 300, cloth(2), new Part(Dushi.NAMELESS_SOUL, 1));
             add(list, Dushi.EMBER_GLOVE, 300, cloth(3));
+            add(list, Dushi.MEASURING_ROD, 700, new Part(Dushi.IRON_WEDGE, 3), cloth(2));
+            add(list, Dushi.WEEPING_BOUGH, 900, new Part(Dushi.WITHE, 5), new Part(Dushi.NAMELESS_SOUL, 2));
+            add(list, Dushi.WAX_PALM, 1000, new Part(Dushi.WAX, 5), new Part(Dushi.LINEN, 2));
+            add(list, Dushi.KILN_MITTEN, 1200, new Part(Dushi.RYE_STRAW, 4), scrap(6), new Part(Dushi.GREAT_SOUL, 1));
+            add(list, Dushi.DUSK_WAND, 1300, new Part(Dushi.DUSK_SLIVER, 5), new Part(Dushi.GREAT_SOUL, 1));
+            add(list, Dushi.HAND_BELL, 1300, new Part(Dushi.CLOCK_BRASS, 5), new Part(Dushi.GREAT_SOUL, 1));
             add(list, Dushi.SPELLS.get(Spell.HEAVY_SOUL_SHARD), 500, new Part(Dushi.GREAT_SOUL, 1));
             add(list, Dushi.SPELLS.get(Spell.REBUKE), 300, new Part(Dushi.NAMELESS_SOUL, 2));
             add(list, Dushi.SPELLS.get(Spell.FIRE_ORB), 500, new Part(Dushi.GREAT_SOUL, 1));

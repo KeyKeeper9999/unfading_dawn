@@ -100,6 +100,12 @@ LORE = {
     # what one casts with
     'scholar_staff': ('Школяр записал всё, чему учили. Последний лист вырван.', 'The scholar wrote down all he was taught.\nThe last leaf is torn out.'),
     'prayer_beads': ('Бусин по числу дней в году. Дальше первой не перебирали.', 'A bead for each day of the year. Nobody has told past the first.'),
+    'measuring_rod': ('Камень мерили ею, пока не стали мерить людей.\nЗарубки на ней разной глубины.', 'Stone was measured with it, until people were.\nIts notches are not all of one depth.'),
+    'dusk_wand': ('Осколок неба, до которого не достать.\nКто-то всё же достал, палкой.', 'A splinter of a sky nobody can reach.\nSomebody did, with a stick.'),
+    'weeping_bough': ('Срезана с ивы, под которой плакали.\nВ сухом сундуке всё равно мокрая.', 'Cut from the willow somebody wept under.\nIt stays wet in a dry chest.'),
+    'hand_bell': ('Отлит из того, что осталось от больших часов.\nЗвонит чуть раньше, чем качнёшь.', 'Cast from what was left over of the great clock.\nIt rings a little before it is swung.'),
+    'wax_palm': ('Слепок с руки того, кто заснул первым.\nФитили в пальцах он просил вставить сам.', 'Cast from the hand of the first to fall asleep.\nThe wicks in its fingers were his own wish.'),
+    'kiln_mitten': ('Ею доставали снопы, когда овин ещё не остыл.\nОн не остыл до сих пор.', 'The sheaves were taken out with it before the kiln was cold.\nIt is not cold yet.'),
     'ember_glove': ('Уголь из неё не вынимали, только руки меняли.', 'The coal was never taken out of it. Only the hands were changed.'),
     # thrown things and stuff
     'tar_pot': ('Пахнет портом. До порта теперь далеко.', 'It smells of the port. The port is a long way off now.'),
