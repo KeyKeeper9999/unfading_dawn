@@ -9,6 +9,7 @@ import java.util.Map;
 import com.keykeeper.dushi.block.ShardBlock;
 import com.keykeeper.dushi.entity.OwnDropEntity;
 import com.keykeeper.dushi.entity.SoulsMob;
+import com.keykeeper.dushi.item.CharmItem;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
@@ -26,6 +27,7 @@ import net.minecraft.world.entity.ContainerUser;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.Block;
@@ -39,6 +41,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.level.ChunkWatchEvent;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
@@ -94,12 +97,16 @@ public final class OwnLoot {
         if (left != null) {
             left.copyInto(box.getItems());
         } else {
-            LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
-                    .withParameter(LootContextParams.THIS_ENTITY, player).create(LootContextParamSets.CHEST);
-            level.getServer().reloadableRegistries().getLootTable(chest.getLootTable()).fill(box, params, level.getRandom().nextLong());
+            fill(player, level, chest, box);
             box.setChanged();
         }
         return box;
+    }
+
+    private static void fill(ServerPlayer player, ServerLevel level, ChestBlockEntity chest, Container into) {
+        LootParams params = new LootParams.Builder(level).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(chest.getBlockPos()))
+                .withParameter(LootContextParams.THIS_ENTITY, player).create(LootContextParamSets.CHEST);
+        level.getServer().reloadableRegistries().getLootTable(chest.getLootTable()).fill(into, params, level.getRandom().nextLong());
     }
 
     private static final class Box extends SimpleContainer {
@@ -170,6 +177,66 @@ public final class OwnLoot {
             chest.setLootTable(null);
             left.nonEmptyItemCopyStream().forEach(stack -> Block.popResource(level, event.getPos(), stack));
         }
+    }
+
+    // ------------------------------------------------------------------ charms lost
+
+    /** Whose fall leaves a charm. */
+    private static final Map<String, Charm> LEFT_BY = Map.of("shatun", Charm.SHATUN_CLAW, "capsized", Charm.TIDE_PEARL, "first_hewn", Charm.FIRST_CHISEL,
+            "old_lanky", Charm.BOG_HEART, "hangman", Charm.HANGING_ROPE);
+
+    @SubscribeEvent
+    static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && !PlayerOwn.of(player).charmsReturned) {
+            returnCharms(player);
+        }
+    }
+
+    /**
+     * Until 1.1.2 a charm put on over another wiped that other one out. Once for every player: whatever charm they have taken
+     * out of a chest of the map, or were left by a lord, and neither wear nor carry, comes back to them. (One they have put away
+     * somewhere comes a second time: only one is worn, so it gives them nothing.) Returns how many came back.
+     */
+    static int returnCharms(ServerPlayer player) {
+        PlayerOwn own = PlayerOwn.of(player);
+        own.charmsReturned = true;
+        ServerLevel level = player.level().getServer().overworld();
+        String here = PlayerOwn.prefix(level);
+        List<Item> lost = new ArrayList<>();
+        for (Map.Entry<String, ItemContainerContents> entry : own.chests.entrySet()) {
+            if (!entry.getKey().startsWith(here)) {
+                continue;
+            }
+            BlockPos pos = BlockPos.of(Long.parseLong(entry.getKey().substring(here.length())));
+            ChestBlockEntity chest = chest(level, pos);
+            if (chest == null || !chest.getLootTable().identifier().getPath().startsWith("chests/map/")) {
+                continue;
+            }
+            SimpleContainer whole = new SimpleContainer(27);
+            fill(player, level, chest, whole);
+            for (ItemStack stack : whole.getItems()) {
+                if (stack.getItem() instanceof CharmItem charm && entry.getValue().nonEmptyItemCopyStream().noneMatch(left -> left.is(charm))) {
+                    lost.add(charm);
+                }
+            }
+        }
+        if (!own.chests.isEmpty()) {
+            LEFT_BY.forEach((lord, charm) -> {
+                if (Clock.slain(level, lord)) {
+                    lost.add(Dushi.CHARMS.get(charm).get());
+                }
+            });
+        }
+        Charm worn = Charm.worn(player);
+        lost.removeIf(item -> Forge.count(player, item) > 0 || worn != null && Dushi.CHARMS.get(worn).get() == item);
+        for (Item item : lost) {
+            ItemStack stack = new ItemStack(item);
+            player.sendSystemMessage(Component.translatable("message.unfading_dawn.charm_returned", stack.getHoverName()));
+            if (!player.getInventory().add(stack)) {
+                player.spawnAtLocation(player.level(), stack);
+            }
+        }
+        return lost.size();
     }
 
     // ------------------------------------------------------------------ shards in the ash

@@ -228,6 +228,20 @@ final class CoopTest {
         mine.setChanged();
         check("a chest of " + tables.get(0).identifier().getPath() + ": something for each, emptied for one only", full
                 && things(OwnLoot.box(first, level, chest)) == 0 && things(OwnLoot.box(second, level, chest)) == things(theirs) && chest.getLootTable() != null);
+        // a charm an older version lost: the first took the link out of this chest and has it no more, the second has left it there
+        chest.setLootTable(tables.stream().filter(key -> key.identifier().getPath().equals("chests/map/cells")).findFirst().orElseThrow());
+        net.minecraft.world.item.Item link = Dushi.CHARMS.get(Charm.FETTER_LINK).get();
+        PlayerOwn.of(second).chests.remove(PlayerOwn.key(level, place));
+        OwnLoot.box(second, level, chest);
+        PlayerOwn before = PlayerOwn.of(first);
+        int back = OwnLoot.returnCharms(first);
+        OwnLoot.returnCharms(second);
+        check("a lost charm comes back, once, and only to who lost it", !before.chests.isEmpty() && back > 0 && Forge.count(first, link) == 1
+                && Forge.count(second, link) == 0 && OwnLoot.returnCharms(first) == 0);
+        for (var charm : Dushi.CHARMS.values()) {
+            Forge.take(first, charm.get(), 1);
+            Forge.take(second, charm.get(), 1);
+        }
         level.setBlock(place, Dushi.SHARD_HEAP.get().defaultBlockState(), 3);
         int[] got = new int[2];
         ServerPlayer[] both = {first, second};

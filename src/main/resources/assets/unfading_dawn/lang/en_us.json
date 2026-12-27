@@ -214,6 +214,7 @@
   "tooltip.unfading_dawn.charm.bog_heart": "With less than a third of your health left, blows hurt %s%% less",
   "tooltip.unfading_dawn.charm_use": "A charm. Right click to put it on; one is worn at a time",
   "message.unfading_dawn.charm_on": "Charm put on: %s",
+  "message.unfading_dawn.charm_returned": "A lost charm has come back to you: %s",
   "message.unfading_dawn.charm_off": "Charm taken off: %s",
   "screen.unfading_dawn.hearth.charm.none": "No charm is worn",
   "screen.unfading_dawn.hearth.charm.hint": "Take a charm in your hand and right click",

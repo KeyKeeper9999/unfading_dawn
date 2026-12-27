@@ -1107,10 +1107,10 @@ final class WorldTest {
         Item link = Dushi.CHARMS.get(Charm.FETTER_LINK).get();
         Item claw = Dushi.CHARMS.get(Charm.SHATUN_CLAW).get();
         player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(link));
-        player.getMainHandItem().use(level, player, net.minecraft.world.InteractionHand.MAIN_HAND);
+        player.gameMode.useItem(player, level, player.getMainHandItem(), net.minecraft.world.InteractionHand.MAIN_HAND);
         boolean on = Charm.worn(player) == Charm.FETTER_LINK && player.getMainHandItem().isEmpty() && Gear.maxLoad(soul) == load + Charm.FETTER_LINK.amount;
         player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(claw));
-        player.getMainHandItem().use(level, player, net.minecraft.world.InteractionHand.MAIN_HAND);
+        player.gameMode.useItem(player, level, player.getMainHandItem(), net.minecraft.world.InteractionHand.MAIN_HAND);
         boolean swapped = Charm.worn(player) == Charm.SHATUN_CLAW && player.getMainHandItem().is(link) && Gear.maxLoad(soul) == load
                 && player.getMaxHealth() == health + 2.0F * Charm.SHATUN_CLAW.amount;
         boolean off = com.keykeeper.dushi.item.CharmItem.takeOff(player) && Charm.worn(player) == null && player.getMaxHealth() == health

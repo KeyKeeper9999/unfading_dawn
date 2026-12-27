@@ -214,6 +214,7 @@
   "tooltip.unfading_dawn.charm.bog_heart": "Когда осталось меньше трети здоровья, раны легче на %s%%",
   "tooltip.unfading_dawn.charm_use": "Оберег. Правая кнопка — надеть; носят один",
   "message.unfading_dawn.charm_on": "Надет оберег: %s",
+  "message.unfading_dawn.charm_returned": "Потерянный оберег вернулся к тебе: %s",
   "message.unfading_dawn.charm_off": "Оберег снят: %s",
   "screen.unfading_dawn.hearth.charm.none": "Оберег не надет",
   "screen.unfading_dawn.hearth.charm.hint": "Возьми оберег в руку и нажми правую кнопку",

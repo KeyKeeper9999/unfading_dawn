@@ -49,7 +49,9 @@ public class CharmItem extends Item {
             serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ARMOR_EQUIP_CHAIN.value(), SoundSource.PLAYERS, 0.8F, 1.3F);
             player.sendOverlayMessage(Component.translatable("message.unfading_dawn.charm_on", name));
         }
-        return InteractionResult.SUCCESS;
+        // The game puts back into the hand whatever is named here, and by itself it names the thing that was used, gone by now:
+        // unless told of the charm that came back into the hand, it would wipe it out.
+        return InteractionResult.SUCCESS.heldItemTransformedTo(player.getItemInHand(hand));
     }
 
     /** Puts {@code charm} in the place where the player's charm is worn (null takes it off) and makes what follows from it so. */

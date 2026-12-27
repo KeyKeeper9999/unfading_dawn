@@ -24,13 +24,15 @@ public final class PlayerOwn {
             Codec.INT.optionalFieldOf("hour", -1).forGetter(own -> own.hour),
             Codec.STRING.optionalFieldOf("owed", "").forGetter(own -> own.owed),
             Codec.STRING.listOf().optionalFieldOf("shards", List.of()).forGetter(own -> List.copyOf(own.shards)),
-            Codec.unboundedMap(Codec.STRING, ItemContainerContents.CODEC).optionalFieldOf("chests", Map.of()).forGetter(own -> Map.copyOf(own.chests)))
-            .apply(instance, (hour, owed, shards, chests) -> {
+            Codec.unboundedMap(Codec.STRING, ItemContainerContents.CODEC).optionalFieldOf("chests", Map.of()).forGetter(own -> Map.copyOf(own.chests)),
+            Codec.BOOL.optionalFieldOf("charms_returned", false).forGetter(own -> own.charmsReturned))
+            .apply(instance, (hour, owed, shards, chests, charmsReturned) -> {
                 PlayerOwn own = new PlayerOwn();
                 own.hour = hour;
                 own.owed = owed;
                 own.shards.addAll(shards);
                 own.chests.putAll(chests);
+                own.charmsReturned = charmsReturned;
                 return own;
             }));
 
@@ -45,6 +47,9 @@ public final class PlayerOwn {
     public final Set<String> shards = new HashSet<>();
     /** What is left for the player in the chests they have opened, by {@link #key}. */
     public final Map<String, ItemContainerContents> chests = new HashMap<>();
+
+    /** Whether the charms an older version of the mod lost have been given back ({@link OwnLoot#returnCharms}); done once. */
+    public boolean charmsReturned;
 
     public static PlayerOwn of(Player player) {
         return player.getData(Dushi.PLAYER_OWN);

@@ -139,6 +139,7 @@ for key, ru, en, ru_d, en_d in CHARMS:
     t(f'tooltip.{M}.charm.{key}', ru_d, en_d)
 t(f'tooltip.{M}.charm_use', 'Оберег. Правая кнопка — надеть; носят один', 'A charm. Right click to put it on; one is worn at a time')
 t(f'message.{M}.charm_on', 'Надет оберег: %s', 'Charm put on: %s')
+t(f'message.{M}.charm_returned', 'Потерянный оберег вернулся к тебе: %s', 'A lost charm has come back to you: %s')
 t(f'message.{M}.charm_off', 'Оберег снят: %s', 'Charm taken off: %s')
 t(f'screen.{M}.hearth.charm.none', 'Оберег не надет', 'No charm is worn')
 t(f'screen.{M}.hearth.charm.hint', 'Возьми оберег в руку и нажми правую кнопку', 'Take a charm in your hand and right click')
