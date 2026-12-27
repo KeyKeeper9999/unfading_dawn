@@ -43,7 +43,7 @@ jobs:
               cp "$log" "$log.gpu" || true
               echo "$log: video card failed, software" >> "$GITHUB_WORKSPACE/times.log"
             fi
-            (env "$@" LIBGL_ALWAYS_SOFTWARE=1 timeout 2700 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClient --no-daemon > "$log" 2>&1 || true)
+            (env "$@" ALSOFT_DRIVERS=null LIBGL_ALWAYS_SOFTWARE=1 timeout 2700 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClient --no-daemon > "$log" 2>&1 || true)
           }
           the_map() {
             # (a copy without build, .gradle and run: gradle's stored configuration holds the first tree's paths, and with it
