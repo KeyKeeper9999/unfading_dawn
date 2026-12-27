@@ -67,6 +67,10 @@ public class StoneEaterEntity extends SoulsMob {
     private int tailCooldown;
     private boolean lungeHit;
 
+    /** Only against several: it goes round on the spot, tail and all. */
+    public static final int THRASH = 6;
+    private static final Round THRASH_ROUND = new Round(TAIL, 13, TAIL_DURATION, 24, 36, -360.0F);
+
     public StoneEaterEntity(EntityType<? extends StoneEaterEntity> type, Level level) {
         super(type, level);
         this.xpReward = 200;
@@ -132,6 +136,28 @@ public class StoneEaterEntity extends SoulsMob {
     @Override
     public double stopDistance() {
         return 2.2;
+    }
+
+    @Override
+    protected Round round(int id) {
+        return id == THRASH ? THRASH_ROUND : null;
+    }
+
+    @Override
+    protected int crowdMove(LivingEntity target, double distance, int near) {
+        return near >= 2 ? THRASH : 0;
+    }
+
+    @Override
+    protected void roundTick(ServerLevel level, int id, int time) {
+        float damage = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        this.swingRound(level, THRASH_ROUND, time, 6.0, damage * 0.9F, 1.8, "entity.overseer.swing", 0.7F);
+        if (time == 4) {
+            this.playSound(Dushi.sound("entity.stone_eater.ambient"), 2.5F, 1.2F);
+        }
+        if (time == THRASH_ROUND.strikes()) {
+            this.rubble(level, this.position(), 60, 3.0);
+        }
     }
 
     @Override
@@ -224,11 +250,11 @@ public class StoneEaterEntity extends SoulsMob {
                 if (time == ROAR_SOUND) {
                     this.playSound(Dushi.sound("entity.stone_eater.roar"), 4.0F, 1.0F);
                     this.hitArc(level, 3.2, 180.0, damage * 0.3F, 1.6);
-                    LivingEntity target = this.getTarget();
-                    Vec3 centre = target != null ? target.position() : this.position();
                     int rocks = this.phase() >= 2 ? 13 : 8;
                     for (int i = 0; i < rocks; i++) {
                         double angle = this.random.nextDouble() * Math.PI * 2.0;
+                        LivingEntity target = this.quarry(i);
+                        Vec3 centre = target != null ? target.position() : this.position();
                         double far = i < 3 ? this.random.nextDouble() * 1.4 : 2.5 + this.random.nextDouble() * 8.0;
                         this.strikeLater(new Vec3(centre.x + Math.cos(angle) * far, this.getY(), centre.z + Math.sin(angle) * far),
                                 24 + i * 5 + this.random.nextInt(6), 1.9, damage * 1.1F, true);

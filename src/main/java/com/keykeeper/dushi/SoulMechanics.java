@@ -144,16 +144,22 @@ public final class SoulMechanics {
         }
     }
 
+    /** What a death costs: the souls carried, left at {@code place}. */
+    static void leaveSouls(ServerLevel level, ServerPlayer player, net.minecraft.world.phys.Vec3 place) {
+        PlayerSoul soul = PlayerSoul.of(player);
+        soul.stainGeneration++;
+        soul.lostSouls = soul.souls;
+        if (soul.souls > 0) {
+            SoulStainEntity.drop(level, player, place, soul.souls, soul.stainGeneration);
+            soul.souls = 0;
+        }
+    }
+
     /** The souls carried stay where the player fell; an older stain of theirs, if any, is lost for good. */
     public static void onPlayerDeath(ServerLevel level, ServerPlayer player) {
         PlayerSoul soul = PlayerSoul.of(player);
         Coop.forget(player, soul);
-        soul.stainGeneration++;
-        soul.lostSouls = soul.souls;
-        if (soul.souls > 0) {
-            SoulStainEntity.drop(level, player, deathPlace(player), soul.souls, soul.stainGeneration);
-            soul.souls = 0;
-        }
+        leaveSouls(level, player, deathPlace(player));
         soul.rollTicks = 0;
         player.setForcedPose(null);
         player.syncData(Dushi.PLAYER_SOUL);

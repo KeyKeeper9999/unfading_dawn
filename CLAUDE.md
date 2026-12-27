@@ -203,6 +203,12 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
   raised shield, which it knocks down), `hitAround`, `shove`, and `strikeLater` - a blow that lands on a place on the
   ground after a delay, the place marked until then (dust sifting down for a falling rock, chips for a crack running
   along the floor). The dead do not turn on each other: `setTarget` ignores another `SoulsMob`.
+- A lord against several (`SoulsMob`, "several at once"; nothing of it runs against one player): after each move it weighs whom to turn to
+  (`pull`: near, hurting it, long left alone) and never in the middle of one. `quarry(i)` is whom the `i`th spear, rock or helper is
+  meant for, `others()` everybody but the target: a new move that aims should ask these, not `getTarget()` alone. `crowdMove` is asked before
+  `chooseAttack` every six seconds or so and returns a move that reaches all round. A move made only against several is a `Round`: the pose of an
+  existing move, turned round on the spot by the renderer (`shownAttack`, `shownTime`, `shownTurn`), ticked in `roundTick`. `CoopTest.lords` fights every
+  lord with two stand-ins and with one.
 - `block/ShallowsBlock` (`shallows`; `sea_shallows` is the same thing in the sea's grey, for the Wharf's sands) - a
   hand's depth of water over a floor, which is a floor: no fluid in it, so nobody is slowed and the roll works. `block/SludgeBlock` (`sludge`) lies some seconds where a clot burst, slows
   whoever is not of the dead (`makeStuckInBlock`: the roll too), and leaves the shallows again if it lay in them.

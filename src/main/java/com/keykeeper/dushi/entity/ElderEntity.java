@@ -99,6 +99,10 @@ public class ElderEntity extends SoulsMob {
     private int dreamCooldown = 120;
     private boolean left;
 
+    /** Only against several: the great candle shaken over his head, and wax comes down round him in rings and on everybody. */
+    public static final int WAX_RING = 9;
+    private static final Round WAX_RING_ROUND = new Round(WAX_RAIN, RAIN_FROM, RAIN_DURATION, RAIN_FROM, RAIN_FROM, 0.0F);
+
     public ElderEntity(EntityType<? extends ElderEntity> type, Level level) {
         super(type, level);
         this.xpReward = 320;
@@ -202,6 +206,47 @@ public class ElderEntity extends SoulsMob {
     }
 
     @Override
+    protected Round round(int id) {
+        return id == WAX_RING ? WAX_RING_ROUND : null;
+    }
+
+    @Override
+    protected int crowdMove(LivingEntity target, double distance, int near) {
+        if (near < 2) {
+            return 0;
+        }
+        if (this.asleep()) {
+            this.dreamCooldown = Math.max(this.dreamCooldown, 200);
+            return DREAM;
+        }
+        return WAX_RING;
+    }
+
+    @Override
+    protected void roundTick(ServerLevel level, int id, int time) {
+        float damage = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        if (time == 4) {
+            this.playSound(Dushi.sound("entity.elder.ambient"), 2.5F, 0.8F);
+        }
+        if (time == RAIN_FROM) {
+            for (int ring = 0; ring < 3; ring++) {
+                double far = 2.2 + ring * 2.9;
+                int places = 5 + ring * 5;
+                for (int i = 0; i < places; i++) {
+                    double angle = (i + ring * 0.5) * Math.PI * 2.0 / places;
+                    this.strikeLater(this.position().add(Math.cos(angle) * far, 0.0, Math.sin(angle) * far), RAIN_WARNING + ring * 12, 1.6, damage * 0.7F, true);
+                }
+            }
+        }
+        if (time == RAIN_FROM + 24) {
+            for (int i = 0; i <= this.others().size(); i++) {
+                Vec3 at = this.quarry(i) != null ? this.quarry(i).position() : this.position();
+                this.strikeLater(at, RAIN_WARNING, 1.7, damage * 0.7F, true);
+            }
+        }
+    }
+
+    @Override
     public int chooseAttack(LivingEntity target, double distance) {
         if (this.asleep()) {
             if (distance > 5.0 && distance < 14.0 && this.lungeCooldown <= 0 && this.hasLineOfSight(target)) {
@@ -293,6 +338,7 @@ public class ElderEntity extends SoulsMob {
                 if (target != null && time >= RAIN_FROM && time <= RAIN_UNTIL && (time - RAIN_FROM) % RAIN_EVERY == 0) {
                     // where they stand - and, every other drop, where they are making for; and one more, somewhere near
                     int n = (time - RAIN_FROM) / RAIN_EVERY;
+                    target = this.quarry(n / 2);
                     Vec3 going = target.getKnownMovement().multiply(1.0, 0.0, 1.0);
                     Vec3 at = target.position().add(n % 2 == 1 ? going.scale(RAIN_WARNING * 0.8) : Vec3.ZERO);
                     this.strikeLater(new Vec3(at.x, target.getY(), at.z), RAIN_WARNING, 1.7, damage * 0.7F, true);
@@ -310,7 +356,7 @@ public class ElderEntity extends SoulsMob {
                         if (called++ >= CALLED) {
                             break;
                         }
-                        wakeful.rouse(target);
+                        wakeful.rouse(this.quarry(called - 1));
                         level.sendParticles(ParticleTypes.SMALL_FLAME, wakeful.getX(), wakeful.getY() + 2.2, wakeful.getZ(), 8, 0.2, 0.2, 0.2, 0.02);
                     }
                 }

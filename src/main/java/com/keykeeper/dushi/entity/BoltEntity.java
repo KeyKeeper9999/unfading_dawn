@@ -262,6 +262,16 @@ public class BoltEntity extends SoulsMob {
     }
 
     @Override
+    protected int crowdMove(LivingEntity target, double distance, int near) {
+        if (this.down() && near >= 2) {
+            this.sweepCooldown = 150;
+            return SWEEP;
+        }
+        return 0;
+    }
+
+
+    @Override
     public int chooseAttack(LivingEntity target, double distance) {
         if (!this.down()) {
             if (this.tollCooldown <= 0) {
@@ -418,6 +428,9 @@ public class BoltEntity extends SoulsMob {
         Vec3 aim = target != null ? target.position() : this.position().add(this.facing().scale(6.0));
         Vec3 lead = target != null ? target.getKnownMovement().multiply(1.0, 0.0, 1.0).scale(10.0) : Vec3.ZERO;
         this.weight(level, ground(level, aim.x + lead.x, aim.y, aim.z + lead.z), 30, damage);
+        for (Player other : this.others()) {
+            this.weight(level, ground(level, other.getX(), other.getY(), other.getZ()), 34, damage);
+        }
         int more = this.getHealth() < this.getMaxHealth() * 0.75F ? 4 : 2;
         for (int i = 0; i < more; i++) {
             double a = this.random.nextDouble() * Math.PI * 2.0;

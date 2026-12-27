@@ -27,8 +27,9 @@ public class GravediggerRenderer extends MobRenderer<GravediggerEntity, BossRend
     @Override
     public void extractRenderState(GravediggerEntity entity, BossRenderState state, float partialTicks) {
         super.extractRenderState(entity, state, partialTicks);
-        state.attackId = entity.attackId();
-        state.attackTime = entity.attackTime + partialTicks;
+        state.attackId = entity.shownAttack();
+        state.attackTime = entity.shownTime(partialTicks);
+        state.bodyRot += entity.shownTurn(partialTicks);
         state.phase = entity.phase();
         state.onGround = entity.onGround();
     }

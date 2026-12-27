@@ -154,6 +154,7 @@ public class HearthBlock extends Block {
         soul.hearthHour = SoulMechanics.hourNow(player);
         SoulMechanics.refill(player);
         MobMarkBlockEntity.resetAround(level, pos, MobMarkBlockEntity.RESET_RADIUS, player);
+        com.keykeeper.dushi.Coop.fightLeft(player);
         // The player comes back to where they sat, not into the fire.
         player.setRespawnPosition(new ServerPlayer.RespawnConfig(
                 LevelData.RespawnData.of(level.dimension(), player.blockPosition(), player.getYRot(), 0.0F), true), false);

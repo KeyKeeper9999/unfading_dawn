@@ -55,6 +55,9 @@ public final class Coop {
     private static final float LIFTED_HEALTH = 0.4F;
     private static final int GRACE = 40;
     private static final double LIFT_REACH = 2.5;
+    /** What is taken off the pace of one who lies: they crawl (which the game itself makes slow), about half a block in a second. */
+    private static final double CRAWL = -0.65;
+    private static final double STILL = -1.0;
     /** For how long the jump key is held by one who does not want to wait. */
     private static final int GIVE_UP_TICKS = 40;
     /** How far a partner may be for a fallen one to lie and wait, and how far a lord's fight reaches. */
@@ -201,7 +204,7 @@ public final class Coop {
         player.resetFallDistance();
         player.setForcedPose(Pose.SWIMMING);
         player.setGlowingTag(true);
-        hold(player, true);
+        hold(player, CRAWL);
         ServerLevel level = player.level();
         for (SoulsMob mob : level.getEntitiesOfClass(SoulsMob.class, player.getBoundingBox().inflate(RANGE), mob -> mob.getTarget() == player)) {
             mob.setLastHurtByMob(null);
@@ -214,16 +217,23 @@ public final class Coop {
         player.syncData(Dushi.PLAYER_SOUL);
     }
 
-    /** Takes the legs of a player, or gives them back. */
-    private static void hold(ServerPlayer player, boolean held) {
-        for (var attribute : List.of(Attributes.MOVEMENT_SPEED, Attributes.JUMP_STRENGTH)) {
-            AttributeInstance value = player.getAttribute(attribute);
-            if (value != null) {
-                value.removeModifier(HELD);
-                if (held) {
-                    value.addTransientModifier(new AttributeModifier(HELD, -1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-                }
-            }
+    /** Takes the legs of a player, wholly or in part, or gives them back (0); whoever's are taken does not jump at all. */
+    private static void hold(ServerPlayer player, double pace) {
+        hold(player.getAttribute(Attributes.MOVEMENT_SPEED), pace);
+        hold(player.getAttribute(Attributes.JUMP_STRENGTH), pace == 0.0 ? 0.0 : STILL);
+    }
+
+    private static void hold(AttributeInstance value, double amount) {
+        if (value == null) {
+            return;
+        }
+        AttributeModifier now = value.getModifier(HELD);
+        if ((now == null ? 0.0 : now.amount()) == amount) {
+            return;
+        }
+        value.removeModifier(HELD);
+        if (amount != 0.0) {
+            value.addTransientModifier(new AttributeModifier(HELD, amount, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         }
     }
 
@@ -231,11 +241,11 @@ public final class Coop {
         ServerPlayer before = soul.coop.helper;
         if (before != helper && before != null) {
             PlayerSoul.of(before).helping = 0;
-            hold(before, spared(before));
+            hold(before, spared(before) ? CRAWL : 0.0);
             before.syncData(Dushi.PLAYER_SOUL);
         }
         if (before != helper && helper != null) {
-            hold(helper, true);
+            hold(helper, STILL);
             helper.stopUsingItem();
         }
         soul.coop.helper = helper;
@@ -250,7 +260,7 @@ public final class Coop {
         PlayerOwn.of(player).owed = "";
         player.setForcedPose(null);
         player.setGlowingTag(false);
-        hold(player, false);
+        hold(player, 0.0);
     }
 
     /** A death that nothing puts off: whoever lay lies no more. */
@@ -311,6 +321,7 @@ public final class Coop {
     private static void tickDown(ServerPlayer player, PlayerSoul soul) {
         ServerPlayer helper = helper(player, soul);
         helpedBy(soul, helper);
+        hold(player, helper != null ? STILL : CRAWL);
         if (helper != null) {
             soul.lift++;
             PlayerSoul.of(helper).helping = soul.lift;
@@ -463,6 +474,36 @@ public final class Coop {
             } else if (soul.down > 0 && player.level() == level && player.distanceToSqr(lord) <= RANGE * RANGE) {
                 rise(player, soul, LIFTED_HEALTH);
             }
+        }
+    }
+
+    /**
+     * The last who stood has left a lord's fight and sat down at a hearth: the fight is lost. Whoever fell in it stands up
+     * beside them, whole, with their souls left where they fell, and the lord is whole again, however far from the hearth it
+     * is. A fight that another player still carries on is let be.
+     */
+    public static void fightLeft(ServerPlayer resting) {
+        for (ServerPlayer player : party(resting.level().getServer())) {
+            PlayerSoul soul = PlayerSoul.of(player);
+            if (player == resting || !soul.fallen || soul.coop.avenged) {
+                continue;
+            }
+            ServerLevel level = player.level();
+            if (level.getEntity(soul.coop.lord) instanceof SoulsMob lord && com.keykeeper.dushi.block.MobMarkBlockEntity.busy(lord, resting)) {
+                continue;
+            }
+            Vec3 place = soul.coop.place != null ? soul.coop.place : player.position();
+            if (level != resting.level() || resting.distanceToSqr(place) > RANGE * RANGE / 4.0) {
+                com.keykeeper.dushi.block.MobMarkBlockEntity.resetAround(level, BlockPos.containing(place),
+                        com.keykeeper.dushi.block.MobMarkBlockEntity.RESET_RADIUS, resting);
+            }
+            stopWatching(player, soul);
+            SoulMechanics.leaveSouls(level, player, place);
+            player.teleportTo(resting.level(), resting.getX(), resting.getY(), resting.getZ(), java.util.Set.of(), resting.getYRot(), 0.0F, true);
+            player.removeAllEffects();
+            SoulMechanics.refill(player);
+            SoulMechanics.hour(player, SoulMechanics.hourNow(resting));
+            rise(player, soul, 1.0F);
         }
     }
 

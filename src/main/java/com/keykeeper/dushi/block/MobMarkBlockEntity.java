@@ -123,7 +123,7 @@ public class MobMarkBlockEntity extends BlockEntity {
     }
 
     /** Whether a lord (or what it called) is fighting somebody other than the one who rests: a rest does not take the fight from them. */
-    private static boolean busy(SoulsMob mob, ServerPlayer resting) {
+    public static boolean busy(SoulsMob mob, ServerPlayer resting) {
         return resting != null && mob.getTarget() instanceof ServerPlayer other && other != resting && com.keykeeper.dushi.Coop.stands(other);
     }
 

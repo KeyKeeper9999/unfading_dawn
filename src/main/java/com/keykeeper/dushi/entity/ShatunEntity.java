@@ -75,6 +75,7 @@ public class ShatunEntity extends SoulsMob {
     private int rearCooldown = 60;
     private int maulCooldown = 60;
     private boolean chargeHit;
+    private boolean scattering;
 
     public ShatunEntity(EntityType<? extends ShatunEntity> type, Level level) {
         super(type, level);
@@ -153,8 +154,19 @@ public class ShatunEntity extends SoulsMob {
     }
 
     @Override
+    protected int crowdMove(LivingEntity target, double distance, int near) {
+        // it roars those round it off, and goes for the one who was thrown furthest
+        if (near >= 2) {
+            this.scattering = true;
+            return ROAR;
+        }
+        return 0;
+    }
+
+
+    @Override
     public int chooseAttack(LivingEntity target, double distance) {
-        if (distance > 7.0 && distance < 22.0 && this.chargeCooldown <= 0 && this.hasLineOfSight(target)) {
+        if (distance > (this.scattering ? 3.5 : 7.0) && distance < 22.0 && this.chargeCooldown <= 0 && this.hasLineOfSight(target)) {
             this.chargeCooldown = (this.phase() >= 2 ? 180 : 260) + this.random.nextInt(100);
             return CHARGE;
         }
@@ -185,6 +197,17 @@ public class ShatunEntity extends SoulsMob {
     public void startAttack(int id) {
         super.startAttack(id);
         this.chargeHit = false;
+        this.scattering &= id == ROAR;
+    }
+
+    @Override
+    protected void endAttack() {
+        super.endAttack();
+        if (this.scattering) {
+            this.turnTo(this.furthest());
+            this.attackCooldown = 2;
+            this.chargeCooldown = 0;
+        }
     }
 
     @Override
@@ -284,6 +307,9 @@ public class ShatunEntity extends SoulsMob {
                         double far = away.length();
                         if (far < 7.5) {
                             away = far < 1.0E-3 ? this.facing() : away.scale(1.0 / far);
+                            if (this.scattering) {
+                                victim.hurtServer(level, this.damageSources().mobAttack(this), damage * 0.4F);
+                            }
                             shove(victim, new Vec3(away.x * 0.9, 0.36, away.z * 0.9));
                         }
                     }

@@ -195,6 +195,16 @@ public class CapsizedEntity extends SoulsMob {
     }
 
     @Override
+    protected int crowdMove(LivingEntity target, double distance, int near) {
+        if (near >= 2) {
+            this.spinCooldown = 200;
+            return SPIN;
+        }
+        return 0;
+    }
+
+
+    @Override
     public int chooseAttack(LivingEntity target, double distance) {
         if (this.phase() >= 3) {
             if (this.broodCooldown <= 0 && this.level() instanceof ServerLevel level && this.brood(level).isEmpty()) {
@@ -379,7 +389,7 @@ public class CapsizedEntity extends SoulsMob {
             crab.setYRot(this.random.nextFloat() * 360.0F);
             crab.called();
             level.addFreshEntity(crab);
-            crab.emerge(target);
+            crab.emerge(this.quarry(called));
             called++;
         }
     }

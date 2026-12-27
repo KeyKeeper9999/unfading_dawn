@@ -170,6 +170,26 @@ public class WeepingMotherEntity extends SoulsMob {
     }
 
     @Override
+    protected int crowdMove(LivingEntity target, double distance, int near) {
+        if (near >= 2) {
+            this.whirlCooldown = 180;
+            return WHIRL;
+        }
+        return 0;
+    }
+
+    /** They are round her when her arms can come at them. */
+    @Override
+    protected double besetRange() {
+        return WHIRL_REACH - this.getBbWidth() * 0.5;
+    }
+
+    @Override
+    protected boolean withinReach(Player player) {
+        return this.distanceTo(player) < HEARS;
+    }
+
+    @Override
     public int chooseAttack(LivingEntity target, double distance) {
         double far = distance + (this.getBbWidth() + target.getBbWidth()) * 0.5;
         if (far > HEARS) {
@@ -308,6 +328,9 @@ public class WeepingMotherEntity extends SoulsMob {
                 int count = this.phase() >= 2 ? 5 : 3;
                 for (int i = 0; i < count && target != null; i++) {
                     if (time == ROOTS_FIRST + i * ROOTS_EVERY) {
+                        for (Player other : this.others()) {
+                            this.root(level, other.position(), ROOT_WARNING + 4);
+                        }
                         // under where they stand - and, every other one, under where they are making for
                         Vec3 going = target.getKnownMovement().multiply(1.0, 0.0, 1.0);
                         Vec3 at = target.position().add(i % 2 == 1 ? going.scale(ROOT_WARNING * 0.8) : Vec3.ZERO);
@@ -373,7 +396,7 @@ public class WeepingMotherEntity extends SoulsMob {
             double angle = this.random.nextDouble() * Math.PI * 2.0;
             light.setPos(this.getX() + Math.cos(angle) * 9.0, this.getY() + 2.4, this.getZ() + Math.sin(angle) * 9.0);
             light.called();
-            light.setTarget(this.getTarget());
+            light.setTarget(this.quarry(i));
             level.addFreshEntity(light);
             level.sendParticles(ParticleTypes.GLOW, light.getX(), light.getY() + 0.4, light.getZ(), 16, 0.3, 0.3, 0.3, 0.05);
             this.lights.add(light);
