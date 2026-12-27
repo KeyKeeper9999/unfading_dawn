@@ -55,6 +55,14 @@ final class CoopTest {
             public boolean isInvulnerableTo(ServerLevel world, DamageSource source) {
                 return false;
             }
+
+            /** (The game moves a player through their connection, and this one's is borrowed: it would move somebody else.) */
+            @Override
+            public boolean teleportTo(ServerLevel world, double x, double y, double z, java.util.Set<net.minecraft.world.entity.Relative> relatives,
+                    float yaw, float pitch, boolean resetCamera) {
+                setPos(x, y, z);
+                return true;
+            }
         };
         player.connection = new FakePlayer(level, new GameProfile(UUID.randomUUID(), name)).connection;
         player.setPos(at);
@@ -347,7 +355,9 @@ final class CoopTest {
         second.setPos(Vec3.atBottomCenterOf(hearth.south()));
         level.getBlockState(hearth).useWithoutItem(level, second, click);
         check("the last one rests: the fallen stands up by the hearth", watched && !one.fallen && Coop.stands(first) && !first.isSpectator()
-                && first.getHealth() == first.getMaxHealth() && first.distanceTo(second) < 2.0F && PlayerOwn.of(first).owed.isEmpty());
+                && PlayerOwn.of(first).owed.isEmpty());
+        check("whole, health " + first.getHealth() + " of " + first.getMaxHealth(), first.getHealth() == first.getMaxHealth());
+        check("beside who rested", first.distanceTo(second) < 2.0F);
         check("its souls are where it fell, and the lord is whole", one.souls == 0 && one.lostSouls == 70 && lord.getTarget() == null
                 && lord.getHealth() == lord.getMaxHealth());
         tick(first, 60);
