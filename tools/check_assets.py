@@ -118,7 +118,7 @@ for name, entry in sounds.items():
         ref = s if isinstance(s, str) else s['name']
         need(f'{A}/sounds/{ref.split(":")[1]}.ogg', f'sound {name}')
     for l, d in lang.items():
-        if entry['subtitle'] not in d:
+        if 'subtitle' in entry and entry['subtitle'] not in d:
             problems.append(f'{l}: no subtitle for {name}')
 for k in set(lang['ru_ru']) ^ set(lang['en_us']):
     problems.append(f'text {k} is not in both languages')

@@ -8,8 +8,9 @@ anything a player can see. `tools/rename_mod.py OLD NEW` is how the id was chang
 The owner writes in Russian; texts exist in Russian and English.
 
 The mod is a souls-like "in the spirit of", with its own world, names and designs: it does not copy the characters, bosses,
-items or names of any existing game. Voices, magic, drones and music are synthesised; iron, swings, wood, water and great bells
-stand on field recordings under CC0 (the owner asked for it: synthesised ones came out poor). Keep it that way when adding content.
+items or names of any existing game. Voices, magic and drones are synthesised; iron, swings, wood, water and great bells
+stand on field recordings under CC0 (the owner asked for it: synthesised ones came out poor); the music is composed here and played on a free
+sampled orchestra (the owner chose it over synthesis). Keep it that way when adding content.
 
 The story the map tells, the traders and items agreed for the next round, and the places thought of after that are in
 `docs/story.md` (in Russian). Read it before adding content or writing any text of the game, and keep it up to date.
@@ -164,6 +165,11 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
 - `PlayerOwn` (attachment, saved, server only) and `OwnLoot` - what is each player's own: the hour they see, their share of every chest of the
   mod (the chest's loot table is never unpacked), the shard heaps they have taken (the block stays; the taker is sent `taken=true`), and
   what the dead leave (`OwnDropEntity`, seen by its heir only).
+- `Score` - the music each player ought to hear, decided on the server for every player apart (the fights near them, whether they lie, a crowd of
+  the dead, a hearth, the place by its coordinates and biome: `Score.place`) and sent when it changes (`Net.Music`); `client/ScoreClient` plays it and
+  sees to how one piece gives way to another, keeps the game's own music silent meanwhile, and gives the menu its theme. A new lord needs
+  `boss_<its id>` and `boss_<its id>_2` in `gen_music.py` and among the sounds of `Dushi` (without them it is heard as `hideout`); a new place needs its
+  piece, a line in `Score.place` and its name in `ScoreClient.PLACES`.
 - `Gear` - what the rules know about any piece of gear, the game's own included: stamina cost, scaling and backstab of
   a weapon (by item tag for vanilla ones), stability of a shield, weight of everything worn or held, and the burden that
   follows from the weight (it decides the roll). `ArmorSet` - the mod's ten suits (the last the coat of those who wound the clock) and the gift of each (the prisoner's,
@@ -250,6 +256,10 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
     `recorded.take(k)` gives a second version of a sound; what is heard at every blow has two to five. `levels.json` holds how loud
     each sound was when the game's volumes were set. `SOUNDS_RECORDED=1` writes only these sounds, `SOUNDS_NEW=1` only missing ones.
     `cut_recordings.py LIBRARY` cuts the clips anew from the library of the sound-effects skill (needed only to add a clip);
+  - `gen_music.py` (the scores, 48 pieces) and `musickit.py` (what plays them): not run by `build_assets.sh`. It needs
+    `apt install libfluidsynth3 musescore-general-soundfont-lossless` (the font is MIT, parts CC0) and three minutes for everything;
+    `PYTHONPATH=tools python3 tools/gen_music.py 'boss_bolt*' hearth` makes only the named. How loud each instrument is in a piece is the number
+    `db` in its score; a melody whose bar does not add up is refused. Nobody but the owner can hear it: he listens on a page;
   - `gen_armor.py` - worn textures (64x32, the game's armour layout), icons and equipment definitions of the suits;
   - `gen_structures.py` - the buildings, block by block, with top-down and isometric previews; bars, fences and walls
     are written already joined to their neighbours, because nothing joins them during world generation;

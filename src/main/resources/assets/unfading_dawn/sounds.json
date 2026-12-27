@@ -2116,11 +2116,386 @@
       "unfading_dawn:player/weapon_swing_heavy5"
     ]
   },
-  "music.boss": {
-    "subtitle": "subtitles.unfading_dawn.music.boss",
+  "music.borough": {
     "sounds": [
       {
-        "name": "unfading_dawn:music/boss",
+        "name": "unfading_dawn:music/borough",
+        "stream": true
+      }
+    ]
+  },
+  "music.stockade": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/stockade",
+        "stream": true
+      }
+    ]
+  },
+  "music.quarry": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/quarry",
+        "stream": true
+      }
+    ]
+  },
+  "music.mire": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/mire",
+        "stream": true
+      }
+    ]
+  },
+  "music.firwood": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/firwood",
+        "stream": true
+      }
+    ]
+  },
+  "music.wharf": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/wharf",
+        "stream": true
+      }
+    ]
+  },
+  "music.stubble": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/stubble",
+        "stream": true
+      }
+    ]
+  },
+  "music.under_sky": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/under_sky",
+        "stream": true
+      }
+    ]
+  },
+  "music.clock": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/clock",
+        "stream": true
+      }
+    ]
+  },
+  "music.title": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/title",
+        "stream": true
+      }
+    ]
+  },
+  "music.hearth": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/hearth",
+        "stream": true
+      }
+    ]
+  },
+  "music.danger": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/danger",
+        "stream": true
+      }
+    ]
+  },
+  "music.fallen": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/fallen",
+        "stream": true
+      }
+    ]
+  },
+  "music.victory": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/victory",
+        "stream": true
+      }
+    ]
+  },
+  "music.end_bell": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/end_bell",
+        "stream": true
+      }
+    ]
+  },
+  "music.end_seat": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/end_seat",
+        "stream": true
+      }
+    ]
+  },
+  "music.after": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/after",
+        "stream": true
+      }
+    ]
+  },
+  "music.hideout": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/hideout",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_gravedigger": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_gravedigger",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_gravedigger_2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_gravedigger_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_overseer": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_overseer",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_overseer_2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_overseer_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_chaplain": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_chaplain",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_chaplain_2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_chaplain_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_taskmaster": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_taskmaster",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_taskmaster_2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_taskmaster_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_stone_eater": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_stone_eater",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_stone_eater_2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_stone_eater_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_wallower": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_wallower",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_wallower_2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_wallower_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_weeping_mother": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_weeping_mother",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_weeping_mother_2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_weeping_mother_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_shatun": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_shatun",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_shatun_2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_shatun_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_elder": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_elder",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_elder_2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_elder_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_helmsman": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_helmsman",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_helmsman_2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_helmsman_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_capsized": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_capsized",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_capsized_2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_capsized_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_scorched_warden": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_scorched_warden",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_scorched_warden_2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_scorched_warden_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_hollow_miller": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_hollow_miller",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_hollow_miller_2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_hollow_miller_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_bolt": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_bolt",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_bolt_2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_bolt_2",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_coming": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_coming",
+        "stream": true
+      }
+    ]
+  },
+  "music.boss_coming_2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:music/boss_coming_2",
         "stream": true
       }
     ]

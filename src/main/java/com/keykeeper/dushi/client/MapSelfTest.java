@@ -421,7 +421,7 @@ public final class MapSelfTest {
                         mobs++;
                     }
                 }
-                say(LIST.get(next).name + ": " + mobs + " of the dead within 48 blocks");
+                say(LIST.get(next).name + ": " + mobs + " of the dead within 48 blocks; the music is " + ScoreClient.now());
                 if (LIST.get(next).name.startsWith("clock_")) {
                     Entity eye = minecraft.getCameraEntity();
                     say(LIST.get(next).name + ": camera " + eye.getClass().getSimpleName() + String.format(" at %.1f %.1f %.1f, yaw %.0f pitch %.0f; ", eye.getX(), eye.getEyeY(), eye.getZ(), eye.getYRot(), eye.getXRot())

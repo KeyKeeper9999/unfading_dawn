@@ -14,11 +14,8 @@ import com.keykeeper.dushi.block.MobMarkBlockEntity;
 import net.minecraft.core.BlockPos;
 
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
-import net.minecraft.network.protocol.game.ClientboundSoundPacket;
-import net.minecraft.network.protocol.game.ClientboundStopSoundPacket;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -66,13 +63,10 @@ public abstract class SoulsMob extends Monster {
     private int blockedHits;
     private int blockedHitsAge;
     private int guardDownTicks;
-    /** Length of the boss track in ticks (see tools/gen_sounds.py). */
-    private static final int MUSIC_LENGTH = 960;
     /** How far from its mark a mob of the stockade strays before it turns back. */
     private static final double HOME_RANGE = 14.0;
     private static final double BAR_NEAR = 12.0;
     private static final double BAR_RANGE = 40.0;
-    private int musicTicks;
 
     /** How much stronger the dead of a harder place are: health, the blows they deal, the souls they leave. */
     public static final float[] TIER_HEALTH = {1.0F, 1.35F, 1.45F, 2.0F};
@@ -598,9 +592,14 @@ public abstract class SoulsMob extends Monster {
         if (this.tickCount % 60 == 0) {
             this.homeTick();
         }
+        if (!this.isBoss() && this.tickCount % 10 == 0 && this.getTarget() instanceof ServerPlayer prey && prey.distanceToSqr(this) < 24.0 * 24.0) {
+            com.keykeeper.dushi.Score.hunted(prey, this);
+        }
         if (this.isBoss()) {
             this.bossBar().setProgress(this.getHealth() / this.getMaxHealth());
-            this.musicTick(level, this.getTarget() != null && this.isAlive());
+            if (this.tickCount % 10 == 0 && this.fighting()) {
+                com.keykeeper.dushi.Score.fight(level, this);
+            }
             // A boss left alone recovers, so a failed attempt starts from the beginning.
             if (this.getTarget() == null) {
                 if (++this.idleTicks > 200 && this.getHealth() < this.getMaxHealth()) {
@@ -651,9 +650,6 @@ public abstract class SoulsMob extends Monster {
         this.clearFire();
         this.removeAllEffects();
         this.onReset();
-        if (this.isBoss() && this.level() instanceof ServerLevel level) {
-            this.stopMusic(level);
-        }
     }
 
     /** A boss has fully recovered after losing its target. */
@@ -854,31 +850,6 @@ public abstract class SoulsMob extends Monster {
         }
     }
 
-    /** Boss music: starts the track for everyone near, and again every time it has played through. */
-    protected void musicTick(ServerLevel level, boolean fighting) {
-        if (fighting) {
-            if (this.musicTicks-- <= 0) {
-                this.musicTicks = MUSIC_LENGTH;
-                for (ServerPlayer player : level.players()) {
-                    if (player.distanceToSqr(this) < 64.0 * 64.0) {
-                        player.connection.send(new ClientboundStopSoundPacket(null, SoundSource.MUSIC));
-                        player.connection.send(new ClientboundSoundPacket(Holder.direct(Dushi.sound("music.boss")), SoundSource.MUSIC,
-                                player.getX(), player.getY(), player.getZ(), 1.0F, 1.0F, this.random.nextLong()));
-                    }
-                }
-            }
-        } else if (this.musicTicks > 0) {
-            this.stopMusic(level);
-        }
-    }
-
-    protected void stopMusic(ServerLevel level) {
-        this.musicTicks = 0;
-        for (ServerPlayer player : level.players()) {
-            player.connection.send(new ClientboundStopSoundPacket(Dushi.id("music.boss"), SoundSource.MUSIC));
-        }
-    }
-
     // ------------------------------------------------------------------ what is left behind
 
     /** Throws once more for what the mob leaves, and gives it back instead of dropping it: another player's share of it. */
@@ -1024,14 +995,6 @@ public abstract class SoulsMob extends Monster {
         super.stopSeenByPlayer(player);
         if (this.isBoss()) {
             this.bossBar().removePlayer(player);
-        }
-    }
-
-    @Override
-    public void die(DamageSource source) {
-        super.die(source);
-        if (this.isBoss() && this.level() instanceof ServerLevel level) {
-            this.stopMusic(level);
         }
     }
 

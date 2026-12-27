@@ -209,6 +209,7 @@ public final class Cinema {
             minecraft.options.renderDistance().set(WANTED_DISTANCE);
         }
         scene = s;
+        ScoreClient.ending(s.ending == ClockState.BELL ? "end_bell" : "end_seat");
         minecraft.gui.setScreen(new CutsceneScreen());
     }
 

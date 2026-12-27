@@ -355,6 +355,17 @@ public final class Net {
         }
     }
 
+    /** Server to client: what the player hears from now on, a track of {@link Score} ({@code Score.NONE} for the game's own music). */
+    public record Music(String track) implements CustomPacketPayload {
+        public static final Type<Music> TYPE = new Type<>(Dushi.id("music"));
+        public static final StreamCodec<ByteBuf, Music> CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, Music::track, Music::new);
+
+        @Override
+        public Type<Music> type() {
+            return TYPE;
+        }
+    }
+
     /** Server to client: the player fell and now watches a partner from behind ({@code on}), or no longer does. */
     public record Watch(boolean on) implements CustomPacketPayload {
         public static final Type<Watch> TYPE = new Type<>(Dushi.id("watch"));
