@@ -1,0 +1,193 @@
+commit 86495fe7b01340aad2ae693a642f0293397d4e5f
+switches: map mapshots skip_server
+RESULT: LOOK (1)
+  - server: what the checks say changed (see the end)
+
+== BUILD
+ok, unfading_dawn.jar 40524 KB
+
+== SERVER
+skipped (.ci/skip_server)
+
+== CLIENT
+off
+
+== MAP
+saved: yes
+High_Stockade.zip: 14132 KB
+  plan 492x194x1012, box BoundingBox{minX=-552, minY=9, minZ=-273, maxX=459, maxY=130, maxZ=218}, the world's ground under the origin is Block{minecraft:grass_block}, over it Block{minecraft:air}
+  cleared 859773 blocks of forest in 21601 ms
+  blocks set in 29700 ms
+  biomes: 326 boxes, 1514040 cells changed, 0 failed
+  rules set: time 18000, regeneration false, game type ADVENTURE, spawn RespawnData[globalPos=ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=0, y=10, z=0}, yaw=90.0, pitch=0.0]
+  what stands in the world: {BannerBlockEntity=20, BarrelBlockEntity=274, BellBlockEntity=1, BlastFurnaceBlockEntity=1, CampfireBlockEntity=45, ChestBlockEntity=74, DecoratedPotBlockEntity=9, LecternBlockEntity=2, MobMarkBlockEntity=406, SkullBlockEntity=32, S ...
+  saved=true, done
+light probes: 86
+game errors: none
+
+== MAPCLIENT
+72 test lines, 12 pictures
+reached its end: yes
+missing resources: none
+  menu reached, 363 views, opening High_Stockade
+  the world is called "Вышний Острог"
+  after a while: at 0, 10, 0, health 20.0, on the ground true
+  on the server: game mode ADVENTURE, respawn RespawnData[globalPos=ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=0, y=10, z=0}, yaw=90.0, pitch=0.0], players harm each other false
+  travel: rested at yard -7, 10, 0 (Block{unfading_dawn:hearth}), seat -7, 10, -1: Success
+  travel: rested at keeper -270, 18, 3 (Block{unfading_dawn:hearth}), seat -270, 18, 2: Success
+  travel: the client knows of 2 hearths, screen is HearthScreen
+  travel: the borough and the stockade: open are yard keeper; 2 of 2 hearths on the map
+  travel: rested at sump -15, -3, 202 (Block{unfading_dawn:hearth}), seat -15, -3, 201: Success
+  travel: the quarry up to the sump: open are yard keeper maw sump; 3 of 3 hearths on the map
+  travel: with the Mother alive there stands Block{minecraft:air}
+  travel: with her seal gone there stands Block{unfading_dawn:hearth}[lit=false,site=grove]
+  travel: rested at yard -7, 10, 0 (Block{unfading_dawn:hearth}), seat -7, 10, -1: Success
+  travel: rested at lodge -102, 10, -11 (Block{unfading_dawn:hearth}), seat -102, 10, -12: Success
+  travel: rested at keeper -270, 18, 3 (Block{unfading_dawn:hearth}), seat -270, 18, 2: Success
+  travel: rested at smithy -406, 32, -16 (Block{unfading_dawn:hearth}), seat -406, 32, -17: Success
+  travel: rested at sacristy -466, 35, 46 (Block{unfading_dawn:hearth}), seat -465, 35, 46: Success
+  travel: rested at terrace -505, 35, -17 (Block{unfading_dawn:hearth}), seat -505, 35, -18: Success
+  travel: rested at maw -21, 4, 128 (Block{unfading_dawn:hearth}), seat -21, 4, 127: Success
+  travel: rested at sump -15, -3, 202 (Block{unfading_dawn:hearth}), seat -15, -3, 201: Success
+  travel: rested at ferry -28, 10, -128 (Block{unfading_dawn:hearth}), seat -28, 10, -129: Success
+  travel: rested at mill -56, 10, -207 (Block{unfading_dawn:hearth}), seat -56, 10, -208: Success
+  travel: as far as the mill: open are yard lodge keeper smithy sacristy terrace maw sump breach ferry mill; 10 of 10 hearths on the map
+  travel: rested at old_fir -163, 10, -66 (Block{unfading_dawn:hearth}), seat -163, 10, -67: Success
+  travel: rested at skete -233, 10, -184 (Block{unfading_dawn:hearth}), seat -233, 10, -185: Success
+  travel: rested at reliquary -112, 10, -209 (Block{unfading_dawn:hearth}), seat -112, 10, -210: Success
+  travel: rested at harbour 97, 10, -24 (Block{unfading_dawn:hearth}), seat 97, 10, -25: Success
+  travel: rested at karbas 170, 10, -148 (Block{unfading_dawn:hearth}), seat 170, 10, -149: Success
+  travel: rested at lighthouse 244, 12, 52 (Block{unfading_dawn:hearth}), seat 244, 12, 51: Success
+  travel: rested at balk -172, 10, 40 (Block{unfading_dawn:hearth}), seat -172, 10, 39: Success
+  travel: rested at kiln -124, 10, 172 (Block{unfading_dawn:hearth}), seat -124, 10, 171: Success
+  travel: rested at granary -114, 10, 83 (Block{unfading_dawn:hearth}), seat -114, 10, 82: Success
+  travel: rested at brink 50, -43, 191 (Block{unfading_dawn:hearth}), seat 50, -43, 190: Success
+  travel: rested at works 188, -41, 143 (Block{unfading_dawn:hearth}), seat 188, -41, 142: Success
+  travel: rested at tear 203, -41, 159 (Block{unfading_dawn:hearth}), seat 203, -41, 158: Success
+  travel: rested at grove 54, 10, -225 (Block{unfading_dawn:hearth}), seat 54, 10, -226: Success
+  travel: everything: open are yard lodge keeper smithy sacristy terrace maw sump breach ferry mill grove old_fir skete reliquary harbour karbas lighthouse balk kiln granary brink works tear rift; 23 of 23 hearths on the map
+  travel: the light of the yard clicked: true
+  travel: now at -7, 10, -1, 1 from the yard's hearth, time 18000
+game errors: none
+
+== AGAINST THE RUN BEFORE (lines by topic, pictures by name, the server checks with numbers left out)
+  gone from client#shots: n5_selling
+  client:done: 1 -> 0 lines
+  client:in: 1 -> 0 lines
+  client:menu: 1 -> 0 lines
+  client:only: 1 -> 0 lines
+  client:shot: 1 -> 0 lines
+  client:waiting: 2 -> 0 lines
+  gone from mapclient#shots: m973_travel_screen_two_gates
+  new in mapclient#shots: m9731_travel_screen_grove m9732_travel_screen_mill m973_travel_screen_quarry
+  mapclient:shot: 10 -> 12 lines
+  mapclient:travel: 33 -> 35 lines
+  gone from server#checks:
+      catalysts: scholar_staff=xN/N prayer_beads=xN/N ember_glove=xN/N measuring_rod=xN/N dusk_wand=xN/N weeping_bough=xN/N hand_bell=xN/N wax_palm=xN/N kiln_mitten=xN/N
+      chaplain killed: alive=false drops=[minecraft:poppy, minecraft:iron_ingot, minecraft:poppy, minecraft:iron_ingot, unfading_dawn:overseer_soul, unfading_dawn:flask_shard, unfading_dawn:rust_scrap, minecraft:poppy, minecraft:iron_ingot, minecraft:poppy, minecraft:iron_ingot, minecraft:iron_ingot, mine
+      charms: N of them; put on by using it=true, the next takes its place and the first comes back=true, taken off and given back=true
+      charms: candle_stub=spells xN wedge_cord=block xN pike_tooth=backstab xN weeping_herb=regen xN vigil_wax=roll N sea_knot=swing N coffin_nail=souls xN ash_knot=flask xN
+      clock: a lord's fall remembered=true (withered_townsman), the rope before the tower stood=slack, the bell struck=true, the dead lay down=true (not in view), nothing rises after=true, the hour stands at midnight=true
+      clock: a wrong key refused=true, seven keys went in and stayed=true, the clock runs=true, the keys are used up=true
+      clock: plan NxNxN, tower site BlockPos{x=N, y=N, z=N}, figure site Bl ...
+  gone from server#drills not finished:
+      withered_sapper 1/2
+  server:bellman: 1 -> 0 lines
+  server:blind_crawler: 1 -> 0 lines
+  server:bolt: 1 -> 0 lines
+  server:bone_pike: 1 -> 0 lines
+  server:candlewife: 1 -> 0 lines
+  server:capsized: 1 -> 0 lines
+  server:carrion_hound: 1 -> 0 lines
+  server:carver: 1 -> 0 lines
+  server:catalysts: 1 -> 0 lines
+  server:cellarer: 1 -> 0 lines
+  server:chaplain: 2 -> 0 lines
+  server:charms: 2 -> 0 lines
+  server:clock: 7 -> 0 lines
+  server:clockhand: 1 -> 0 lines
+  server:coming: 1 -> 0 lines
+  server:coop: 72 -> 0 lines
+  server:data: 8 -> 0 lines
+  server:death: 1 -> 0 lines
+  server:debtor: 1 -> 0 lines
+  server:deepling: 1 -> 0 lines
+  server:dockhand: 1 -> 0 lines
+  server:done: 1 -> 0 lines
+  server:drill: 56 -> 0 lines
+  server:elder: 1 -> 0 lines
+  server:ferryman: 1 -> 0 lines
+  server:first_hewn: 1 -> 0 lines
+  server:firwood: 5 -> 0 lines
+  server:folk: 2 -> 0 lines
+  server:fresh: 1 -> 0 lines
+  server:gear: 4 -> 0 lines
+  server:gravedigger: 1 -> 0 lines
+  server:gut: 1 -> 0 lines
+  server:handwalker: 1 -> 0 lines
+  server:hangman: 1 -> 0 lines
+  server:harpooner: 1 -> 0 lines
+  server:hearth: 2 -> 0 lines
+  server:helmsman: 1 -> 0 lines
+  server:hollow_miller: 1 -> 0 lines
+  server:keykeeper: 1 -> 0 lines
+  server:lanky: 1 -> 0 lines
+  server:late: 3 -> 0 lines
+  server:level: 1 -> 0 lines
+  server:longarm: 1 -> 0 lines
+  server:magic: 4 -> 0 lines
+  server:marks: 2 -> 0 lines
+  server:mower: 1 -> 0 lines
+  server:oarsman: 1 -> 0 lines
+  server:old_lanky: 1 -> 0 lines
+  server:on: 1 -> 0 lines
+  server:overseer: 2 -> 0 lines
+  server:pilot: 1 -> 0 lines
+  server:reaper: 1 -> 0 lines
+  server:rules: 13 -> 0 lines
+  server:rust_knight: 1 -> 0 lines
+  server:sackman: 1 -> 0 lines
+  server:sand_crab: 1 -> 0 lines
+  server:scarecrow: 1 -> 0 lines
+  server:scorched: 1 -> 0 lines
+  server:scorched_warden: 1 -> 0 lines
+  server:selling: 1 -> 0 lines
+  server:shadow: 1 -> 0 lines
+  server:shatun: 1 -> 0 lines
+  server:shop: 1 -> 0 lines
+  server:shore: 2 -> 0 lines
+  server:skua: 1 -> 0 lines
+  server:sleep_moth: 1 -> 0 lines
+  server:sleeper: 1 -> 0 lines
+  server:spawn: 1 -> 0 lines
+  server:spawned: 1 -> 0 lines
+  server:spell: 1 -> 0 lines
+  server:spells: 1 -> 0 lines
+  server:stamina: 1 -> 0 lines
+  server:stone_eater: 1 -> 0 lines
+  server:stook: 1 -> 0 lines
+  server:stray_shadow: 1 -> 0 lines
+  server:stubble: 1 -> 0 lines
+  server:sungazer: 1 -> 0 lines
+  server:taskmaster: 1 -> 0 lines
+  server:trade: 1 -> 0 lines
+  server:unhewn: 1 -> 0 lines
+  server:usher: 1 -> 0 lines
+  server:wakeful: 1 -> 0 lines
+  server:waker: 1 -> 0 lines
+  server:wallower: 1 -> 0 lines
+  server:waxen: 1 -> 0 lines
+  server:weeping_mother: 1 -> 0 lines
+  server:wisp: 1 -> 0 lines
+  server:withered_acolyte: 1 -> 0 lines
+  server:withered_archer: 1 -> 0 lines
+  server:withered_barrowman: 1 -> 0 lines
+  server:withered_butcher: 1 -> 0 lines
+  server:withered_digger: 1 -> 0 lines
+  server:withered_drowned: 1 -> 0 lines
+  server:withered_guard: 1 -> 0 lines
+  server:withered_prisoner: 1 -> 0 lines
+  server:withered_sapper: 1 -> 0 lines
+  server:withered_townsman: 1 -> 0 lines
+  server:withered_watchman: 1 -> 0 lines
+  server:world: 5 -> 0 lines
