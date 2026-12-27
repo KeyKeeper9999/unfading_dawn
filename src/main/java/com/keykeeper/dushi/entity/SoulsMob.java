@@ -1,8 +1,10 @@
 package com.keykeeper.dushi.entity;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 import com.keykeeper.dushi.ArmorSet;
@@ -132,6 +134,314 @@ public abstract class SoulsMob extends Monster {
         return 1.5;
     }
 
+    // ------------------------------------------------------------------ several at once
+
+    /**
+     * A move that shows another one's pose, turned round on the spot or drawn out: the pose of {@code pose} is brought up
+     * to its {@code impact} by tick {@code from}, held there while the body goes {@code degrees} round until tick
+     * {@code until}, and played out after that. (From above, a turn to its left is less than nothing.)
+     */
+    protected record Round(int pose, int impact, int poseLength, int from, int until, float degrees) {
+        int length() {
+            return this.until + this.poseLength - this.impact;
+        }
+
+        /** The tick in which the blow of the turn lands. */
+        int strikes() {
+            return (this.from + this.until) / 2;
+        }
+    }
+
+    /** What a lord remembers of one of those it fights. */
+    private static final class Grudge {
+        float hurt;
+        int seen;
+        int turnedTo;
+    }
+
+    /** Who counts as fighting a lord: near it, or not long since they were or struck it. */
+    private static final double CROWD_NEAR = 16.0;
+    private static final double CROWD_RANGE = 40.0;
+    private static final int CROWD_FORGETS = 300;
+    /** Without a move for so long, a lord gives up whoever leads it about, if there is somebody else. */
+    private static final int LED_ABOUT = 70;
+    private static final int CROWD_FIRST = 80;
+
+    private final Map<UUID, Grudge> grudges = new HashMap<>();
+    private List<Player> crowd = List.of();
+    private int crowdCooldown = CROWD_FIRST;
+    private int stays;
+    private int walked;
+    private boolean moveDone;
+    private int answers;
+
+    /** The moves a lord makes only against several: how each is shown and how long it lasts; null for any other. */
+    protected Round round(int id) {
+        return null;
+    }
+
+    /** Called every tick of a move that {@link #round} knows, in place of {@link #attackTick}. */
+    protected void roundTick(ServerLevel level, int id, int time) {
+    }
+
+    /**
+     * Asked before {@link #chooseAttack} when a lord fights several and has not answered them all at once for a while:
+     * a move that does, or 0.
+     *
+     * @param near how many of them stand within {@link #besetRange} of it
+     */
+    protected int crowdMove(LivingEntity target, double distance, int near) {
+        return 0;
+    }
+
+    /** How near they have to stand, from the edge of the lord to theirs, to be round it. */
+    protected double besetRange() {
+        return 3.6;
+    }
+
+    /** Whether a lord can do anything to somebody who stands there; one it cannot reach it does not turn to. */
+    protected boolean withinReach(Player player) {
+        return true;
+    }
+
+    private int lengthOf(int id) {
+        Round round = this.round(id);
+        return round != null ? round.length() : this.attackDuration(id);
+    }
+
+    /** The move whose pose is shown, and how far along it is: what the model is told. */
+    public int shownAttack() {
+        Round round = this.round(this.attackId());
+        return round != null ? round.pose() : this.attackId();
+    }
+
+    public float shownTime(float partialTicks) {
+        float time = this.attackTime + partialTicks;
+        Round round = this.round(this.attackId());
+        if (round == null) {
+            return time;
+        }
+        return time < round.from() ? time * round.impact() / round.from() : round.impact() + Math.max(0.0F, time - round.until());
+    }
+
+    /** How far round the body is turned by the move, in degrees. */
+    public float shownTurn(float partialTicks) {
+        Round round = this.round(this.attackId());
+        if (round == null || round.degrees() == 0.0F) {
+            return 0.0F;
+        }
+        float share = Math.max(0.0F, Math.min(1.0F, (this.attackTime + partialTicks - round.from()) / (round.until() - round.from())));
+        return round.degrees() * share * share * (3.0F - 2.0F * share);
+    }
+
+    /** From edge to edge. */
+    protected double gapTo(LivingEntity other) {
+        return Math.max(0.0, this.distanceTo(other) - (other.getBbWidth() + this.getBbWidth()) * 0.5);
+    }
+
+    /** Those a lord fights besides its target; nobody when it fights one. */
+    protected List<Player> others() {
+        if (this.crowd.size() < 2 || !(this.getTarget() instanceof Player)) {
+            return List.of();
+        }
+        List<Player> others = new ArrayList<>(this.crowd);
+        others.removeIf(player -> player == this.getTarget() || !this.isFoe(player) || !this.withinReach(player));
+        return others;
+    }
+
+    /**
+     * Whom the {@code i}th of several things is meant for (spears, rocks, those who come at a call): the target and the
+     * others by turns; always the target when a lord fights one.
+     */
+    protected LivingEntity quarry(int i) {
+        LivingEntity target = this.getTarget();
+        if (i <= 0) {
+            return target;
+        }
+        List<Player> others = this.others();
+        int turn = i % (others.size() + 1);
+        return turn == 0 ? target : others.get(turn - 1);
+    }
+
+    /** Of those a lord fights, the one furthest from it. */
+    protected LivingEntity furthest() {
+        LivingEntity furthest = this.getTarget();
+        for (Player other : this.others()) {
+            if (furthest == null || this.distanceToSqr(other) > this.distanceToSqr(furthest)) {
+                furthest = other;
+            }
+        }
+        return furthest;
+    }
+
+    /** The move that answers several at once, if it is time for one. */
+    int answerCrowd(LivingEntity target, double distance) {
+        if (this.crowdCooldown > 0) {
+            return 0;
+        }
+        List<Player> others = this.others();
+        if (others.isEmpty()) {
+            return 0;
+        }
+        int near = this.gapTo(target) < this.besetRange() ? 1 : 0;
+        for (Player other : others) {
+            if (this.gapTo(other) < this.besetRange()) {
+                near++;
+            }
+        }
+        int id = this.crowdMove(target, distance, near);
+        if (id != 0) {
+            this.crowdCooldown = 110 + this.random.nextInt(70);
+            this.answers++;
+        }
+        return id;
+    }
+
+    /** Who is in the fight: looked over a few times a second. */
+    private void gatherCrowd(ServerLevel level) {
+        List<Player> found = new ArrayList<>();
+        for (ServerPlayer player : level.players()) {
+            double distance = this.distanceTo(player);
+            if (!this.isFoe(player) || distance > CROWD_RANGE || this.overlooks(player)) {
+                continue;
+            }
+            Grudge grudge = this.grudges.get(player.getUUID());
+            if (player == this.getTarget() || distance < CROWD_NEAR && this.hasLineOfSight(player)) {
+                if (grudge == null) {
+                    grudge = new Grudge();
+                    grudge.turnedTo = this.clock;
+                    this.grudges.put(player.getUUID(), grudge);
+                }
+                grudge.seen = this.clock;
+            }
+            if (grudge != null && this.clock - grudge.seen < CROWD_FORGETS) {
+                grudge.hurt *= 0.98F;
+                found.add(player);
+            }
+        }
+        this.crowd = found;
+    }
+
+    /**
+     * A lord with several about it does not run after one of them while the rest hack at its back: after a move it looks
+     * round for whom to turn to next, and it leaves whoever leads it about for one who is at hand. It never changes its
+     * mind in the middle of a move, so a wind-up still means whom it is turned to.
+     */
+    private void crowdTick(ServerLevel level) {
+        if (this.clock % 5 == 0) {
+            this.gatherCrowd(level);
+        }
+        if (this.crowdCooldown > 0) {
+            this.crowdCooldown--;
+        }
+        if (this.attackId() != 0) {
+            this.walked = 0;
+            return;
+        }
+        boolean done = this.moveDone;
+        this.moveDone = false;
+        if (!(this.getTarget() instanceof Player target)) {
+            return;
+        }
+        List<Player> others = this.others();
+        if (others.isEmpty()) {
+            this.stays = 0;
+            this.walked = 0;
+            return;
+        }
+        this.walked++;
+        boolean out = !this.isFoe(target) || !this.withinReach(target);
+        boolean ledAbout = this.walked > LED_ABOUT;
+        LivingEntity striker = this.getLastHurtByMob();
+        boolean harried = this.walked > 15 && this.gapTo(target) > 6.0 && striker != target && striker instanceof Player && others.contains(striker)
+                && this.tickCount - this.getLastHurtByMobTimestamp() < 10 && this.gapTo(striker) < 4.0;
+        if (!done && !out && !ledAbout && !harried) {
+            return;
+        }
+        Player next = null;
+        double best = out ? Double.NEGATIVE_INFINITY : this.pull(target, others) - 3.0 * this.stays - (ledAbout ? 8.0 : 0.0);
+        for (Player other : others) {
+            double pull = this.pull(other, others) + (harried && other == striker ? 8.0 : 0.0);
+            if (pull > best) {
+                best = pull;
+                next = other;
+            }
+        }
+        this.walked = 0;
+        if (next != null) {
+            this.turnTo(next);
+        }
+    }
+
+    /** How much somebody draws a lord to them: by being near, by hurting it, by having been left alone for long. */
+    private double pull(Player player, List<Player> others) {
+        Grudge grudge = this.grudges.get(player.getUUID());
+        double pull = 10.0 - 0.4 * Math.min(20.0, this.gapTo(player)) + this.random.nextDouble() * 3.0;
+        if (grudge != null) {
+            float all = 1.0F;
+            for (Grudge one : this.grudges.values()) {
+                all += one.hurt;
+            }
+            pull += 5.0 * grudge.hurt / all + Math.min(4.0, (this.clock - grudge.turnedTo) / 80.0);
+        }
+        // whoever is busy raising a fallen partner is let be a little longer than another would be
+        return com.keykeeper.dushi.Coop.held(player) ? pull - 5.0 : pull;
+    }
+
+    /** From now on it is this one a lord fights. */
+    protected void turnTo(LivingEntity next) {
+        this.moveDone = false;
+        if (next == null || next == this.getTarget()) {
+            return;
+        }
+        if (this.getTarget() != null) {
+            Grudge left = this.grudges.get(this.getTarget().getUUID());
+            if (left != null) {
+                left.turnedTo = this.clock;
+            }
+        }
+        this.setTarget(next);
+        this.stays = 0;
+        this.walked = 0;
+    }
+
+    /** The ring a blow all round will reach to, shown on the ground while it is being wound up. */
+    protected void showRound(ServerLevel level, double radius, net.minecraft.core.particles.ParticleOptions of) {
+        if (this.attackTime % 3 != 0) {
+            return;
+        }
+        for (int i = 0; i < 20; i++) {
+            double angle = i * Math.PI / 10.0 + this.attackTime * 0.05;
+            level.sendParticles(of, this.getX() + Math.cos(angle) * radius, this.getY() + 0.15, this.getZ() + Math.sin(angle) * radius, 1, 0.0, 0.0, 0.0, 0.0);
+        }
+    }
+
+    /**
+     * One tick of a blow that goes all the way round: the ring while it is wound up, a sound as it is let go, and
+     * everybody within {@code radius} struck and thrown off half way through the turn.
+     */
+    protected void swingRound(ServerLevel level, Round round, int time, double radius, float damage, double knockback, String sound, float pitch) {
+        if (time < round.from()) {
+            this.showRound(level, radius, ParticleTypes.CRIT);
+        }
+        if (time == round.from() - 2) {
+            this.playSound(Dushi.sound(sound), 2.0F, pitch);
+        }
+        if (time == round.strikes()) {
+            this.hitAround(level, this.position(), radius, damage, knockback, this.damageSources().mobAttack(this));
+            for (int i = 0; i < 10; i++) {
+                double angle = i * Math.PI / 5.0;
+                level.sendParticles(ParticleTypes.SWEEP_ATTACK, this.getX() + Math.cos(angle) * (radius - 1.0), this.getY() + 1.2,
+                        this.getZ() + Math.sin(angle) * (radius - 1.0), 1, 0.0, 0.0, 0.0, 0.0);
+            }
+        }
+    }
+
+    /** How many times it has answered several at once: for the tests. */
+    public int answers() {
+        return this.answers;
+    }
+
     // ------------------------------------------------------------------ the place it belongs to
 
     public int tier() {
@@ -228,6 +538,8 @@ public abstract class SoulsMob extends Monster {
         this.entityData.set(ATTACK, 0);
         this.attackTime = 0;
         this.attackCooldown = this.attackPause(id);
+        this.moveDone = true;
+        this.stays++;
         // After its own blow a shield bearer needs a moment to bring the shield back up.
         if (this.guardBreakHits() > 0) {
             this.lowerGuard(16);
@@ -257,12 +569,17 @@ public abstract class SoulsMob extends Monster {
         if (id != 0) {
             this.getNavigation().stop();
             LivingEntity target = this.getTarget();
-            if (target != null && this.attackTime <= this.trackUntil(id)) {
+            Round round = this.round(id);
+            if (target != null && this.attackTime <= (round != null ? round.from() - 6 : this.trackUntil(id))) {
                 this.lookAt(target, 30.0F, 30.0F);
                 this.setYBodyRot(this.getYRot());
             }
-            this.attackTick(level, id, this.attackTime);
-            if (this.attackId() == id && this.attackTime >= this.attackDuration(id)) {
+            if (round != null) {
+                this.roundTick(level, id, this.attackTime);
+            } else {
+                this.attackTick(level, id, this.attackTime);
+            }
+            if (this.attackId() == id && this.attackTime >= this.lengthOf(id)) {
                 this.endAttack();
             }
         } else if (this.attackCooldown > 0) {
@@ -272,6 +589,9 @@ public abstract class SoulsMob extends Monster {
             this.guardTick();
         }
         this.clock++;
+        if (this.isBoss()) {
+            this.crowdTick(level);
+        }
         if (!this.pending.isEmpty()) {
             this.pendingTick(level);
         }
@@ -340,6 +660,11 @@ public abstract class SoulsMob extends Monster {
     protected void onReset() {
         this.setPhase(1);
         this.pending.clear();
+        this.grudges.clear();
+        this.crowd = List.of();
+        this.crowdCooldown = CROWD_FIRST;
+        this.stays = 0;
+        this.walked = 0;
     }
 
     // ------------------------------------------------------------------ hitting
@@ -627,6 +952,11 @@ public abstract class SoulsMob extends Monster {
         boolean guarding = this.guardBreakHits() > 0 && this.isBlocking();
         float before = this.getHealth();
         boolean hurt = super.hurtServer(level, source, damage);
+        if (hurt && this.isBoss() && source.getEntity() instanceof Player player) {
+            Grudge grudge = this.grudges.computeIfAbsent(player.getUUID(), id -> new Grudge());
+            grudge.hurt += Math.max(0.0F, before - this.getHealth());
+            grudge.seen = this.clock;
+        }
         if (guarding && this.isAlive() && this.getHealth() >= before && source.getDirectEntity() != null) {
             this.blockedHitsAge = 0;
             if (++this.blockedHits >= this.guardBreakHits()) {

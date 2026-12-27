@@ -3,6 +3,7 @@ package com.keykeeper.dushi.entity;
 import com.keykeeper.dushi.Charm;
 import com.keykeeper.dushi.Dushi;
 
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -27,6 +28,10 @@ public class FirstHewnEntity extends UnhewnEntity {
     public static final double SIZE = 1.5;
     private static final double REACH = 1.35;
     private static final int CRACK_LENGTH = 5;
+
+    /** Only against several: both fists into the floor, and it heaves in rings, one after another, outwards. */
+    public static final int QUAKE = 4;
+    private static final Round QUAKE_ROUND = new Round(SMASH, SMASH_IMPACT, SMASH_DURATION, SMASH_IMPACT + 5, SMASH_IMPACT + 5, 0.0F);
 
     public FirstHewnEntity(EntityType<? extends FirstHewnEntity> type, Level level) {
         super(type, level);
@@ -55,6 +60,37 @@ public class FirstHewnEntity extends UnhewnEntity {
     }
 
     @Override
+    protected Round round(int id) {
+        return id == QUAKE ? QUAKE_ROUND : null;
+    }
+
+    @Override
+    protected int crowdMove(LivingEntity target, double distance, int near) {
+        return near >= 2 ? QUAKE : 0;
+    }
+
+    @Override
+    protected void roundTick(ServerLevel level, int id, int time) {
+        float damage = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        if (time < QUAKE_ROUND.from()) {
+            this.showRound(level, 3.4, ParticleTypes.CRIT);
+        }
+        if (time == QUAKE_ROUND.from()) {
+            this.hitAround(level, this.position(), 3.4, damage, 1.2, this.damageSources().mobAttack(this));
+            this.rubble(level, this.position(), 70, 1.6);
+            this.playSound(Dushi.sound("entity.quarry.rockfall"), 3.0F, 0.7F);
+            for (int ring = 0; ring < 3; ring++) {
+                double far = 5.0 + ring * 2.2;
+                int places = 12 + ring * 5;
+                for (int i = 0; i < places; i++) {
+                    double angle = i * Math.PI * 2.0 / places;
+                    this.strikeLater(this.position().add(Math.cos(angle) * far, 0.0, Math.sin(angle) * far), 12 + ring * 12, 1.15, damage * 0.7F, false);
+                }
+            }
+        }
+    }
+
+    @Override
     public int chooseAttack(LivingEntity target, double distance) {
         return super.chooseAttack(target, distance / REACH);
     }
@@ -80,6 +116,9 @@ public class FirstHewnEntity extends UnhewnEntity {
         if (id == SHOVE && time == SHOVE_IMPACT + 4 && this.getTarget() != null) {
             Vec3 at = this.getTarget().position();
             this.strikeLater(new Vec3(at.x, this.getY(), at.z), 26, 2.2, damage, true);
+            for (net.minecraft.world.entity.player.Player other : this.others()) {
+                this.strikeLater(new Vec3(other.getX(), this.getY(), other.getZ()), 34, 2.2, damage, true);
+            }
         }
     }
 

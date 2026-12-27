@@ -83,6 +83,7 @@ final class CoopTest {
             both[1] = stand(level, "SecondTester", Vec3.atBottomCenterOf(at.east()));
             belongings(level, at, both[0], both[1]);
             fight(level, at, both);
+            lords(level, both[0], both[1]);
         } catch (RuntimeException e) {
             say("FAILED: " + e);
             e.printStackTrace(System.out);
@@ -209,6 +210,100 @@ final class CoopTest {
         level.setBlock(stone, Blocks.AIR.defaultBlockState(), 3);
         for (Entity stain : level.getEntitiesOfClass(com.keykeeper.dushi.entity.SoulStainEntity.class, new AABB(at).inflate(20.0))) {
             stain.discard();
+        }
+    }
+
+    /**
+     * Every lord against two who stand on either side of it and strike it by turns: it has to turn from one to the other,
+     * hurt both and answer them both at once; and against one alone it has to do none of that.
+     */
+    private static void lords(ServerLevel level, ServerPlayer first, ServerPlayer second) {
+        BlockPos middle = new BlockPos(0, 290, 0);
+        for (BlockPos pos : BlockPos.betweenClosed(middle.offset(-20, -2, -20), middle.offset(20, 5, 20))) {
+            boolean rim = Math.max(Math.abs(pos.getX()), Math.abs(pos.getZ())) == 20;
+            level.setBlock(pos, (pos.getY() < middle.getY() || rim ? Blocks.STONE : Blocks.AIR).defaultBlockState(), Block.UPDATE_CLIENTS);
+        }
+        AABB stage = new AABB(middle).inflate(24.0, 14.0, 24.0);
+        for (MobMarkBlock.Kind kind : MobMarkBlock.Kind.values()) {
+            if (kind.boss) {
+                lord(level, kind, middle, stage, first, second);
+                lord(level, kind, middle, stage, first, null);
+            }
+        }
+        for (BlockPos pos : BlockPos.betweenClosed(middle.offset(-20, -2, -20), middle.offset(20, 5, 20))) {
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    private static void lord(ServerLevel level, MobMarkBlock.Kind kind, BlockPos middle, AABB stage, ServerPlayer first, ServerPlayer second) {
+        ServerPlayer[] both = second == null ? new ServerPlayer[] {first} : new ServerPlayer[] {first, second};
+        SoulsMob lord = raise(level, kind, middle);
+        int[] hurt = new int[2];
+        int[] held = new int[2];
+        int turns = 0;
+        int longest = 0;
+        int since = 0;
+        java.util.Map<Integer, Integer> moves = new java.util.TreeMap<>();
+        int move = 0;
+        net.minecraft.world.entity.LivingEntity before = null;
+        var health = net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH;
+        for (int time = 0; time < 1600 && lord.isAlive(); time++) {
+            for (int i = 0; i < both.length; i++) {
+                ServerPlayer player = both[i];
+                player.getAttribute(health).setBaseValue(1000.0);
+                // (nobody moves them, so they are put back beside it: a couple of steps from its side, one on each)
+                double away = 1.8 + lord.getBbWidth() * 0.5 + (time / 400 % 2 == 1 && i == 1 ? 5.0 : 0.0);
+                double x = Math.max(-18.0, Math.min(18.0, lord.getX() + (i == 0 ? away : -away)));
+                player.setPos(x, middle.getY(), Math.max(-18.0, Math.min(18.0, lord.getZ())));
+                player.setHealth(1000.0F);
+                player.damageCooldownTime = 0;
+                if (time % 40 == i * 20) {
+                    lord.damageCooldownTime = 0;
+                    // (enough to bring it to its second half by the middle of the time, and not to its end)
+                    float blow = lord.getHealth() > lord.getMaxHealth() * 0.4F ? lord.getMaxHealth() * 0.05F : 0.01F;
+                    lord.hurtServer(level, level.damageSources().playerAttack(player), blow);
+                }
+            }
+            level.tickNonPassenger(lord);
+            for (Entity thing : level.getEntitiesOfClass(Entity.class, stage, e -> e != lord && !(e instanceof ServerPlayer))) {
+                if (thing instanceof net.minecraft.world.entity.LivingEntity) {
+                    thing.discard();                            // (those it calls, and what they would add to the count)
+                } else {
+                    level.tickNonPassenger(thing);
+                }
+            }
+            for (int i = 0; i < both.length; i++) {
+                hurt[i] += both[i].getHealth() < 1000.0F ? 1 : 0;
+                held[i] += lord.getTarget() == both[i] ? 1 : 0;
+            }
+            if (lord.attackId() != 0 && (lord.attackId() != move || lord.attackTime <= 1)) {
+                moves.merge(lord.attackId(), 1, Integer::sum);
+            }
+            move = lord.attackId();
+            if (lord.getTarget() != null && lord.getTarget() != before) {
+                turns += before != null ? 1 : 0;
+                before = lord.getTarget();
+                since = 0;
+            }
+            longest = Math.max(longest, ++since);
+        }
+        String name = kind.getSerializedName();
+        String told = " turned " + turns + ", held " + held[0] + "/" + held[1] + ", longest " + longest + ", hurt " + hurt[0] + "/" + hurt[1] + ", all at once "
+                + lord.answers() + ", moves " + moves;
+        if (second == null) {
+            check(name + " alone:" + told + " as before", turns == 0 && lord.answers() == 0 && hurt[0] > 0);
+        } else {
+            check(name + " against two:" + told + " fights both", turns >= 4 && hurt[0] > 0 && hurt[1] > 0 && lord.answers() > 0);
+        }
+        lord.discard();
+        for (Entity left : level.getEntitiesOfClass(Entity.class, stage, e -> !(e instanceof ServerPlayer))) {
+            left.discard();
+        }
+        for (ServerPlayer player : both) {
+            player.getAttribute(health).setBaseValue(20.0);
+            player.setHealth(20.0F);
+            player.removeAllEffects();
+            player.clearFire();
         }
     }
 

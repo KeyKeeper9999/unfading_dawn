@@ -62,6 +62,11 @@ public class TaskmasterEntity extends SoulsMob {
     private int throwCooldown = 60;
     private int caveCooldown;
 
+    /** Only against several: the wedge driven in at his feet, and the rock goes on every side - one crack for each of them, and more between. */
+    public static final int STAR = 6;
+    private static final int STAR_CRACKS = 6;
+    private static final Round STAR_ROUND = new Round(WEDGE, WEDGE_STRIKE, WEDGE_DURATION, WEDGE_STRIKE + 4, WEDGE_STRIKE + 4, 0.0F);
+
     public TaskmasterEntity(EntityType<? extends TaskmasterEntity> type, Level level) {
         super(type, level);
         this.xpReward = 120;
@@ -123,6 +128,48 @@ public class TaskmasterEntity extends SoulsMob {
     @Override
     public double stopDistance() {
         return 2.4;
+    }
+
+    @Override
+    protected Round round(int id) {
+        return id == STAR ? STAR_ROUND : null;
+    }
+
+    @Override
+    protected int crowdMove(LivingEntity target, double distance, int near) {
+        return near >= 2 || distance < 9.0 ? STAR : 0;
+    }
+
+    @Override
+    protected void roundTick(ServerLevel level, int id, int time) {
+        float damage = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        Vec3 at = this.position().add(this.facing().scale(1.6));
+        if (time < STAR_ROUND.from()) {
+            this.showRound(level, 3.4, ParticleTypes.CRIT);
+        }
+        if (time == WEDGE_SET + 2) {
+            level.playSound(null, at.x, at.y, at.z, Dushi.sound("entity.taskmaster.wedge"), this.getSoundSource(), 1.8F, 1.0F);
+            this.rubble(level, at, 10, 0.3);
+        }
+        if (time == STAR_ROUND.from()) {
+            level.playSound(null, at.x, at.y, at.z, Dushi.sound("entity.taskmaster.wedge"), this.getSoundSource(), 3.0F, 0.7F);
+            level.playSound(null, at.x, at.y, at.z, Dushi.sound("entity.taskmaster.crack"), this.getSoundSource(), 3.0F, 0.85F);
+            this.hitAround(level, this.position(), 3.4, damage * 0.6F, 1.2, this.damageSources().mobAttack(this));
+            this.rubble(level, this.position(), 60, 1.6);
+            Vec3 to = this.facing();
+            for (int i = 0; i < STAR_CRACKS; i++) {
+                Vec3 way = to.yRot((float) (i * Math.PI * 2.0 / STAR_CRACKS));
+                for (int step = 0; step < 6; step++) {
+                    this.strikeLater(this.position().add(way.scale(3.4 + step * 1.3)), 4 + step * 3, 1.05, damage, false);
+                }
+            }
+            for (Player other : this.others()) {
+                Vec3 way = new Vec3(other.getX() - this.getX(), 0.0, other.getZ() - this.getZ());
+                for (int step = 0; way.lengthSqr() > 1.0 && step < 9; step++) {
+                    this.strikeLater(this.position().add(way.normalize().scale(3.4 + step * 1.3)), 6 + step * 3, 1.05, damage, false);
+                }
+            }
+        }
     }
 
     @Override
@@ -250,12 +297,12 @@ public class TaskmasterEntity extends SoulsMob {
 
     /** The roof comes down in a dozen places: some where those he fights stand now, the rest scattered about them. */
     private void caveIn(float damage) {
-        LivingEntity target = this.getTarget();
-        Vec3 centre = target != null ? target.position() : this.position();
         double floor = this.getY();
         int rocks = 11 + (this.tier() > 0 ? 3 : 0);
         for (int i = 0; i < rocks; i++) {
             double angle = this.random.nextDouble() * Math.PI * 2.0;
+            LivingEntity target = this.quarry(i);
+            Vec3 centre = target != null ? target.position() : this.position();
             double far = i < 3 ? this.random.nextDouble() * 1.2 : 2.5 + this.random.nextDouble() * 7.5;
             Vec3 at = new Vec3(centre.x + Math.cos(angle) * far, floor, centre.z + Math.sin(angle) * far);
             this.strikeLater(at, 26 + i * 6 + this.random.nextInt(6), 1.9, damage, true);

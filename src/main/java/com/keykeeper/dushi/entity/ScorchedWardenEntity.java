@@ -90,6 +90,10 @@ public class ScorchedWardenEntity extends SoulsMob {
     private int fallCooldown = 100;
     private int embersCooldown = 60;
 
+    /** Only against several: fire shaken off it in rings. */
+    public static final int FLARE = 8;
+    private static final Round FLARE_ROUND = new Round(EMBERS, EMBERS_THROW, EMBERS_DURATION, EMBERS_THROW + 4, EMBERS_THROW + 4, 0.0F);
+
     public ScorchedWardenEntity(EntityType<? extends ScorchedWardenEntity> type, Level level) {
         super(type, level);
         this.xpReward = 320;
@@ -192,6 +196,53 @@ public class ScorchedWardenEntity extends SoulsMob {
     }
 
     @Override
+    protected Round round(int id) {
+        return id == FLARE ? FLARE_ROUND : null;
+    }
+
+    @Override
+    protected int crowdMove(LivingEntity target, double distance, int near) {
+        if (near < 2) {
+            return 0;
+        }
+        if (this.down()) {
+            return FLARE;
+        }
+        this.roundCooldown = 200;
+        return ROUND;
+    }
+
+    @Override
+    protected void roundTick(ServerLevel level, int id, int time) {
+        float damage = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        if (time < FLARE_ROUND.from()) {
+            this.showRound(level, 3.8, ParticleTypes.FLAME);
+        }
+        if (time == FLARE_ROUND.from() - 8) {
+            this.playSound(Dushi.sound("entity.overseer.swing"), 2.0F, 0.7F);
+        }
+        if (time == FLARE_ROUND.from()) {
+            this.hitAround(level, this.position(), 3.8, damage * 0.8F, 1.6, this.damageSources().mobAttack(this));
+            for (int ring = 0; ring < 2; ring++) {
+                double far = 5.6 + ring * 2.8;
+                int places = 9 + ring * 4;
+                for (int i = 0; i < places; i++) {
+                    double angle = i * Math.PI * 2.0 / places;
+                    this.strikeLater(ground(level, this.getX() + Math.cos(angle) * far, this.getY(), this.getZ() + Math.sin(angle) * far), 16 + ring * 14,
+                            EMBER_RADIUS, damage * 0.6F, false);
+                }
+            }
+        }
+    }
+
+    @Override
+    protected void struck(ServerLevel level, LivingEntity victim) {
+        if (this.attackId() == FLARE) {
+            victim.igniteForSeconds(3.0F);
+        }
+    }
+
+    @Override
     public int chooseAttack(LivingEntity target, double distance) {
         if (!this.down()) {
             if (distance > THRESH_REACH) {
@@ -255,6 +306,9 @@ public class ScorchedWardenEntity extends SoulsMob {
                 this.sunStrike(level, ground(level, target.getX() + lead.x, target.getY(), target.getZ() + lead.z), SUN_DELAY, damage);
                 if (far) {
                     this.sunStrike(level, ground(level, target.getX(), target.getY(), target.getZ()), SUN_DELAY + 12, damage);
+                }
+                for (Player other : this.others()) {
+                    this.sunStrike(level, ground(level, other.getX(), other.getY(), other.getZ()), SUN_DELAY + 6, damage);
                 }
                 this.sunCooldown = far ? 50 + this.random.nextInt(20) : 90 + this.random.nextInt(40);
             }
@@ -403,11 +457,12 @@ public class ScorchedWardenEntity extends SoulsMob {
                     this.playSound(Dushi.sound("entity.warden.sweep"), 2.0F, 1.3F);
                 }
                 if (time == EMBERS_THROW) {
-                    LivingEntity target = this.getTarget();
-                    Vec3 aim = target != null ? target.position() : this.position().add(this.facing().scale(8.0));
-                    for (int i = 0; i < 6; i++) {
+                    int thrown = 6 + 2 * this.others().size();
+                    for (int i = 0; i < thrown; i++) {
+                        LivingEntity target = this.quarry(i);
+                        Vec3 aim = target != null ? target.position() : this.position().add(this.facing().scale(8.0));
                         double angle = this.random.nextDouble() * Math.PI * 2.0;
-                        double far = i == 0 ? 0.0 : 1.6 + this.random.nextDouble() * 3.2;
+                        double far = i <= this.others().size() ? 0.0 : 1.6 + this.random.nextDouble() * 3.2;
                         this.strikeLater(ground(level, aim.x + Math.cos(angle) * far, aim.y, aim.z + Math.sin(angle) * far), 24 + i * 5, EMBER_RADIUS, damage * 0.6F, false);
                     }
                     level.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + this.getBbHeight() * 0.7, this.getZ(), 40, 0.8, 0.8, 0.8, 0.2);

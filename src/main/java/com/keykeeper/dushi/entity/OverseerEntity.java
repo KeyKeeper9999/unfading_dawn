@@ -59,6 +59,10 @@ public class OverseerEntity extends SoulsMob {
     private int chainCooldown = 80;
     private boolean leapLanded;
 
+    /** Only against several: the lantern brought all the way round. */
+    public static final int LANTERN = 6;
+    private static final Round LANTERN_ROUND = new Round(SWEEP, 15, SWEEP_DURATION, 26, 38, -360.0F);
+
     public OverseerEntity(EntityType<? extends OverseerEntity> type, Level level) {
         super(type, level);
         this.xpReward = 120;
@@ -121,6 +125,35 @@ public class OverseerEntity extends SoulsMob {
     @Override
     public double stopDistance() {
         return 2.2;
+    }
+
+    @Override
+    protected Round round(int id) {
+        return id == LANTERN ? LANTERN_ROUND : null;
+    }
+
+    @Override
+    protected int crowdMove(LivingEntity target, double distance, int near) {
+        return near >= 2 ? LANTERN : 0;
+    }
+
+    @Override
+    protected void roundTick(ServerLevel level, int id, int time) {
+        float damage = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        this.swingRound(level, LANTERN_ROUND, time, 6.0, damage, 1.5, "entity.overseer.swing", 0.8F);
+        if (this.phase() >= 2 && time == LANTERN_ROUND.strikes()) {
+            for (int i = 0; i < 24; i++) {
+                double angle = i * Math.PI / 12.0;
+                level.sendParticles(ParticleTypes.FLAME, this.getX() + Math.cos(angle) * 4.6, this.getY() + 1.4, this.getZ() + Math.sin(angle) * 4.6, 2, 0.2, 0.2, 0.2, 0.02);
+            }
+        }
+    }
+
+    @Override
+    protected void struck(ServerLevel level, LivingEntity victim) {
+        if (this.attackId() == LANTERN && this.phase() >= 2) {
+            victim.igniteForSeconds(3.0F);
+        }
     }
 
     @Override
@@ -257,7 +290,7 @@ public class OverseerEntity extends SoulsMob {
                         BlockPos at = BlockPos.containing(this.getX() + Math.cos(angle) * 4.0, this.getY(), this.getZ() + Math.sin(angle) * 4.0);
                         WitheredEntity helper = Dushi.WITHERED.get(WitheredEntity.Kind.PRISONER).get().spawn(level, at, EntitySpawnReason.MOB_SUMMONED);
                         if (helper != null) {
-                            helper.setTarget(this.getTarget());
+                            helper.setTarget(this.quarry(i));
                             level.sendParticles(ParticleTypes.LARGE_SMOKE, helper.getX(), helper.getY() + 1.0, helper.getZ(), 12, 0.3, 0.6, 0.3, 0.01);
                         }
                     }

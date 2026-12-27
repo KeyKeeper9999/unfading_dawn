@@ -467,6 +467,17 @@ public class ComingEntity extends SoulsMob {
     }
 
     @Override
+    protected int crowdMove(LivingEntity target, double distance, int near) {
+        // out of the rock, it lets itself down on those who gather under it
+        if (this.bare() && near >= 2 && Math.hypot(target.getX() - this.getX(), target.getZ() - this.getZ()) < STAMP_RADIUS) {
+            this.stampCooldown = 100;
+            return STAMP;
+        }
+        return 0;
+    }
+
+
+    @Override
     public int chooseAttack(LivingEntity target, double distance) {
         Vec3 from = this.origin();
         double far = Math.hypot(target.getX() - from.x, target.getZ() - from.z);
@@ -926,6 +937,9 @@ public class ComingEntity extends SoulsMob {
                     Vec3 aim = target != null ? target.position() : this.centre();
                     Vec3 lead = target != null ? target.getKnownMovement().multiply(1.0, 0.0, 1.0).scale(14.0) : Vec3.ZERO;
                     this.arm(level, aim.x + lead.x, aim.z + lead.z, 22);
+                    for (Player other : this.others()) {
+                        this.arm(level, other.getX(), other.getZ(), 26);
+                    }
                     int more = bare ? 4 : 2;
                     double turn = this.random.nextDouble() * Math.PI * 2.0;
                     for (int i = 0; i < more; i++) {
@@ -1013,7 +1027,7 @@ public class ComingEntity extends SoulsMob {
                 }
                 if (time >= RAIN_FROM && time <= RAIN_UNTIL && time % 3 == 2) {
                     // the sky of the place comes down: where they stand, where they are going, and anywhere in the hall
-                    LivingEntity target = this.getTarget();
+                    LivingEntity target = this.quarry(time / 9);
                     Vec3 centre = this.centre();
                     Vec3 at;
                     int kind = (time / 3) % 3;
@@ -1076,7 +1090,7 @@ public class ComingEntity extends SoulsMob {
                 int ray = step / GLARE_STEP;
                 if (this.glareWalls) {
                     // the lesser eyes look, one after another: each at where whoever it fights is going
-                    LivingEntity target = this.getTarget();
+                    LivingEntity target = this.quarry(ray / 2);
                     WallEyeEntity eye = null;
                     for (int i = 0; i < this.eyes.size() && eye == null; i++) {
                         WallEyeEntity next = this.eyes.get((ray * 5 + i) % this.eyes.size());

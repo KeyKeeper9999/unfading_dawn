@@ -1843,6 +1843,57 @@ public final class ClientSelfTest {
         });
         shot("38_souls_back", 5);
 
+        // 10a. what the lords do only against several: the blows that go all the way round
+        command(gone, look(-4.0, 0.5, -30, -4), summon("overseer", 0.5, 8.0, ""), "time set 6000");
+        pause(20);
+        attack(com.keykeeper.dushi.entity.OverseerEntity.class, com.keykeeper.dushi.entity.OverseerEntity.LANTERN, 24);
+        shot("39_crowd_overseer_drawn");
+        attack(com.keykeeper.dushi.entity.OverseerEntity.class, com.keykeeper.dushi.entity.OverseerEntity.LANTERN, 29);
+        shot("39_crowd_overseer_quarter");
+        attack(com.keykeeper.dushi.entity.OverseerEntity.class, com.keykeeper.dushi.entity.OverseerEntity.LANTERN, 32);
+        shot("39_crowd_overseer_half");
+        attack(com.keykeeper.dushi.entity.OverseerEntity.class, com.keykeeper.dushi.entity.OverseerEntity.LANTERN, 40);
+        shot("39_crowd_overseer_round");
+        command(gone, look(-4.0, 0.5, -30, -4), summon("gravedigger", 0.5, 8.0, ""), "time set 6000");
+        pause(20);
+        attack(com.keykeeper.dushi.entity.GravediggerEntity.class, com.keykeeper.dushi.entity.GravediggerEntity.SPADE, 32);
+        shot("39_crowd_gravedigger_half");
+        command(gone, look(-4.0, 0.5, -30, -4), summon("taskmaster", 0.5, 8.0, ""), "time set 6000");
+        pause(20);
+        attack(com.keykeeper.dushi.entity.TaskmasterEntity.class, com.keykeeper.dushi.entity.TaskmasterEntity.STAR, 35);
+        shot("39_crowd_taskmaster_struck");
+        command(gone, look(-4.0, 0.5, -30, -4), summon("stone_eater", 0.5, 8.0, ""), "time set 6000");
+        pause(20);
+        attack(com.keykeeper.dushi.entity.StoneEaterEntity.class, com.keykeeper.dushi.entity.StoneEaterEntity.THRASH, 22);
+        shot("39_crowd_stone_eater_drawn");
+        attack(com.keykeeper.dushi.entity.StoneEaterEntity.class, com.keykeeper.dushi.entity.StoneEaterEntity.THRASH, 30);
+        shot("39_crowd_stone_eater_half");
+        command(gone, look(-4.0, 0.5, -30, -4), summon("old_lanky", 0.5, 8.0, ""), "time set 6000");
+        pause(20);
+        attack(com.keykeeper.dushi.entity.OldLankyEntity.class, com.keykeeper.dushi.entity.OldLankyEntity.REEL, 35);
+        shot("39_crowd_old_lanky_half");
+        command(gone, look(-4.0, 0.5, -30, -4), summon("first_hewn", 0.5, 8.0, ",Phase:2"), "time set 6000");
+        pause(20);
+        attack(com.keykeeper.dushi.entity.FirstHewnEntity.class, com.keykeeper.dushi.entity.FirstHewnEntity.QUAKE, 31);
+        shot("39_crowd_first_hewn_struck");
+        command(gone, look(-4.0, 0.5, -30, -4), summon("elder", 0.5, 8.0, ""), "time set 6000");
+        pause(20);
+        attack(com.keykeeper.dushi.entity.ElderEntity.class, com.keykeeper.dushi.entity.ElderEntity.WAX_RING, 20);
+        shot("39_crowd_elder_half");
+        command(gone, look(-4.0, 0.5, -30, -4), summon("scorched_warden", 0.5, 8.0, ",Phase:2"), "time set 6000");
+        pause(20);
+        attack(com.keykeeper.dushi.entity.ScorchedWardenEntity.class, com.keykeeper.dushi.entity.ScorchedWardenEntity.FLARE, 27);
+        shot("39_crowd_scorched_warden_struck");
+        command(gone, look(-4.0, 0.5, -30, -4), summon("hollow_miller", 0.5, 8.0, ""), "time set 6000");
+        pause(20);
+        attack(com.keykeeper.dushi.entity.HollowMillerEntity.class, com.keykeeper.dushi.entity.HollowMillerEntity.ROUND, 36);
+        shot("39_crowd_hollow_miller_half");
+        command(gone, look(-4.0, 0.5, -30, -4), summon("wallower", 0.5, 8.0, ""), "time set 6000");
+        pause(20);
+        attack(com.keykeeper.dushi.entity.WallowerEntity.class, com.keykeeper.dushi.entity.WallowerEntity.THRASH, 33);
+        shot("39_crowd_wallower_half");
+        rest();
+
         // 10b. playing together: what one who lies, raises, or watches is shown (there is nobody to play with here: the client is
         // only told so), and a heap of ash the player has taken the shard from beside one they have not
         command(gone, "gamemode survival @p", look(0.5, 0.5, 0, 10), "clear @p", "item replace entity @p armor.chest with unfading_dawn:guard_hauberk");

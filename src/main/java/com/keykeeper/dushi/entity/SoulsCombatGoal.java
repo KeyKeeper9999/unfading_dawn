@@ -63,7 +63,10 @@ public class SoulsCombatGoal extends Goal {
             this.mob.getNavigation().moveTo(target, this.speed);
         }
         if (this.mob.canStartAttack()) {
-            int id = this.mob.chooseAttack(target, distance);
+            int id = this.mob.answerCrowd(target, distance);
+            if (id == 0) {
+                id = this.mob.chooseAttack(target, distance);
+            }
             if (id != 0) {
                 this.mob.startAttack(id);
             }

@@ -138,6 +138,16 @@ public class ChaplainEntity extends SoulsMob {
     }
 
     @Override
+    protected int crowdMove(LivingEntity target, double distance, int near) {
+        if (near >= 2 && this.wrathCooldown <= 60) {
+            this.wrathCooldown = 170;
+            return WRATH;
+        }
+        return 0;
+    }
+
+
+    @Override
     public int chooseAttack(LivingEntity target, double distance) {
         if (distance < 3.2) {
             if (this.blinkCooldown <= 0 && this.random.nextBoolean()) {
@@ -218,6 +228,8 @@ public class ChaplainEntity extends SoulsMob {
                     }
                 }
                 if (shot && target != null) {
+                // (against several, each of the three is for another of them)
+                target = this.quarry(dark ? sinceGathered / FLAMES_BETWEEN : (time - 14) / 8);
                     Vec3 from = this.getEyePosition();
                     Vec3 aim = target.getBoundingBox().getCenter().subtract(from);
                     // Lead the target a little, so standing still is not the answer but strafing is.
@@ -292,7 +304,7 @@ public class ChaplainEntity extends SoulsMob {
                         BlockPos at = BlockPos.containing(this.getX() + side.x, this.getY(), this.getZ() + side.z);
                         WitheredEntity helper = Dushi.WITHERED.get(WitheredEntity.Kind.GUARD).get().spawn(level, at, EntitySpawnReason.MOB_SUMMONED);
                         if (helper != null) {
-                            helper.setTarget(target);
+                            helper.setTarget(this.quarry(i));
                             level.sendParticles(ParticleTypes.LARGE_SMOKE, helper.getX(), helper.getY() + 1.0, helper.getZ(), 12, 0.3, 0.6, 0.3, 0.01);
                         }
                     }

@@ -74,6 +74,10 @@ public class WallowerEntity extends SoulsMob {
     private int tailCooldown;
     private double diveAngle;
 
+    /** Only against several: it goes round on the spot, tail and all. */
+    public static final int THRASH = 6;
+    private static final Round THRASH_ROUND = new Round(TAIL, 14, TAIL_DURATION, 26, 39, -360.0F);
+
     public WallowerEntity(EntityType<? extends WallowerEntity> type, Level level) {
         super(type, level);
         this.xpReward = 200;
@@ -153,6 +157,25 @@ public class WallowerEntity extends SoulsMob {
     @Override
     public double stopDistance() {
         return 2.2;
+    }
+
+    @Override
+    protected Round round(int id) {
+        return id == THRASH ? THRASH_ROUND : null;
+    }
+
+    @Override
+    protected int crowdMove(LivingEntity target, double distance, int near) {
+        return near >= 2 ? THRASH : 0;
+    }
+
+    @Override
+    protected void roundTick(ServerLevel level, int id, int time) {
+        float damage = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        this.swingRound(level, THRASH_ROUND, time, 6.6, damage * 0.9F, 1.7, "entity.overseer.swing", 0.7F);
+        if (time == THRASH_ROUND.strikes()) {
+            this.splash(level, this.position(), 200, 3.2);
+        }
     }
 
     @Override
@@ -247,10 +270,10 @@ public class WallowerEntity extends SoulsMob {
 
     /** One clot: the first at its prey, the second and third to either side of where the prey is making for. */
     private void spit(ServerLevel level, float damage, int which) {
-        LivingEntity target = this.getTarget();
+        LivingEntity target = this.quarry(which);
         Vec3 from = this.mouth();
         Vec3 aim = target != null ? target.position() : this.position().add(this.facing().scale(8.0));
-        if (target != null && which > 0) {
+        if (target != null && which > 0 && target == this.getTarget()) {
             Vec3 going = target.getKnownMovement().multiply(1.0, 0.0, 1.0);
             Vec3 side = new Vec3(-this.facing().z, 0.0, this.facing().x).scale(which == 1 ? 3.0 : -3.0);
             aim = aim.add(going.scale(14.0)).add(going.lengthSqr() > 0.004 ? Vec3.ZERO : side);

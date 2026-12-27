@@ -68,6 +68,10 @@ public class GravediggerEntity extends SoulsMob {
     private int raiseCooldown;
     private boolean rushHit;
 
+    /** Only against several: the spade brought all the way round, and earth off it in everybody's eyes. */
+    public static final int SPADE = 6;
+    private static final Round SPADE_ROUND = new Round(SWEEP, 15, SWEEP_DURATION, 26, 38, -360.0F);
+
     public GravediggerEntity(EntityType<? extends GravediggerEntity> type, Level level) {
         super(type, level);
         this.xpReward = 60;
@@ -136,6 +140,36 @@ public class GravediggerEntity extends SoulsMob {
     private int helpers(ServerLevel level) {
         return level.getEntitiesOfClass(WitheredEntity.class, this.getBoundingBox().inflate(20.0, 6.0, 20.0),
                 mob -> mob.isAlive() && MobMarkBlockEntity.homeOf(mob) == null).size();
+    }
+
+    @Override
+    protected Round round(int id) {
+        return id == SPADE ? SPADE_ROUND : null;
+    }
+
+    @Override
+    protected int crowdMove(LivingEntity target, double distance, int near) {
+        return near >= 2 ? SPADE : 0;
+    }
+
+    @Override
+    protected void roundTick(ServerLevel level, int id, int time) {
+        float damage = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        this.swingRound(level, SPADE_ROUND, time, 5.2, damage * 0.9F, 1.3, "entity.overseer.swing", 1.1F);
+        if (time == SPADE_ROUND.strikes()) {
+            for (int i = 0; i < 12; i++) {
+                double angle = i * Math.PI / 6.0;
+                this.earth(level, this.position().add(Math.cos(angle) * 4.0, 0.6, Math.sin(angle) * 4.0), 6, 0.4);
+            }
+            this.playSound(Dushi.sound("entity.gravedigger.dig"), 2.0F, 0.9F);
+        }
+    }
+
+    @Override
+    protected void struck(ServerLevel level, LivingEntity victim) {
+        if (this.attackId() == SPADE) {
+            victim.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1));
+        }
     }
 
     @Override
@@ -248,7 +282,7 @@ public class GravediggerEntity extends SoulsMob {
                         WitheredEntity helper = Dushi.WITHERED.get(WitheredEntity.Kind.TOWNSMAN).get().spawn(level, at, EntitySpawnReason.MOB_SUMMONED);
                         if (helper != null) {
                             helper.setTier(this.tier());
-                            helper.setTarget(this.getTarget());
+                            helper.setTarget(this.quarry(i));
                             this.earth(level, helper.position(), 24, 0.5);
                         }
                     }

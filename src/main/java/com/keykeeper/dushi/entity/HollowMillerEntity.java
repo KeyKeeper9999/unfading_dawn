@@ -89,6 +89,10 @@ public class HollowMillerEntity extends SoulsMob {
     private int rollStopped = -1;
     private final java.util.Set<Integer> rolledOver = new java.util.HashSet<>();
 
+    /** Only against several: what he has in his hands, all the way round. */
+    public static final int ROUND = 10;
+    private static final Round ROUND_ROUND = new Round(SWING, SWING_IMPACT - 1, SWING_DURATION, 30, 43, -360.0F);
+
     public HollowMillerEntity(EntityType<? extends HollowMillerEntity> type, Level level) {
         super(type, level);
         this.xpReward = 340;
@@ -231,6 +235,26 @@ public class HollowMillerEntity extends SoulsMob {
 
     private List<FlourCloudEntity> clouds(ServerLevel level) {
         return level.getEntitiesOfClass(FlourCloudEntity.class, this.getBoundingBox().inflate(16.0, 6.0, 16.0), cloud -> cloud.isAlive() && !cloud.lit());
+    }
+
+    @Override
+    protected Round round(int id) {
+        return id == ROUND ? ROUND_ROUND : null;
+    }
+
+    @Override
+    protected int crowdMove(LivingEntity target, double distance, int near) {
+        // (the stone, once it is in his hands, reaches all round where it is dropped)
+        if (this.carrying()) {
+            return near >= 2 ? DROP : 0;
+        }
+        return near >= 2 ? ROUND : 0;
+    }
+
+    @Override
+    protected void roundTick(ServerLevel level, int id, int time) {
+        float damage = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        this.swingRound(level, ROUND_ROUND, time, 6.0, damage * 0.9F, 1.6, "entity.overseer.swing", 0.8F);
     }
 
     @Override
@@ -431,6 +455,10 @@ public class HollowMillerEntity extends SoulsMob {
                     for (int i = 0; i < 3; i++) {
                         double angle = this.random.nextDouble() * Math.PI * 2.0;
                         double far = 3.5 + this.random.nextDouble() * 3.0;
+                        if (i < this.others().size()) {
+                            FlourCloudEntity.burst(level, this, this.others().get(i).position(), damage * 0.9F);
+                            continue;
+                        }
                         FlourCloudEntity.burst(level, this, new Vec3(aim.x + Math.cos(angle) * far, aim.y, aim.z + Math.sin(angle) * far), damage * 0.9F);
                     }
                 }

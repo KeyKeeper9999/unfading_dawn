@@ -154,6 +154,21 @@ public class HelmsmanEntity extends SoulsMob {
     }
 
     @Override
+    protected int crowdMove(LivingEntity target, double distance, int near) {
+        // the anchor goes round before he is hurt, too, when there is more than one to reach
+        if (near >= 2) {
+            this.whirlCooldown = 220;
+            return WHIRL;
+        }
+        return 0;
+    }
+
+    @Override
+    protected double besetRange() {
+        return 4.2;
+    }
+
+    @Override
     public int chooseAttack(LivingEntity target, double distance) {
         if (distance > 6.0 && distance < 20.0 && this.castCooldown <= 0 && this.hasLineOfSight(target)) {
             this.castCooldown = (this.phase() >= 2 ? 200 : 280) + this.random.nextInt(100);

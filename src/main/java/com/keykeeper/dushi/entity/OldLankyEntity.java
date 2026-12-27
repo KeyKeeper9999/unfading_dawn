@@ -33,6 +33,10 @@ public class OldLankyEntity extends LankyEntity {
     /** How many times it has called its lights in this fight. */
     private int calls;
 
+    /** Only against several: both arms out, it goes round on the spot. */
+    public static final int REEL = 4;
+    private static final Round REEL_ROUND = new Round(SWEEP, 16, SWEEP_DURATION, 28, 42, 360.0F);
+
     public OldLankyEntity(EntityType<? extends OldLankyEntity> type, Level level) {
         super(type, level);
         this.xpReward = 90;
@@ -57,6 +61,25 @@ public class OldLankyEntity extends LankyEntity {
     @Override
     public double stopDistance() {
         return super.stopDistance() * REACH_SHARE;
+    }
+
+    @Override
+    protected Round round(int id) {
+        return id == REEL ? REEL_ROUND : null;
+    }
+
+    @Override
+    protected int crowdMove(LivingEntity target, double distance, int near) {
+        return near >= 2 ? REEL : 0;
+    }
+
+    @Override
+    protected void roundTick(ServerLevel level, int id, int time) {
+        float damage = (float) this.getAttributeValue(Attributes.ATTACK_DAMAGE);
+        this.swingRound(level, REEL_ROUND, time, 6.0, damage * 0.8F, 1.4, "entity.overseer.swing", 0.9F);
+        if (time == REEL_ROUND.strikes()) {
+            this.rubble(level, this.position(), 40, 2.6);
+        }
     }
 
     @Override
@@ -106,7 +129,7 @@ public class OldLankyEntity extends LankyEntity {
             Vec3 at = this.position().add(this.facing().yRot((float) Math.toRadians(side * 90.0)).scale(3.0));
             light.setPos(at.x, at.y + 2.4, at.z);
             light.called();
-            light.setTarget(this.getTarget());
+            light.setTarget(this.quarry((side + 1) / 2));
             level.addFreshEntity(light);
             level.sendParticles(ParticleTypes.GLOW, light.getX(), light.getY() + 0.4, light.getZ(), 16, 0.3, 0.3, 0.3, 0.05);
         }

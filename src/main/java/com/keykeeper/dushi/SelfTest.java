@@ -390,27 +390,27 @@ public final class SelfTest {
         Map<EntityType<? extends SoulsMob>, int[]> plan = new LinkedHashMap<>();
         plan.put(Dushi.WITHERED.get(com.keykeeper.dushi.entity.WitheredEntity.Kind.ARCHER).get(), new int[] {1, 2});
         plan.put(Dushi.RUST_KNIGHT.get(), new int[] {1, 2, 3});
-        plan.put(Dushi.OVERSEER.get(), new int[] {1, 2, 3, 4, 5});
+        plan.put(Dushi.OVERSEER.get(), new int[] {1, 2, 3, 4, 5, 6});
         plan.put(Dushi.CHAPLAIN.get(), new int[] {1, 2, 3, 4, 5, 6});
         plan.put(Dushi.WITHERED.get(com.keykeeper.dushi.entity.WitheredEntity.Kind.BUTCHER).get(), new int[] {1, 4});
         plan.put(Dushi.WITHERED.get(com.keykeeper.dushi.entity.WitheredEntity.Kind.WATCHMAN).get(), new int[] {5, 6});
         plan.put(Dushi.CARRION_HOUND.get(), new int[] {1, 2});
-        plan.put(Dushi.GRAVEDIGGER.get(), new int[] {1, 2, 3, 4, 5});
+        plan.put(Dushi.GRAVEDIGGER.get(), new int[] {1, 2, 3, 4, 5, 6});
         // the quarry (the sapper's last move is his end: he is not alive after it)
         plan.put(Dushi.WITHERED.get(com.keykeeper.dushi.entity.WitheredEntity.Kind.DIGGER).get(), new int[] {7, 12, 1});
         plan.put(Dushi.WITHERED.get(com.keykeeper.dushi.entity.WitheredEntity.Kind.BARROWMAN).get(), new int[] {8, 11});
         plan.put(Dushi.WITHERED.get(com.keykeeper.dushi.entity.WitheredEntity.Kind.SAPPER).get(), new int[] {9, 10});
         plan.put(Dushi.BLIND_CRAWLER.get(), new int[] {3, 1, 2});
         plan.put(Dushi.UNHEWN.get(), new int[] {1, 2, 3});
-        plan.put(Dushi.FIRST_HEWN.get(), new int[] {1, 2, 3});
-        plan.put(Dushi.TASKMASTER.get(), new int[] {1, 2, 3, 4, 5});
-        plan.put(Dushi.STONE_EATER.get(), new int[] {1, 2, 3, 4, 5});
+        plan.put(Dushi.FIRST_HEWN.get(), new int[] {1, 2, 3, 4});
+        plan.put(Dushi.TASKMASTER.get(), new int[] {1, 2, 3, 4, 5, 6});
+        plan.put(Dushi.STONE_EATER.get(), new int[] {1, 2, 3, 4, 5, 6});
         // the Mire (the Weeping Mother's whirl is hers only when she is hurt, but the move itself can be asked for)
         plan.put(Dushi.BONE_PIKE.get(), new int[] {1, 2, 3});
         plan.put(Dushi.LANKY.get(), new int[] {1, 2, 3});
-        plan.put(Dushi.OLD_LANKY.get(), new int[] {1, 2, 3});
+        plan.put(Dushi.OLD_LANKY.get(), new int[] {1, 2, 3, 4});
         plan.put(Dushi.WISP.get(), new int[] {1});
-        plan.put(Dushi.WALLOWER.get(), new int[] {1, 2, 3, 4, 5});
+        plan.put(Dushi.WALLOWER.get(), new int[] {1, 2, 3, 4, 5, 6});
         plan.put(Dushi.WEEPING_MOTHER.get(), new int[] {1, 2, 3, 4, 5, 6});
         // the Black Firwood (the wakeful one's first move is his rising; the Elder falls asleep in his fifth, and the
         // moves after it are the ones he makes sleeping)
@@ -420,7 +420,7 @@ public final class SelfTest {
         plan.put(Dushi.WAXEN.get(), new int[] {1, 2});
         plan.put(Dushi.SLEEP_MOTH.get(), new int[] {1});
         plan.put(Dushi.SHATUN.get(), new int[] {1, 2, 3, 4, 5, 6, 7});
-        plan.put(Dushi.ELDER.get(), new int[] {1, 2, 3, 4, 5, 6, 7, 8});
+        plan.put(Dushi.ELDER.get(), new int[] {1, 2, 3, 4, 5, 6, 7, 8, 9});
         // the Morning Wharf (the crab's first move is its coming up, the Capsized's its getting up)
         plan.put(Dushi.DOCKHAND.get(), new int[] {1, 2, 3});
         plan.put(Dushi.HARPOONER.get(), new int[] {1, 2, 3});
@@ -439,8 +439,8 @@ public final class SelfTest {
         plan.put(Dushi.SCARECROW.get(), new int[] {2, 3});
         plan.put(Dushi.STOOK.get(), new int[] {2, 3});
         plan.put(Dushi.SUNGAZER.get(), new int[] {1, 2});
-        plan.put(Dushi.SCORCHED_WARDEN.get(), new int[] {1, 2, 3, 4, 5, 6, 7});
-        plan.put(Dushi.HOLLOW_MILLER.get(), new int[] {1, 2, 3, 4, 5, 6, 7, 8, 9});
+        plan.put(Dushi.SCORCHED_WARDEN.get(), new int[] {1, 2, 3, 4, 5, 6, 7, 8});
+        plan.put(Dushi.HOLLOW_MILLER.get(), new int[] {1, 2, 3, 4, 10, 5, 6, 7, 8, 9});
         // the Sky Beneath (the Bolt's fifth move is its tearing off the rod, and the rest are made on its legs; the
         // Coming's sixth is the loss of its mask and its coming out of the rock, and the rest are made out of it)
         plan.put(Dushi.USHER.get(), new int[] {1, 2});
