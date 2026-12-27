@@ -229,6 +229,7 @@ public final class DushiClient {
     static void registerPayloadHandlers(RegisterClientPayloadHandlersEvent event) {
         event.register(Net.OpenHearth.TYPE, (payload, context) -> {
             HearthScreen.stops = payload.stops();
+            HearthScreen.open = payload.open();
             Minecraft.getInstance().gui.setScreen(new HearthScreen());
         });
         event.register(Net.OpenShop.TYPE, (payload, context) -> Minecraft.getInstance().gui.setScreen(new ShopScreen(payload)));

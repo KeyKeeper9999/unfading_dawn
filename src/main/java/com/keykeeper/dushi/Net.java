@@ -112,17 +112,17 @@ public final class Net {
         }
     }
 
-    /** A hearth the player may travel to: what it is called (HearthBlock.Site), where it stands, whether it is the one they sit by. */
-    public record Stop(String site, BlockPos pos, boolean here) {
+    /** A hearth the player may travel to: what it is called (HearthBlock.Site), where it stands, whether it is the one they sit by, and which picture of the map it is on (TravelMap: 0 the ground, 1 what lies under it, -1 none). */
+    public record Stop(String site, BlockPos pos, boolean here, int layer) {
         public static final StreamCodec<ByteBuf, Stop> CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, Stop::site, BlockPos.STREAM_CODEC, Stop::pos,
-                ByteBufCodecs.BOOL, Stop::here, Stop::new);
+                ByteBufCodecs.BOOL, Stop::here, ByteBufCodecs.VAR_INT, Stop::layer, Stop::new);
     }
 
-    /** Server to client: the player sat down at a hearth, show the level-up screen; with it, every hearth they have rested at. */
-    public record OpenHearth(BlockPos pos, List<Stop> stops) implements CustomPacketPayload {
+    /** Server to client: the player sat down at a hearth, show the level-up screen; with it, every hearth they have rested at, and which places of the map are open (a bit for each: TravelMap; 0 in a world that is not the map's). */
+    public record OpenHearth(BlockPos pos, List<Stop> stops, int open) implements CustomPacketPayload {
         public static final Type<OpenHearth> TYPE = new Type<>(Dushi.id("open_hearth"));
         public static final StreamCodec<ByteBuf, OpenHearth> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, OpenHearth::pos,
-                Stop.CODEC.apply(ByteBufCodecs.list()), OpenHearth::stops, OpenHearth::new);
+                Stop.CODEC.apply(ByteBufCodecs.list()), OpenHearth::stops, ByteBufCodecs.VAR_INT, OpenHearth::open, OpenHearth::new);
 
         @Override
         public Type<OpenHearth> type() {

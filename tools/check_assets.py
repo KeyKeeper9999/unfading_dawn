@@ -105,6 +105,17 @@ for kind in kinds + ['blind_crawler', 'unhewn', 'unhewn_glow', 'first_hewn', 'fi
                      'usher', 'usher_glow', 'stray_shadow', 'stray_shadow_glow', 'longarm', 'longarm_glow', 'handwalker', 'handwalker_glow', 'deepling',
                      'deepling_glow', 'gut', 'gut_glow', 'clockhand', 'clockhand_glow', 'bolt', 'bolt_glow', 'coming', 'coming_glow']:
     need(f'{A}/textures/entity/{kind}.png', 'entity texture')
+# the map to travel by (tools/gen_travel_map.py): its pictures, the names of its places, and a place on it for every named hearth
+table = [l.split() for l in open(f'src/main/resources/data/{M}/travel_map.txt')]
+for picture in ['ground', 'under'] + [f'fog_{p[1]}' for p in table if p[0] == 'zone' and p[3] != '-']:
+    need(f'{A}/textures/gui/travel/{picture}.png', 'picture of the map to travel by')
+for p in table:
+    for l, d in lang.items():
+        if p[0] == 'zone' and f'place.{M}.{p[1]}' not in d:
+            problems.append(f'{l}: no name for the place {p[1]}')
+named = set(re.findall(r'[A-Z_]+\("(\w+)"\)', re.search(r'enum Site.*?;', open(f'{J}/block/HearthBlock.java').read(), re.S).group(0))) - {'none'}
+if named != {p[1] for p in table if p[0] == 'site'}:
+    problems.append(f'the named hearths and those of the map to travel by differ: {sorted(named ^ {p[1] for p in table if p[0] == "site"})}')
 sounds = json.load(open(f'{A}/sounds.json'))
 registered = set(re.findall(r'"((?:entity|ui|block|item|player|music|ambient)\.[\w.]+)"', main[main.index('SOUND_NAMES'):main.index('static {', main.index('SOUND_NAMES'))]))
 used = set(re.findall(r'sound\("([\w.]+)"\)', ''.join(open(f).read() for f in glob.glob(f'{J}/**/*.java', recursive=True))))
