@@ -1,0 +1,473 @@
+commit e4dcaec35f98180c3f8dfe70af5dfd48fe09c938
+switches: client map mapshots
+RESULT: LOOK (2)
+  - server: 1 suspicious test lines
+  - server: what the checks say changed (see the end)
+
+== BUILD
+ok, unfading_dawn.jar 40339 KB
+
+== SERVER
+273 test lines
+reached its end: yes
+spawned 68 of 68 mobs
+spawn eggs: 69, weapons: 43, shields: 13, spells: 17, sounds: 381
+mobs fought: 68; dead after the fight: withered_prisoner, withered_guard, withered_archer, withered_acolyte, withered_townsman, withered_butcher, withered_watchman, withered_digger, withered_barrowman, withered_sapper, withered_drowned, rust_knight, carrion_hound, gravedigger, blind_crawler, unhewn, bone_pike, lanky, wisp, wakeful, sleep_moth, dockhand, harpooner, sungazer, stray_shadow, longarm, handwalker, deepling, clockhand, keykeeper, overseer; made no move: withered_prisoner, withered_guard, carrion_hound, sand_crab, skua
+drills: 55; moves not finished: withered_sapper 1/2
+suspicious lines:
+  clock: a wrong key refused=true, seven keys went in and stayed=true, the clock runs=true, the keys are used up=true
+game errors: none
+
+== CLIENT
+680 test lines, 653 pictures
+reached its end: yes
+missing resources: none
+  sludge: 21 pools
+  burden in chaplain: 24.0/70.0 medium
+  burden in netherite with the great key and the tower shield: 75.4/70.0 over
+  roll, 4 ticks in: pose=SWIMMING rollTicks=8
+  roll: moved 6.45 blocks, pose=STANDING forced=null rollTicks=0 stamina 100.0 -> 100.0
+  roll, server side: pose=STANDING forced=null rollTicks=0
+  after death: souls=0 lost=777 main hand=unfading_dawn:longsword off hand=unfading_dawn:guard_shield flask=unfading_dawn:warmth_flask
+  after walking into the stain: souls=777 lost=0
+  outpost: found at 40, 66, -168 turned 180
+  stockade: found at -168, 68, 40 turned 180
+  rest near the stockade: 14 marks reset
+game errors: none
+
+== MAP
+saved: yes
+High_Stockade.zip: 13182 KB
+  plan 492x194x1012, box BoundingBox{minX=-552, minY=9, minZ=-273, maxX=459, maxY=130, maxZ=218}, the world's ground under the origin is Block{minecraft:grass_block}, over it Block{minecraft:air}
+  cleared 858272 blocks of forest in 28135 ms
+  blocks set in 43992 ms
+  biomes: 326 boxes, 1514040 cells changed, 0 failed
+  rules set: time 18000, regeneration false, game type ADVENTURE, spawn RespawnData[globalPos=ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=0, y=10, z=0}, yaw=90.0, pitch=0.0]
+  what stands in the world: {BannerBlockEntity=20, BarrelBlockEntity=274, BellBlockEntity=1, BlastFurnaceBlockEntity=1, CampfireBlockEntity=45, ChestBlockEntity=74, DecoratedPotBlockEntity=9, LecternBlockEntity=2, MobMarkBlockEntity=406, SkullBlockEntity=32, S ...
+  saved=true, done
+light probes: 86
+game errors: none
+
+== MAPCLIENT
+772 test lines, 318 pictures
+reached its end: yes
+missing resources: none
+  menu reached, 363 views, opening High_Stockade
+  the world is called "Вышний Острог"
+  after a while: at 0, 10, 0, health 20.0, on the ground true
+  on the server: game mode ADVENTURE, respawn RespawnData[globalPos=ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=0, y=10, z=0}, yaw=90.0, pitch=0.0], players harm each other false
+  lever at -25, 11, -1 is Block{minecraft:lever}, thrown: Success; the door at -24, 10, 0 was Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=true,powered=true]
+  lever at -317, 19, 15 is Block{minecraft:lever}, thrown: Success; the door at -316, 18, 16 was Block{minecraft:iron_door}[facing=east,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=east,half=lower,hinge=left,open=true,powered=true]
+  lever at -434, 36, 9 is Block{minecraft:lever}, thrown: Success; the door at -433, 35, 10 was Block{minecraft:iron_door}[facing=east,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=east,half=lower,hinge=left,open=true,powered=true]
+  lever at -441, 36, 38 is Block{minecraft:lever}, thrown: Success; the door at -440, 35, 39 was Block{minecraft:iron_door}[facing=south,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=south,half=lower,hinge=left,open=true,powered=true]
+  lever at -455, 33, 59 is Block{minecraft:lever}, thrown: Success; the door at -454, 32, 60 was Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=true,powered=true]
+  lever at -21, 5, 155 is Block{minecraft:lever}, thrown: Success; the door at -20, 4, 156 was Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=true,powered=true]
+  lever at 19, 11, -186 is Block{minecraft:lever}, thrown: Success; the door at 20, 10, -185 was Block{minecraft:iron_door}[facing=south,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=south,half=lower,hinge=left,open=true,powered=true]
+  lever at -153, 11, 117 is Block{minecraft:lever}, thrown: Success; the door at -154, 10, 118 was Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=west,half=lower,hinge=left,open=true,powered=true]
+  lever at -109, -2, 178 is Block{minecraft:lever}, thrown: Success; the door at -108, -3, 179 was Block{minecraft:iron_door}[facing=east,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=east,half=lower,hinge=left,open=true,powered=true]
+  lever at -135, 11, -230 is Block{minecraft:lever}, thrown: Success; the door at -134, 10, -231 was Block{minecraft:iron_door}[facing=north,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=north,half=lower,hinge=left,open=true,powered=true]
+  lever at 92, 11, 33 is Block{minecraft:lever}, thrown: Success; the door at 93, 10, 34 was Block{minecraft:iron_door}[facing=east,half=lower,hinge=left,open=false,powered=false], is Block{minecraft:iron_door}[facing=east,half=lower,hinge=left,open=true,powered=true]
+  killed unfading_dawn:gravedigger: the seal at -143, 10, 1 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:overseer: the seal at -393, 26, 18 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:chaplain: the seal at -496, 35, -8 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:taskmaster: the seal at -18, -3, 189 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:stone_eater: the seal at -94, -3, 180 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:wallower: the seal at -56, 10, -201 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:weeping_mother: the seal at 40, 10, -221 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:shatun: the seal at -258, 10, -167 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:elder: the seal at -129, 10, -208 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:helmsman: the seal at 182, 12, -37 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:capsized: the seal at 259, 9, 29 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:scorched_warden: the seal at -144, 10, 161 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:hollow_miller: the seal at -115, 10, 89 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:bolt: the seal at 170, -47, 141 was Block{unfading_dawn:fog_gate}[axis=z,sealed=true], is Block{minecraft:air}
+  killed unfading_dawn:coming: the seal at 231, -41, 137 was Block{unfading_dawn:fog_gate}[axis=x,sealed=true], is Block{minecraft:air}
+  gate at -18, 10, 55: holds without its key=true, opens with it=true
+  gate at -18, 10, -56: holds without its key=true, opens with it=true
+  gate at -151, 10, -8: holds without its key=true, opens with it=true
+  gate at 4, 10, 1: holds without its key=true, opens with it=true
+  gate at -152, 10, 7: holds without its key=true, opens with it=true
+  gate at -12, -3, 202: holds without its key=true, opens with it=true
+  gate at -45, -3, 190: holds without its key=true, opens with it=true
+  gate at 62, 10, -221: holds without its key=true, opens with it=true
+  travel: rested at yard -7, 10, 0 (Block{unfading_dawn:hearth}), seat -7, 10, -1: Success
+  travel: rested at keeper -270, 18, 3 (Block{unfading_dawn:hearth}), seat -270, 18, 2: Success
+  travel: the client knows of 2 hearths, screen is HearthScreen
+  travel: the borough and the stockade: open are posad stockade quarry mire firwood wharf stubble under_sky; 2 of 2 hearths on the map
+  travel: the gate of the quarry opened, 0 blocks
+  travel: the gate of the mire opened, 0 blocks
+  travel: rested at sump -15, -3, 202 (Block{unfading_dawn:hearth}), seat -15, -3, 201: Success
+  travel: the quarry and the mire opened: open are posad stockade quarry mire firwood wharf stubble under_sky; 3 of 3 hearths on the map
+  travel: rested at yard -7, 10, 0 (Block{unfading_dawn:hearth}), seat -7, 10, -1: Success
+  travel: rested at lodge -102, 10, -11 (Block{unfading_dawn:hearth}), seat -102, 10, -12: Success
+  travel: rested at keeper -270, 18, 3 (Block{unfading_dawn:hearth}), seat -270, 18, 2: Success
+  travel: rested at smithy -406, 32, -16 (Block{unfading_dawn:hearth}), seat -406, 32, -17: Success
+  travel: rested at sacristy -466, 35, 46 (Block{unfading_dawn:hearth}), seat -465, 35, 46: Success
+  travel: rested at terrace -505, 35, -17 (Block{unfading_dawn:hearth}), seat -505, 35, -18: Success
+  travel: rested at maw -21, 4, 128 (Block{unfading_dawn:hearth}), seat -21, 4, 127: Success
+  travel: rested at sump -15, -3, 202 (Block{unfading_dawn:hearth}), seat -15, -3, 201: Success
+  travel: rested at ferry -28, 10, -128 (Block{unfading_dawn:hearth}), seat -28, 10, -129: Success
+  travel: rested at mill -56, 10, -207 (Block{unfading_dawn:hearth}), seat -56, 10, -208: Success
+  travel: rested at old_fir -163, 10, -66 (Block{unfading_dawn:hearth}), seat -163, 10, -67: Success
+  travel: rested at skete -233, 10, -184 (Block{unfading_dawn:hearth}), seat -233, 10, -185: Success
+  travel: rested at reliquary -112, 10, -209 (Block{unfading_dawn:hearth}), seat -112, 10, -210: Success
+  travel: rested at harbour 97, 10, -24 (Block{unfading_dawn:hearth}), seat 97, 10, -25: Success
+  travel: rested at karbas 170, 10, -148 (Block{unfading_dawn:hearth}), seat 170, 10, -149: Success
+  travel: rested at lighthouse 244, 12, 52 (Block{unfading_dawn:hearth}), seat 244, 12, 51: Success
+  travel: rested at balk -172, 10, 40 (Block{unfading_dawn:hearth}), seat -172, 10, 39: Success
+  travel: rested at kiln -124, 10, 172 (Block{unfading_dawn:hearth}), seat -124, 10, 171: Success
+  travel: rested at granary -114, 10, 83 (Block{unfading_dawn:hearth}), seat -114, 10, 82: Success
+  travel: rested at brink 50, -43, 191 (Block{unfading_dawn:hearth}), seat 50, -43, 190: Success
+  travel: rested at works 188, -41, 143 (Block{unfading_dawn:hearth}), seat 188, -41, 142: Success
+  travel: rested at tear 203, -41, 159 (Block{unfading_dawn:hearth}), seat 203, -41, 158: Success
+  travel: everything: open are posad stockade quarry mire firwood wharf stubble under_sky; 22 of 22 hearths on the map
+  travel: the light of the yard clicked: true
+  travel: now at -7, 10, -1, 1 from the yard's hearth, time 18000
+game errors: none
+
+== AGAINST THE RUN BEFORE (lines by topic, pictures by name, the server checks with numbers left out)
+  new in client#shots: 01_withered 02_withered_raise 02_withered_strike 03_withered_guard_and_bow 03_withered_side 04_knight_keykeeper 05_knight_chop_raise 05_knight_chop_strike 05_knight_lunge 06_knight_guard_front 06_knight_guard_side 06_knight_sweep_side 07_knight_back 08_overseer 09_overseer_raise 10_overseer_strike 11_overseer_sweep 12_overseer_strike_side 13_overseer_back 14_overseer_roar_night 15_overseer_chain_night 16_chaplain 17_chaplain_spears 18_chaplain_wrath 19_chaplain_censer 20_chaplain_litany_side 21_chaplain_call_night 21_chaplain_flames_gather_night 21_chaplain_flames_throw_night 22_items 23_blocks 24_blocks_night 25_first_person_hud 26_player_front 27_player_back 28_blocking_back 29_blocking_front 30_blocking_first_person 31_armour_chaplain_back 31_armour_chaplain_front 31_armour_guard_back 31_armour_guard_front 31_armour_mason_back 31_armour_mason_front 31_armour_oilskin_back 31_armour_oilskin_front 31_armour_prisoner_back 31_armour_prisoner_front 31_armour_reaper_back 31_armour_reaper_front 31_armour_rust_back 31_armour_rust_front 31_armour_scale_back 31_armour_scale_front 31_armour_vigil_back 31_armour_vigil_front 31_armour_winder_back 31_armour_winder_front 31_held_battle_axe_fron ...
+  client:after: 0 -> 2 lines
+  client:burden: 0 -> 2 lines
+  client:only: 1 -> 0 lines
+  client:outpost: 0 -> 1 lines
+  client:rest: 0 -> 1 lines
+  client:roll: 0 -> 3 lines
+  client:shot: 5 -> 653 lines
+  client:sludge: 0 -> 1 lines
+  client:stockade: 0 -> 1 lines
+  client:tooltip: 0 -> 12 lines
+  client:waiting: 2 -> 1 lines
+  new in mapclient#shots: m00_as_player_at_the_gate m00_as_player_waking m04_yard_from_above m05_yard_gate m06_low_street_west m07_low_street_east m08_west_alley m09_alley_turn m100_mire_gallows m101_mire_log_road_south m102_mire_weir_door m103_mire_weir m104_mire_weir_from_above m105_mire_mill m106_mire_wood m107_mire_wood_from_above m108_mire_ridge_door m109_mire_isle_door m10_house_inside m110_mire_isle m111_mire_grove m113_firwood_wicket_from_the_yard m115_firwood_passage m116_firwood_old_fir m117_firwood_old_fir_up m118_firwood_track m119_firwood_under_the_firs m11_high_street_gate m120_firwood_stakes m121_firwood_shrine m122_firwood_from_above m123_firwood_den_door m124_firwood_den m125_firwood_den_from_above m126_skete_edge m127_skete_vigil_from_behind m128_skete_vigil_from_the_side m129_skete_vigil_faces m12_high_street_north m130_skete_west_lane m131_skete_wax_yard m132_skete_from_above m133_skete_white_tent m134_skete_white_tent_from_above m135_skete_in_the_white_tent m136_skete_white_tent_roof m137_skete_candle_store m139_shore_sea_gate_from_the_yard m13_east_alley m141_shore_passage_bend m142_shore_out_of_the_passage m143_shore_sea_lane m144_shore_back_street m145_shore_quay_east m146_shore_quay ...
+  mapclient:alley_turn: 0 -> 1 lines
+  mapclient:arrival_from_outside: 0 -> 1 lines
+  mapclient:as_player_at_the_gate: 0 -> 1 lines
+  mapclient:as_player_waking: 0 -> 1 lines
+  mapclient:bridge_from_the_side: 0 -> 1 lines
+  mapclient:butchers_shop: 0 -> 1 lines
+  mapclient:cathedral_from_north_east: 0 -> 1 lines
+  mapclient:causeway: 0 -> 1 lines
+  mapclient:cells_debtor: 0 -> 1 lines
+  mapclient:church_lane: 0 -> 1 lines
+  mapclient:churchyard: 0 -> 1 lines
+  mapclient:churchyard_from_above: 0 -> 1 lines
+  mapclient:clock_end: 0 -> 2 lines
+  mapclient:clock_figure_far: 0 -> 2 lines
+  mapclient:clock_figure_foot: 0 -> 2 lines
+  mapclient:clock_figure_mid: 0 -> 2 lines
+  mapclient:clock_rise_a: 0 -> 2 lines
+  mapclient:clock_rise_b: 0 -> 2 lines
+  mapclient:clock_rope: 0 -> 3 lines
+  mapclient:clock_scene_a: 0 -> 2 lines
+  mapclient:clock_scene_b: 0 -> 2 lines
+  mapclient:clock_scene_c: 0 -> 2 lines
+  mapclient:clock_scene_d: 0 -> 2 lines
+  mapclient:clock_scene_e: 0 -> 2 lines
+  mapclient:clock_seat_a: 0 -> 3 lines
+  mapclient:clock_seat_b: 0 -> 2 lines
+  mapclient:clock_seat_c: 0 -> 2 lines
+  mapclient:clock_seat_d: 0 -> 2 lines
+  mapclient:clock_up_belfry: 0 -> 3 lines
+  mapclient:clock_up_bellman: 0 -> 3 lines
+  mapclient:clock_up_dial: 0 -> 3 lines
+  mapclient:clock_up_door: 0 -> 3 lines
+  mapclient:clock_up_far: 0 -> 3 lines
+  mapclient:clock_up_inside: 0 -> 3 lines
+  mapclient:clock_up_roof: 0 -> 3 lines
+  mapclient:clock_up_seat: 0 -> 3 lines
+  mapclient:clock_up_south: 0 -> 3 lines
+  mapclient:crypt_hall: 0 -> 1 lines
+  mapclient:depths_before_the_tear: 0 -> 1 lines
+  mapclient:depths_behind_the_pendulum: 0 -> 1 lines
+  mapclient:depths_beyond: 0 -> 1 lines
+  mapclient:depths_brink_east: 0 -> 1 lines
+  mapclient:depths_brink_up: 0 -> 1 lines
+  mapclient:depths_cross_leg: 0 -> 1 lines
+  mapclient:depths_east_chamber: 0 -> 1 lines
+  mapclient:depths_first_flight: 0 -> 1 lines
+  mapclient:depths_first_wheel: 0 -> 1 lines
+  mapclient:depths_flight_from_below: 0 -> 1 lines
+  mapclient:depths_from_the_brink: 0 -> 1 lines
+  mapclient:depths_grate_from_the_sump: 0 -> 1 lines
+  mapclient:depths_hearth_by_the_tear: 0 -> 1 lines
+  mapclient:depths_hearth_room: 0 -> 1 lines
+  mapclient:depths_long_way_east: 0 -> 1 lines
+  mapclient:depths_out_of_the_drift: 0 -> 1 lines
+  mapclient:depths_pit: 0 -> 1 lines
+  mapclient:depths_raw_rock: 0 -> 1 lines
+  mapclient:depths_side_pit: 0 -> 1 lines
+  mapclient:depths_spire: 0 -> 1 lines
+  mapclient:depths_stair_behind: 0 -> 1 lines
+  mapclient:depths_steps: 0 -> 1 lines
+  mapclient:depths_still_water: 0 -> 1 lines
+  mapclient:depths_tear_coming_out: 0 -> 2 lines
+  mapclient:depths_tear_crack: 0 -> 2 lines
+  mapclient:depths_tear_crack_aslant: 0 -> 2 lines
+  mapclient:depths_tear_from_above: 0 -> 2 lines
+  mapclient:depths_tear_from_the_door: 0 -> 2 lines
+  mapclient:depths_tear_great_eye: 0 -> 2 lines
+  mapclient:depths_tear_out: 0 -> 2 lines
+  mapclient:depths_tear_out_aslant: 0 -> 2 lines
+  mapclient:depths_tear_out_eyes: 0 -> 2 lines
+  mapclient:depths_tear_out_eyes_east: 0 -> 2 lines
+  mapclient:depths_tear_strayed: 0 -> 2 lines
+  mapclient:depths_tear_up: 0 -> 2 lines
+  mapclient:depths_tear_way_out: 0 -> 2 lines
+  mapclient:depths_the_jump: 0 -> 1 lines
+  mapclient:depths_thin_way: 0 -> 1 lines
+  mapclient:depths_to_the_works: 0 -> 1 lines
+  mapclient:depths_water_from_above: 0 -> 1 lines
+  mapclient:depths_water_middle: 0 -> 1 lines
+  mapclient:depths_water_sky: 0 -> 1 lines
+  mapclient:depths_water_sky_aslant: 0 -> 1 lines
+  mapclient:depths_water_wall: 0 -> 1 lines
+  mapclient:depths_way_to_the_cache: 0 -> 1 lines
+  mapclient:depths_west_chamber: 0 -> 1 lines
+  mapclient:depths_winding_way_west: 0 -> 1 lines
+  mapclient:depths_works_axle: 0 -> 1 lines
+  mapclient:depths_works_from_above: 0 -> 1 lines
+  mapclient:depths_works_from_the_door: 0 -> 1 lines
+  mapclient:depths_works_sky: 0 -> 1 lines
+  mapclient:depths_works_wheel: 0 -> 1 lines
+  mapclient:east_alley: 0 -> 1 lines
+  mapclient:firwood_den: 0 -> 1 lines
+  mapclient:firwood_den_door: 0 -> 1 lines
+  mapclient:firwood_den_from_above: 0 -> 1 lines
+  mapclient:firwood_from_above: 0 -> 1 lines
+  mapclient:firwood_old_fir: 0 -> 1 lines
+  mapclient:firwood_old_fir_up: 0 -> 1 lines
+  mapclient:firwood_passage: 0 -> 1 lines
+  mapclient:firwood_shrine: 0 -> 1 lines
+  mapclient:firwood_stakes: 0 -> 1 lines
+  mapclient:firwood_track: 0 -> 1 lines
+  mapclient:firwood_under_the_firs: 0 -> 1 lines
+  mapclient:firwood_wicket_from_the_yard: 0 -> 1 lines
+  mapclient:fortress_from_the_gorge: 0 -> 1 lines
+  mapclient:from_the_belfry: 0 -> 1 lines
+  mapclient:gate: 0 -> 8 lines
+  mapclient:gorge_under_the_bridge: 0 -> 1 lines
+  mapclient:great_bridge: 0 -> 1 lines
+  mapclient:great_window_outside: 0 -> 1 lines
+  mapclient:high_street_gate: 0 -> 1 lines
+  mapclient:high_street_north: 0 -> 1 lines
+  mapclient:house_inside: 0 -> 1 lines
+  mapclient:into_the_city: 0 -> 1 lines
+  mapclient:keeper_room: 0 -> 1 lines
+  mapclient:killed: 0 -> 15 lines
+  mapclient:lever: 0 -> 11 lines
+  mapclient:lodge: 0 -> 1 lines
+  mapclient:low_street_east: 0 -> 1 lines
+  mapclient:low_street_west: 0 -> 1 lines
+  mapclient:lower_fortress_from_the_bridge: 0 -> 1 lines
+  mapclient:lower_fortress_from_the_west: 0 -> 1 lines
+  mapclient:lych_gate: 0 -> 1 lines
+  mapclient:market_from_above: 0 -> 1 lines
+  mapclient:market_from_the_south: 0 -> 1 lines
+  mapclient:mire_drowned_end: 0 -> 1 lines
+  mapclient:mire_drowned_end_from_above: 0 -> 1 lines
+  mapclient:mire_ferryman: 0 -> 1 lines
+  mapclient:mire_gallows: 0 -> 1 lines
+  mapclient:mire_gate_from_the_street: 0 -> 1 lines
+  mapclient:mire_grove: 0 -> 1 lines
+  mapclient:mire_houses_south: 0 -> 1 lines
+  mapclient:mire_hut: 0 -> 1 lines
+  mapclient:mire_isle: 0 -> 1 lines
+  mapclient:mire_isle_door: 0 -> 1 lines
+  mapclient:mire_loft: 0 -> 1 lines
+  mapclient:mire_log_road_north: 0 -> 1 lines
+  mapclient:mire_log_road_south: 0 -> 1 lines
+  mapclient:mire_marsh_from_above: 0 -> 1 lines
+  mapclient:mire_mill: 0 -> 1 lines
+  mapclient:mire_out_of_the_gate: 0 -> 1 lines
+  mapclient:mire_ridge_door: 0 -> 1 lines
+  mapclient:mire_street_from_the_water: 0 -> 1 lines
+  mapclient:mire_weir: 0 -> 1 lines
+  mapclient:mire_weir_door: 0 -> 1 lines
+  mapclient:mire_weir_from_above: 0 -> 1 lines
+  mapclient:mire_wood: 0 -> 1 lines
+  mapclient:mire_wood_from_above: 0 -> 1 lines
+  mapclient:nave: 0 -> 1 lines
+  mapclient:near_the_bolt: 0 -> 1 lines
+  mapclient:near_the_capsized: 0 -> 1 lines
+  mapclient:near_the_chaplain: 0 -> 1 lines
+  mapclient:near_the_coming: 0 -> 1 lines
+  mapclient:near_the_elder: 0 -> 1 lines
+  mapclient:near_the_gravedigger: 0 -> 1 lines
+  mapclient:near_the_helmsman: 0 -> 1 lines
+  mapclient:near_the_hollow_miller: 0 -> 1 lines
+  mapclient:near_the_overseer: 0 -> 1 lines
+  mapclient:near_the_scorched_warden: 0 -> 1 lines
+  mapclient:near_the_shatun: 0 -> 1 lines
+  mapclient:near_the_stone_eater: 0 -> 1 lines
+  mapclient:near_the_taskmaster: 0 -> 1 lines
+  mapclient:near_the_wallower: 0 -> 1 lines
+  mapclient:near_the_weeping_mother: 0 -> 1 lines
+  mapclient:out_of_the_tunnel: 0 -> 1 lines
+  mapclient:quarry_breach: 0 -> 1 lines
+  mapclient:quarry_breach_door: 0 -> 1 lines
+  mapclient:quarry_breach_door_from_inside: 0 -> 1 lines
+  mapclient:quarry_breach_from_the_north: 0 -> 1 lines
+  mapclient:quarry_carver: 0 -> 1 lines
+  mapclient:quarry_crack: 0 -> 1 lines
+  mapclient:quarry_drift: 0 -> 1 lines
+  mapclient:quarry_eyes: 0 -> 1 lines
+  mapclient:quarry_face: 0 -> 1 lines
+  mapclient:quarry_face_close: 0 -> 1 lines
+  mapclient:quarry_field: 0 -> 1 lines
+  mapclient:quarry_from_the_eye: 0 -> 1 lines
+  mapclient:quarry_gallery: 0 -> 1 lines
+  mapclient:quarry_gallery_end: 0 -> 1 lines
+  mapclient:quarry_gate_from_the_street: 0 -> 1 lines
+  mapclient:quarry_grating: 0 -> 1 lines
+  mapclient:quarry_hall_floor: 0 -> 1 lines
+  mapclient:quarry_hall_from_the_gallery: 0 -> 1 lines
+  mapclient:quarry_hall_up: 0 -> 1 lines
+  mapclient:quarry_hill_from_the_town: 0 -> 1 lines
+  mapclient:quarry_lane: 0 -> 1 lines
+  mapclient:quarry_maw: 0 -> 1 lines
+  mapclient:quarry_out_of_the_mouth: 0 -> 1 lines
+  mapclient:quarry_pit_from_above: 0 -> 1 lines
+  mapclient:quarry_pit_from_the_lane: 0 -> 1 lines
+  mapclient:quarry_shaft_down: 0 -> 1 lines
+  mapclient:quarry_shaft_foot: 0 -> 1 lines
+  mapclient:quarry_shop: 0 -> 1 lines
+  mapclient:quarry_shop_row: 0 -> 1 lines
+  mapclient:quarry_stair: 0 -> 1 lines
+  mapclient:quarry_sump: 0 -> 1 lines
+  mapclient:quarry_wheel: 0 -> 1 lines
+  mapclient:quarry_workings: 0 -> 1 lines
+  mapclient:road_to_the_tunnel: 0 -> 1 lines
+  mapclient:roused: 0 -> 1 lines
+  mapclient:set: 0 -> 1 lines
+  mapclient:shambles: 0 -> 1 lines
+  mapclient:shard_yard: 0 -> 1 lines
+  mapclient:shore_back_street: 0 -> 1 lines
+  mapclient:shore_causeway: 0 -> 1 lines
+  mapclient:shore_from_the_gallery: 0 -> 1 lines
+  mapclient:shore_from_the_gallery_to_the_port: 0 -> 1 lines
+  mapclient:shore_harbour_office: 0 -> 1 lines
+  mapclient:shore_karbas: 0 -> 1 lines
+  mapclient:shore_lamp_room: 0 -> 1 lines
+  mapclient:shore_lighthouse_foot: 0 -> 1 lines
+  mapclient:shore_lighthouse_from_the_pier: 0 -> 1 lines
+  mapclient:shore_lighthouse_inside: 0 -> 1 lines
+  mapclient:shore_long_pier: 0 -> 1 lines
+  mapclient:shore_mole: 0 -> 1 lines
+  mapclient:shore_mole_gap: 0 -> 1 lines
+  mapclient:shore_out_of_the_passage: 0 -> 1 lines
+  mapclient:shore_passage_bend: 0 -> 1 lines
+  mapclient:shore_pier_looking_back: 0 -> 1 lines
+  mapclient:shore_port_from_above: 0 -> 1 lines
+  mapclient:shore_quay_east: 0 -> 1 lines
+  mapclient:shore_quay_west: 0 -> 1 lines
+  mapclient:shore_roads: 0 -> 1 lines
+  mapclient:shore_roads_from_the_spit: 0 -> 1 lines
+  mapclient:shore_sea_gate_from_the_yard: 0 -> 1 lines
+  mapclient:shore_sea_lane: 0 -> 1 lines
+  mapclient:shore_shoal: 0 -> 1 lines
+  mapclient:shore_shoal_from_above: 0 -> 1 lines
+  mapclient:shore_spit_far_arm: 0 -> 1 lines
+  mapclient:shore_spit_from_above: 0 -> 1 lines
+  mapclient:shore_spit_from_its_root: 0 -> 1 lines
+  mapclient:shore_spit_wet_sand: 0 -> 1 lines
+  mapclient:shore_strand: 0 -> 1 lines
+  mapclient:shore_strand_to_the_arch: 0 -> 1 lines
+  mapclient:shore_the_daybreak_deck: 0 -> 1 lines
+  mapclient:shore_the_daybreak_deck_to_the_bow: 0 -> 1 lines
+  mapclient:shore_the_daybreak_from_above: 0 -> 1 lines
+  mapclient:shore_the_daybreak_from_the_pier: 0 -> 1 lines
+  mapclient:shore_the_daybreak_gangway: 0 -> 1 lines
+  mapclient:shot: 3 -> 318 lines
+  mapclient:skete_candle_store: 0 -> 1 lines
+  mapclient:skete_edge: 0 -> 1 lines
+  mapclient:skete_from_above: 0 -> 1 lines
+  mapclient:skete_in_the_white_tent: 0 -> 1 lines
+  mapclient:skete_vigil_faces: 0 -> 1 lines
+  mapclient:skete_vigil_from_behind: 0 -> 1 lines
+  mapclient:skete_vigil_from_the_side: 0 -> 1 lines
+  mapclient:skete_wax_yard: 0 -> 1 lines
+  mapclient:skete_west_lane: 0 -> 1 lines
+  mapclient:skete_white_tent: 0 -> 1 lines
+  mapclient:skete_white_tent_from_above: 0 -> 1 lines
+  mapclient:skete_white_tent_roof: 0 -> 1 lines
+  mapclient:skyline_from_the_square: 0 -> 1 lines
+  mapclient:stubble_balk: 0 -> 1 lines
+  mapclient:stubble_clearing: 0 -> 1 lines
+  mapclient:stubble_country_from_above: 0 -> 1 lines
+  mapclient:stubble_cut_land: 0 -> 1 lines
+  mapclient:stubble_fence_and_mill: 0 -> 1 lines
+  mapclient:stubble_fields_from_above: 0 -> 1 lines
+  mapclient:stubble_floor: 0 -> 1 lines
+  mapclient:stubble_gate_from_the_yard: 0 -> 1 lines
+  mapclient:stubble_granary: 0 -> 1 lines
+  mapclient:stubble_in_the_corn: 0 -> 1 lines
+  mapclient:stubble_in_the_mill: 0 -> 1 lines
+  mapclient:stubble_kiln: 0 -> 1 lines
+  mapclient:stubble_mill_door: 0 -> 1 lines
+  mapclient:stubble_mill_from_above: 0 -> 1 lines
+  mapclient:stubble_mill_from_the_floor: 0 -> 1 lines
+  mapclient:stubble_mill_up: 0 -> 1 lines
+  mapclient:stubble_north_corn: 0 -> 1 lines
+  mapclient:stubble_open_country: 0 -> 1 lines
+  mapclient:stubble_passage: 0 -> 1 lines
+  mapclient:stubble_road_into_the_corn: 0 -> 1 lines
+  mapclient:stubble_threshing_yard: 0 -> 1 lines
+  mapclient:stubble_wardens_door: 0 -> 1 lines
+  mapclient:stubble_watched_field: 0 -> 1 lines
+  mapclient:stubble_watched_field_from_above: 0 -> 1 lines
+  mapclient:stubble_yard_from_above: 0 -> 1 lines
+  mapclient:terrace: 0 -> 1 lines
+  mapclient:the: 1 -> 4 lines
+  mapclient:town_from_above_north: 0 -> 1 lines
+  mapclient:town_from_above_south: 0 -> 1 lines
+  mapclient:travel: 0 -> 33 lines
+  mapclient:tunnel_bend: 0 -> 1 lines
+  mapclient:tunnel_north_leg: 0 -> 1 lines
+  mapclient:tunnel_south_leg: 0 -> 1 lines
+  mapclient:upper_city_from_south_west: 0 -> 1 lines
+  mapclient:valley_from_the_terrace: 0 -> 1 lines
+  mapclient:ward_from_the_gate: 0 -> 1 lines
+  mapclient:ways_cleft_behind_the_light: 0 -> 1 lines
+  mapclient:ways_cleft_steps: 0 -> 1 lines
+  mapclient:ways_court_door: 0 -> 1 lines
+  mapclient:ways_diggers_camp: 0 -> 1 lines
+  mapclient:ways_drift_grate: 0 -> 1 lines
+  mapclient:ways_drift_hall: 0 -> 1 lines
+  mapclient:ways_drift_hole: 0 -> 1 lines
+  mapclient:ways_fissure_door: 0 -> 1 lines
+  mapclient:ways_fissure_door_from_the_breach: 0 -> 1 lines
+  mapclient:ways_granary_door: 0 -> 1 lines
+  mapclient:ways_granary_stairs: 0 -> 1 lines
+  mapclient:ways_grove_grate: 0 -> 1 lines
+  mapclient:ways_hollow: 0 -> 1 lines
+  mapclient:ways_hollow_from_the_side: 0 -> 1 lines
+  mapclient:ways_keepers_store: 0 -> 1 lines
+  mapclient:ways_mouth_in_the_mire: 0 -> 1 lines
+  mapclient:ways_port_door: 0 -> 1 lines
+  mapclient:ways_road_of_the_three: 0 -> 1 lines
+  mapclient:ways_steps_to_the_port: 0 -> 1 lines
+  mapclient:ways_under_the_fields: 0 -> 1 lines
+  mapclient:ways_under_the_sea: 0 -> 1 lines
+  mapclient:ways_where_the_sea_came_in: 0 -> 1 lines
+  mapclient:west_alley: 0 -> 1 lines
+  mapclient:whole_from_south_east: 0 -> 1 lines
+  mapclient:yard_from_above: 0 -> 1 lines
+  mapclient:yard_gate: 0 -> 1 lines
+  gone from server#checks:
+      chaplain killed: alive=false drops=[minecraft:poppy, unfading_dawn:tattered_cloth, unfading_dawn:chaplain_soul, unfading_dawn:prayer_beads, unfading_dawn:mend, unfading_dawn:flask_shard, unfading_dawn:chaplain_mitre, unfading_dawn:chaplain_cassock, minecraft:poppy, minecraft:iron_ingot, minecraft:ir
+      on the floor after N ticks: {bellman=N, bolt=N, candlewife=N, capsized=N, carver=N, cellarer=N, chaplain=N, coming=N, coming_face=N, debtor=N, dockhand=N, elder=N, ferryman=N, first_hewn=N, gear=N, gut=N, hangman=N, helmsman=N, hollow_miller=N, iron_golem=N, item=N, mower=N, oarsman=N, old_lanky=N, 
+      world: stockade in the wild: N blocks from the origin, floor at y=N at N, N, N turned none, ground outside the corners N N N N above the floor; blocks=N marks={archer=N, chaplain=N, guard=N, keykeeper=N, knight=N, overseer=N, prisoner=N} hearths=N fog=N chests=N/N with loot, bars joined=N/N
+  new in server#checks:
+      catalysts: scholar_staff=xN/N prayer_beads=xN/N ember_glove=xN/N measuring_rod=xN/N dusk_wand=xN/N weeping_bough=xN/N hand_bell=xN/N wax_palm=xN/N kiln_mitten=xN/N
+      chaplain killed: alive=false drops=[minecraft:iron_ingot, unfading_dawn:flask_shard, unfading_dawn:rust_scrap, minecraft:iron_ingot, minecraft:poppy, unfading_dawn:overseer_soul, minecraft:iron_ingot, minecraft:iron_ingot, minecraft:poppy, minecraft:iron_ingot, minecraft:iron_ingot, unfading_dawn:da
+      coop: a lost charm comes back, once, and only to who lost it=true
+      coop: a rest of one who does not fight leaves the fight and the fallen be=true
+      coop: and it stays on its feet=true
+      coop: beside who rested=true
+      coop: bolt against two: turned N, held N/N, longest N, hurt N/N, all at once N, moves {N=N, N=N, N=N, N=N, N=N, N=N, N=N, N=N} fights both=true
+      coop: bolt alone: turned N, held N/N, longest N, hurt N/N, all at once N, moves {N=N, N=N, N=N, N=N, N=N, N=N} as before=true
+      coop: capsized against two: turned N, held N/N, longest N, hurt N/N, all at once N, moves {N=N, N=N, N=N, N=N, N=N, N=N, N=N} fights both=true
+      coop: capsized alone: turned N, held N/N, longest N, hurt  ...
+  server:catalysts: 0 -> 1 lines
+  server:coop: 27 -> 72 lines
+  server:selling: 0 -> 1 lines
