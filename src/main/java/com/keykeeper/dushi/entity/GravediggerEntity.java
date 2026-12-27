@@ -70,7 +70,7 @@ public class GravediggerEntity extends SoulsMob {
 
     /** Only against several: the spade brought all the way round, and earth off it in everybody's eyes. */
     public static final int SPADE = 6;
-    private static final Round SPADE_ROUND = new Round(SWEEP, 15, SWEEP_DURATION, 26, 38, -360.0F);
+    private static final Round SPADE_ROUND = new Round(SWEEP, 17, SWEEP_DURATION, 26, 38, -360.0F);
 
     public GravediggerEntity(EntityType<? extends GravediggerEntity> type, Level level) {
         super(type, level);

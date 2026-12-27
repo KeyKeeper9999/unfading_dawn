@@ -466,6 +466,36 @@ public final class Coop {
         }
     }
 
+    /**
+     * The last who stood has left a lord's fight and sat down at a hearth: the fight is lost. Whoever fell in it stands up
+     * beside them, whole, with their souls left where they fell, and the lord is whole again, however far from the hearth it
+     * is. A fight that another player still carries on is let be.
+     */
+    public static void fightLeft(ServerPlayer resting) {
+        for (ServerPlayer player : party(resting.level().getServer())) {
+            PlayerSoul soul = PlayerSoul.of(player);
+            if (player == resting || !soul.fallen || soul.coop.avenged) {
+                continue;
+            }
+            ServerLevel level = player.level();
+            if (level.getEntity(soul.coop.lord) instanceof SoulsMob lord && com.keykeeper.dushi.block.MobMarkBlockEntity.busy(lord, resting)) {
+                continue;
+            }
+            Vec3 place = soul.coop.place != null ? soul.coop.place : player.position();
+            if (level != resting.level() || resting.distanceToSqr(place) > RANGE * RANGE / 4.0) {
+                com.keykeeper.dushi.block.MobMarkBlockEntity.resetAround(level, BlockPos.containing(place),
+                        com.keykeeper.dushi.block.MobMarkBlockEntity.RESET_RADIUS, resting);
+            }
+            stopWatching(player, soul);
+            SoulMechanics.leaveSouls(level, player, place);
+            player.teleportTo(resting.level(), resting.getX(), resting.getY(), resting.getZ(), java.util.Set.of(), resting.getYRot(), 0.0F, true);
+            player.removeAllEffects();
+            SoulMechanics.refill(player);
+            SoulMechanics.hour(player, SoulMechanics.hourNow(resting));
+            rise(player, soul, 1.0F);
+        }
+    }
+
     // ------------------------------------------------------------------ what cannot be done, and what cannot hurt
 
     /**

@@ -49,7 +49,13 @@ final class CoopTest {
 
     private static ServerPlayer stand(ServerLevel level, String name, Vec3 at) {
         ServerPlayer player = new ServerPlayer(level.getServer(), level, new GameProfile(UUID.nameUUIDFromBytes(name.getBytes()), name),
-                ClientInformation.createDefault());
+                ClientInformation.createDefault()) {
+            /** (The game lets nothing hurt a player whose client has not said that it has loaded the world: these have none.) */
+            @Override
+            public boolean isInvulnerableTo(ServerLevel world, DamageSource source) {
+                return false;
+            }
+        };
         player.connection = new FakePlayer(level, new GameProfile(UUID.randomUUID(), name)).connection;
         player.setPos(at);
         level.addNewPlayer(player);
@@ -83,6 +89,11 @@ final class CoopTest {
             both[1] = stand(level, "SecondTester", Vec3.atBottomCenterOf(at.east()));
             belongings(level, at, both[0], both[1]);
             fight(level, at, both);
+            for (int i = 0; i < 2; i++) {
+                level.removePlayerImmediately(both[i], Entity.RemovalReason.DISCARDED);
+                both[i] = stand(level, i == 0 ? "FirstTester" : "SecondTester", Vec3.atBottomCenterOf(at.east(i)));
+            }
+            left(level, at, both[0], both[1]);
             lords(level, both[0], both[1]);
         } catch (RuntimeException e) {
             say("FAILED: " + e);
@@ -227,6 +238,7 @@ final class CoopTest {
         for (MobMarkBlock.Kind kind : MobMarkBlock.Kind.values()) {
             if (kind.boss) {
                 lord(level, kind, middle, stage, first, second);
+                second.setPos(500.0, 290.0, 500.0);
                 lord(level, kind, middle, stage, first, null);
             }
         }
@@ -245,6 +257,7 @@ final class CoopTest {
         int since = 0;
         java.util.Map<Integer, Integer> moves = new java.util.TreeMap<>();
         int move = 0;
+        int reached = 0;
         net.minecraft.world.entity.LivingEntity before = null;
         var health = net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH;
         for (int time = 0; time < 1600 && lord.isAlive(); time++) {
@@ -276,10 +289,11 @@ final class CoopTest {
                 hurt[i] += both[i].getHealth() < 1000.0F ? 1 : 0;
                 held[i] += lord.getTarget() == both[i] ? 1 : 0;
             }
-            if (lord.attackId() != 0 && (lord.attackId() != move || lord.attackTime <= 1)) {
+            if (lord.attackId() != 0 && (lord.attackId() != move || lord.attackTime < reached)) {
                 moves.merge(lord.attackId(), 1, Integer::sum);
             }
             move = lord.attackId();
+            reached = lord.attackTime;
             if (lord.getTarget() != null && lord.getTarget() != before) {
                 turns += before != null ? 1 : 0;
                 before = lord.getTarget();
@@ -304,6 +318,40 @@ final class CoopTest {
             player.setHealth(20.0F);
             player.removeAllEffects();
             player.clearFire();
+        }
+    }
+
+    /** The last one standing leaves a lord's fight and sits down at a hearth: the fallen one stands up there. */
+    private static void left(ServerLevel level, BlockPos at, ServerPlayer first, ServerPlayer second) {
+        BlockPos hearth = at.offset(4, 0, 2);
+        level.setBlock(hearth, Dushi.HEARTH.get().defaultBlockState(), 3);
+        PlayerSoul one = PlayerSoul.of(first);
+        SoulsMob lord = raise(level, MobMarkBlock.Kind.OVERSEER, at.offset(-4, 0, 0));
+        lord.setTarget(second);
+        one.souls = 70;
+        strike(first);
+        tick(first, Coop.DOWN_TICKS);
+        boolean watched = one.fallen && first.isSpectator();
+        lord.setHealth(lord.getMaxHealth() * 0.5F);
+        // another one rests while the second still fights: nothing changes
+        ServerPlayer third = stand(level, "ThirdTester", Vec3.atBottomCenterOf(hearth.north()));
+        BlockHitResult click = new BlockHitResult(Vec3.atCenterOf(hearth), Direction.UP, hearth, false);
+        level.getBlockState(hearth).useWithoutItem(level, third, click);
+        check("a rest of one who does not fight leaves the fight and the fallen be", watched && one.fallen && lord.getTarget() == second
+                && lord.getHealth() < lord.getMaxHealth());
+        level.removePlayerImmediately(third, Entity.RemovalReason.DISCARDED);
+        second.setPos(Vec3.atBottomCenterOf(hearth.south()));
+        level.getBlockState(hearth).useWithoutItem(level, second, click);
+        check("the last one rests: the fallen stands up by the hearth", watched && !one.fallen && Coop.stands(first) && !first.isSpectator()
+                && first.getHealth() == first.getMaxHealth() && first.distanceTo(second) < 2.0F && PlayerOwn.of(first).owed.isEmpty());
+        check("its souls are where it fell, and the lord is whole", one.souls == 0 && one.lostSouls == 70 && lord.getTarget() == null
+                && lord.getHealth() == lord.getMaxHealth());
+        tick(first, 60);
+        check("and it stays on its feet", Coop.stands(first));
+        lord.discard();
+        level.setBlock(hearth, Blocks.AIR.defaultBlockState(), 3);
+        for (Entity stain : level.getEntitiesOfClass(com.keykeeper.dushi.entity.SoulStainEntity.class, new AABB(at).inflate(20.0))) {
+            stain.discard();
         }
     }
 

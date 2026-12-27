@@ -59,9 +59,9 @@ public class OverseerEntity extends SoulsMob {
     private int chainCooldown = 80;
     private boolean leapLanded;
 
-    /** Only against several: the lantern brought all the way round. */
+    /** Only against several: the key brought all the way round, and fire off the lantern once he is roused. */
     public static final int LANTERN = 6;
-    private static final Round LANTERN_ROUND = new Round(SWEEP, 15, SWEEP_DURATION, 26, 38, -360.0F);
+    private static final Round LANTERN_ROUND = new Round(SWEEP, 17, SWEEP_DURATION, 26, 38, -360.0F);
 
     public OverseerEntity(EntityType<? extends OverseerEntity> type, Level level) {
         super(type, level);
