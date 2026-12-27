@@ -121,6 +121,9 @@ final class CoopTest {
         check("lies instead of dying", one.down == Coop.DOWN_TICKS && first.isAlive() && first.getHealth() == 1.0F && !Coop.stands(first));
         tick(first, 10);
         check("time runs", one.down == Coop.DOWN_TICKS - 10);
+        double pace = first.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) / second.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+        check("who lies can crawl, slowly", pace > 0.2 && pace < 0.5
+                && first.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.JUMP_STRENGTH) == 0.0);
         second.setShiftKeyDown(true);
         tick(first, 5);
         check("not raised without a gulp, nor is the partner held", one.lift == 0 && one.down == Coop.DOWN_TICKS - 15 && two.helping == 0);
@@ -131,6 +134,7 @@ final class CoopTest {
         int gulps = FlaskItem.charges(carried);
         tick(first, 10);
         check("time stands while one is raised", one.lift == 10 && one.down == Coop.DOWN_TICKS - 15 && two.helping == 10 && Coop.held(second)
+                && first.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) == 0.0
                 && second.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) == 0.0);
         second.setShiftKeyDown(false);
         tick(first, 1);

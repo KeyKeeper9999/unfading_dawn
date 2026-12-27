@@ -569,7 +569,7 @@
   "message.unfading_dawn.coop.down": "%s при смерти: присядь рядом, чтобы поднять (нужен заряд фляги)",
   "message.unfading_dawn.coop.no_charge": "Фляга пуста: поднять нечем",
   "message.unfading_dawn.coop.share": "Твоя доля с павших: %s × %s",
-  "hud.unfading_dawn.coop.down": "Ты при смерти. Напарник может тебя поднять",
+  "hud.unfading_dawn.coop.down": "Ты при смерти. Ползи к напарнику: он может тебя поднять",
   "hud.unfading_dawn.coop.raised": "Тебя поднимают",
   "hud.unfading_dawn.coop.give_up": "Осталось %2$s с. Держи «%1$s», чтобы не ждать",
   "hud.unfading_dawn.coop.helping": "Ты поднимаешь напарника",

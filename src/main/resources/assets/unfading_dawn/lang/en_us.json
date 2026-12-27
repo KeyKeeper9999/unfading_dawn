@@ -569,7 +569,7 @@
   "message.unfading_dawn.coop.down": "%s is down: crouch beside them to raise them (it takes a gulp of the flask)",
   "message.unfading_dawn.coop.no_charge": "The flask is empty: there is nothing to raise them with",
   "message.unfading_dawn.coop.share": "Your share of what the fallen left: %s × %s",
-  "hud.unfading_dawn.coop.down": "You are dying. A partner can raise you",
+  "hud.unfading_dawn.coop.down": "You are dying. Crawl to a partner: they can raise you",
   "hud.unfading_dawn.coop.raised": "You are being raised",
   "hud.unfading_dawn.coop.give_up": "%2$s s left. Hold %1$s to stop waiting",
   "hud.unfading_dawn.coop.helping": "You are raising your partner",
