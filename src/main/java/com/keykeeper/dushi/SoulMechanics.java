@@ -132,6 +132,7 @@ public final class SoulMechanics {
         if (victim instanceof SoulsMob mob && mob.isBoss()) {
             Clock.bossSlain(level, victim);
             Coop.lordSlain(level, mob);
+            Score.slain(level, mob);
             for (ServerPlayer player : heirs) {
                 giveSouls(player, Math.round(souls * Charm.COFFIN_NAIL.more(player)));
                 PacketDistributor.sendToPlayer(player, new Net.Banner("banner.unfading_dawn.boss_defeated", Net.Banner.GOLD, "ui.boss_defeated"));
@@ -221,6 +222,7 @@ public final class SoulMechanics {
             player.syncData(Dushi.PLAYER_SOUL);
             settle(player);
             showHour(player);
+            Score.forget(player);
         }
     }
 
@@ -323,6 +325,9 @@ public final class SoulMechanics {
         }
         if (player instanceof ServerPlayer serverPlayer) {
             Coop.tick(serverPlayer, soul);
+            if (player.tickCount % 10 == 0) {
+                Score.tick(serverPlayer, soul);
+            }
             OwnLoot.tick(serverPlayer, soul);
             if (!player.isAlive() || soul.fallen) {
                 return;

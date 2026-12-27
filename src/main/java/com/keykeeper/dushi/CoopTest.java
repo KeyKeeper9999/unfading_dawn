@@ -64,6 +64,12 @@ final class CoopTest {
         }
     }
 
+    /** What each of the two would hear at this moment. */
+    private static String hears(ServerPlayer player) {
+        Score.tick(player, PlayerSoul.of(player));
+        return Score.heard(player);
+    }
+
     private static void strike(ServerPlayer player) {
         player.setHealth(0.0F);
         player.die(player.level().damageSources().generic());
@@ -157,6 +163,13 @@ final class CoopTest {
         check("the dead leave alone who lies", lord.getTarget() == second && !lord.canAttack(first));
         tick(first, Coop.DOWN_TICKS);
         check("watches the partner", one.fallen && first.isSpectator() && first.getCamera() == second && first.isAlive());
+        Score.fight(level, lord);
+        check("the lord's music for the one who fights and the one who watches (" + hears(second) + ", " + hears(first) + ")",
+                hears(second).equals("boss_overseer") && hears(first).equals("boss_overseer"));
+        lord.showPhase(2);
+        Score.fight(level, lord);
+        check("its second piece in its second phase (" + hears(second) + ")", hears(second).equals("boss_overseer_2"));
+        lord.showPhase(1);
         check("counts among the players still", Coop.party(level.getServer()).size() == 2);
         lord.setHealth(lord.getMaxHealth());
         lord.damageCooldownTime = 0;
@@ -170,6 +183,7 @@ final class CoopTest {
         tick(first, 1);
         check("stands again when the lord falls", !one.fallen && Coop.stands(first) && !first.isSpectator() && first.gameMode() == GameType.ADVENTURE
                 && first.getHealth() == first.getMaxHealth());
+        check("the music of a fallen lord (" + hears(second) + ", " + hears(first) + ")", hears(second).equals("victory") && hears(first).equals("victory"));
         check("a lord's souls to both", one.souls > souls[0] && two.souls > souls[1]);
         int[] shards = new int[2];
         for (OwnDropEntity drop : level.getEntitiesOfClass(OwnDropEntity.class, new AABB(at).inflate(20.0))) {

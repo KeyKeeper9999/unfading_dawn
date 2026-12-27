@@ -234,6 +234,7 @@ public final class DushiClient {
         event.register(Net.OpenShop.TYPE, (payload, context) -> Minecraft.getInstance().gui.setScreen(new ShopScreen(payload)));
         event.register(Net.OpenForge.TYPE, (payload, context) -> Minecraft.getInstance().gui.setScreen(new ForgeScreen()));
         event.register(Net.Watch.TYPE, (payload, context) -> watch(payload.on()));
+        event.register(Net.Music.TYPE, (payload, context) -> ScoreClient.hear(payload.track()));
         event.register(Net.Quake.TYPE, (payload, context) -> shake(payload.ticks(), payload.strength()));
         event.register(Net.EndScreen.TYPE, (payload, context) -> Cinema.endScreen(payload.ending()));
         event.register(Net.Colossus.TYPE, (payload, context) -> Cinema.colossus(payload));

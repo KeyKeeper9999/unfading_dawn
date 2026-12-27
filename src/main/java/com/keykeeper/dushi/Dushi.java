@@ -186,13 +186,25 @@ public class Dushi {
             "item.flask.drink", "item.flask.empty", "item.spell.shard", "item.spell.shard_hit", "item.spell.mend", "item.spell.rebuke",
             "item.spell.fire", "item.spell.fire_burst", "item.spell.fizzle",
             "player.roll", "player.backstab", "player.guard_break", "player.weapon_swing_heavy",
-            "music.boss"
+            // (the music: tools/gen_music.py writes it, Score chooses among it)
+            "music.borough", "music.stockade", "music.quarry", "music.mire", "music.firwood", "music.wharf", "music.stubble", "music.under_sky",
+            "music.clock", "music.title", "music.hearth", "music.danger", "music.fallen", "music.victory", "music.end_bell", "music.end_seat",
+            "music.after", "music.hideout", "music.boss_gravedigger", "music.boss_gravedigger_2", "music.boss_overseer", "music.boss_overseer_2",
+            "music.boss_chaplain", "music.boss_chaplain_2", "music.boss_taskmaster", "music.boss_taskmaster_2", "music.boss_stone_eater",
+            "music.boss_stone_eater_2", "music.boss_wallower", "music.boss_wallower_2", "music.boss_weeping_mother", "music.boss_weeping_mother_2",
+            "music.boss_shatun", "music.boss_shatun_2", "music.boss_elder", "music.boss_elder_2", "music.boss_helmsman", "music.boss_helmsman_2",
+            "music.boss_capsized", "music.boss_capsized_2", "music.boss_scorched_warden", "music.boss_scorched_warden_2", "music.boss_hollow_miller",
+            "music.boss_hollow_miller_2", "music.boss_bolt", "music.boss_bolt_2", "music.boss_coming", "music.boss_coming_2"
     };
 
     static {
         for (String name : SOUND_NAMES) {
             SOUND_EVENTS.put(name, SOUNDS.register(name, () -> SoundEvent.createVariableRangeEvent(id(name))));
         }
+    }
+
+    public static boolean hasSound(String name) {
+        return SOUND_EVENTS.containsKey(name);
     }
 
     public static SoundEvent sound(String name) {
@@ -983,6 +995,7 @@ public class Dushi {
             registrar.playToClient(Net.Banner.TYPE, Net.Banner.CODEC);
             registrar.playToClient(Net.Watch.TYPE, Net.Watch.CODEC);
             registrar.playToClient(Net.Quake.TYPE, Net.Quake.CODEC);
+            registrar.playToClient(Net.Music.TYPE, Net.Music.CODEC);
             registrar.playToClient(Net.EndScreen.TYPE, Net.EndScreen.CODEC);
             registrar.playToClient(Net.Colossus.TYPE, Net.Colossus.CODEC);
             registrar.playToClient(Net.Cutscene.TYPE, Net.Cutscene.CODEC);

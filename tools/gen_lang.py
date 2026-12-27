@@ -780,6 +780,8 @@ for topic, lines in KEEPER.items():
     for i, (ru, en) in enumerate(lines):
         t(f'dialogue.{M}.keykeeper.{topic}.{i}', ru, en)
 
+t('music.title', 'Немеркнущий рассвет', 'The Unfading Dawn')        # (what the game calls the piece in its menu)
+
 # ---- subtitles of the sounds (the events themselves are listed in tools/gen_sounds.py)
 SUBTITLES = {
     'entity.withered.ambient': ('Истлевший хрипит', 'Withered rasps'), 'entity.withered.hurt': ('Истлевший вскрикивает', 'Withered cries out'),
@@ -993,7 +995,6 @@ SUBTITLES = {
     'item.spell.fizzle': ('Заклинание не выходит', 'A spell fizzles'),
     'player.roll': ('Перекат', 'A roll'), 'player.backstab': ('Удар в спину', 'A stab in the back'), 'player.guard_break': ('Защита пробита', 'Guard broken'),
     'player.weapon_swing_heavy': ('Тяжёлый замах', 'A heavy swing'),
-    'music.boss': ('Музыка: бой с боссом', 'Music: boss fight'),
     'block.clock.set': ('Ключ встаёт в гнездо', 'A key sets into its socket'), 'block.clock.empty': ('Гнездо молчит', 'The socket stays silent'),
     'block.clock.start': ('Часы трогаются', 'The clock stirs'),
     'block.tower.rumble': ('Земля гудит', 'The ground drones'), 'block.tower.crack': ('Трескается камень', 'Stone cracks'),

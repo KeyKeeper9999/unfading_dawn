@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Makes every sound of the mod and writes mono Ogg Vorbis files and sounds.json. Voices, magic, drones and music are synthesised;
+"""Makes every sound of the mod and writes mono Ogg Vorbis files and sounds.json. Voices, magic and drones are synthesised (the music is gen_music.py's);
 iron, swings, wood, water and the great bells stand on field recordings (recorded.py; tools/recordings, all CC0).
 Run from the repo root; needs numpy, scipy and ffmpeg. Pass a directory to also get a sheet of spectrograms."""
 import json
@@ -12,6 +12,7 @@ import numpy as np
 from scipy import signal
 from scipy.io import wavfile
 
+import gen_music
 import recorded
 
 SR = 44100
@@ -721,69 +722,6 @@ for k in range(3):
                                            (0.02, thump(0.3, 120, 50, 0.08) * 1.0), (0.08, clang(610, 0.4) * 0.4)), 0.5, 0.2, 0.3)
 recorded.take(0)
 
-# ============================================================== boss music: 48 seconds that loop, in D minor
-def boss_music():
-    bpm = 100.0
-    beat = 60.0 / bpm
-    bars = 20
-    total = bars * 4 * beat                 # 48 s
-    out = np.zeros(int(SR * total) + SR * 3)
-
-    def put(at, x, gain=1.0):
-        j = int(at * SR)
-        out[j:j + len(x)] += x[:len(out) - j] * gain
-    # the harmony: four bars per chord, the last phrase climbs to the dominant and falls back
-    chords = [(D2, (D3, F3, A3)), (BB2, (D3, F3, 233.08)), (G2, (D3, G3, 233.08)), (A2, (C4 * 0 + 277.18, E4, A3)), (D2, (D3, F3, A3))]
-    for i, (bass, notes) in enumerate(chords):
-        at = i * 4 * 4 * beat
-        length = 4 * 4 * beat
-        put(at, pad_chord(notes, length + 0.6, 1.2, 1.4, 1500), 0.9)
-        put(at, choir(notes[:2], length + 0.6, 1.5, 1.5), 0.45)
-        put(at, lowpass(saw(bass, length) + saw(bass * 1.005, length), 220) * env(length, 0.3, 0.8), 0.5)
-        put(at, tone(bass / 2, length) * env(length, 0.4, 0.8), 0.5)
-        # low strings sawing eighth notes: root, root, fifth, root...
-        pattern = (1.0, 1.0, 1.5, 1.0, 1.0, 1.2, 1.5, 1.0)
-        for b in range(4 * 4 * 2):
-            f = bass * 2 * pattern[b % 8]
-            n = beat / 2
-            note = lowpass(saw(f, n) + saw(f * 1.006, n), 900) * env(n, 0.012, n * 0.55)
-            accent = 1.0 if b % 4 == 0 else 0.6
-            put(at + b * n, note, 0.34 * accent)
-    # drums: a timpani on one and on the "and" of three, a deep hit every four bars, a rattle of sticks to push it on
-    for bar in range(bars):
-        at = bar * 4 * beat
-        root = chords[bar // 4][0]
-        for when, gain in ((0.0, 1.0), (2.5, 0.6), (3.0, 0.75), (3.5, 0.5)):
-            hit = tone(sweep(root * 1.3, root, 0.5, 0.3), 0.5) * decay(0.5, 0.16) + lowpass(noise(0.5), 400) * decay(0.5, 0.03) * 0.5
-            put(at + when * beat, hit, 0.85 * gain)
-        if bar % 4 == 0:
-            put(at, thump(1.2, 60, 28, 0.4), 1.2)
-            put(at, bell(D3 if bar % 8 == 0 else A2, 2.6), 0.14)
-        for s16 in range(16):
-            if s16 % 4 in (2, 3) or bar % 4 == 3:
-                tick = highpass(noise(0.05), 5000) * decay(0.05, 0.012)
-                put(at + s16 * beat / 4, tick, 0.10 if s16 % 2 else 0.16)
-    # a horn call over the second half of every phrase
-    melody = [(0, D4, 1.5), (1.5, F4, 0.5), (2, E4, 1), (3, D4, 1), (4, A3, 3), (8, D4, 1.5), (9.5, F4, 0.5), (10, G3 * 2, 1), (11, A4, 1), (12, F4, 3)]
-    for phrase in range(5):
-        base = (phrase * 16 + 8) * beat
-        if phrase == 4:
-            base = phrase * 16 * beat
-        for at, f, length in melody[:5] if phrase % 2 == 0 else melody[5:]:
-            n = length * beat
-            src = saw(f * (1 + 0.004 * np.sin(2 * np.pi * 5 * t(n))), n) + 0.5 * saw(f * 0.5, n)
-            horn = lowpass(src, 1100, 2) * env(n, 0.07, min(0.25, n * 0.4))
-            put(base + (at % 8) * beat, horn, 0.22)
-    x = reverb(out[:int(SR * total)], 1.6, 0.3, 0.0, 3500)
-    # the tail of the reverb is folded back onto the beginning, so the end runs into the start without a seam
-    n = int(SR * total)
-    loop = x[:n].copy()
-    fade = int(SR * 0.05)
-    loop[:fade] *= np.linspace(0, 1, fade)
-    loop[-fade:] *= np.linspace(1, 0, fade)
-    return loop
-
-
 # ============================================================== the Mire: water, wet wood, and what the water keeps
 def splash(d, size=1.0, bright=5000):
     """Something going into water or coming out of it: the slap, the spray falling back, and the hollow under it."""
@@ -1010,7 +948,6 @@ S['weeping_mother/root'] = reverb(place(d, (0.0, thump(0.7, 120, 34, 0.14) * 2.0
                                         (0.0, crackle(0.6, 100, 1300) * decay(0.6, 0.15) * 0.9), (0.05, creak(0.5, 80, 30) * env(0.5, 0.01, 0.35) * 0.5),
                                         (0.1, squelch(0.4, 300) * 0.5)), 0.8, 0.3, 0.6)
 
-S['music/boss'] = boss_music()
 
 # ============================================================== the Black Firwood: men who will not sleep, wax, moths, and a bear kept awake
 # (everything of a new place is written after the old: the generator draws its noise from one stream, and what is added
@@ -2169,7 +2106,6 @@ EVENTS = {
     'item.spell.fizzle': ['item/spell_fizzle'],
     'player.roll': ['player/roll'], 'player.backstab': ['player/backstab1', 'player/backstab2', 'player/backstab3'], 'player.guard_break': ['player/guard_break1', 'player/guard_break2', 'player/guard_break3'],
     'player.weapon_swing_heavy': ['player/weapon_swing_heavy1', 'player/weapon_swing_heavy2', 'player/weapon_swing_heavy3', 'player/weapon_swing_heavy4', 'player/weapon_swing_heavy5'],
-    'music.boss': ['music/boss'],
 }
 
 # how often one sound of an event comes before another, and how loud: the sea's waves three times as often as its gulls,
@@ -2210,16 +2146,15 @@ if __name__ == '__main__':
         if only_recorded and name not in S.recorded:
             continue
         x = highpass(np.asarray(x, float), 25)
-        if name not in ('music/boss',):                                         # (a loop keeps its ends)
-            x[:64] *= np.linspace(0, 1, 64)
-            x[-400:] *= np.linspace(1, 0, 400)
-        x = even(name, x) * 0.89 if name in S.recorded else x / (np.max(np.abs(x)) + 1e-9) * (0.8 if name.startswith('music') else 0.89)
+        x[:64] *= np.linspace(0, 1, 64)
+        x[-400:] *= np.linspace(1, 0, 400)
+        x = even(name, x) * 0.89 if name in S.recorded else x / (np.max(np.abs(x)) + 1e-9) * 0.89
         pcm = (x * 32767).astype(np.int16)
         out = f'{A}/sounds/{name}.ogg'
         os.makedirs(os.path.dirname(out), exist_ok=True)
         wav = (check + '/' + name.replace('/', '_') + '.wav') if check else tempfile.mktemp(suffix='.wav')
         wavfile.write(wav, SR, pcm)
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-ac', '1', '-c:a', 'libvorbis', '-q:a', '4' if name.startswith('music') else '5', out],
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-ac', '1', '-c:a', 'libvorbis', '-q:a', '5', out],
                        check=True)
         f, pxx = signal.welch(x, SR, nperseg=4096)
         report.append((name, len(x) / SR, float(np.sqrt(np.mean(x ** 2))), float(np.sum(f * pxx) / np.sum(pxx)), os.path.getsize(out)))
@@ -2227,9 +2162,10 @@ if __name__ == '__main__':
             os.remove(wav)
     sounds = {}
     for event, names in EVENTS.items():
-        entries = [{'name': f'{MOD}:{n}', 'stream': True} if n.startswith('music') else (dict(name=f'{MOD}:{n}', **WEIGHTS[n]) if n in WEIGHTS else f'{MOD}:{n}')
-                   for n in names]
+        entries = [dict(name=f'{MOD}:{n}', **WEIGHTS[n]) if n in WEIGHTS else f'{MOD}:{n}' for n in names]
         sounds[event] = {'subtitle': f'subtitles.{MOD}.{event}', 'sounds': entries}
+    for track in gen_music.NAMES:                                              # (the music has a generator of its own, and no subtitles)
+        sounds[f'music.{track}'] = {'sounds': [{'name': f'{MOD}:music/{track}', 'stream': True}]}
     with open(f'{A}/sounds.json', 'w') as fh:
         json.dump(sounds, fh, indent=2)
         fh.write('\n')
@@ -2239,7 +2175,7 @@ if __name__ == '__main__':
         import matplotlib
         matplotlib.use('Agg')
         import matplotlib.pyplot as plt
-        names = [n for n in S if n != 'music/boss']
+        names = list(S)
         rows = -(-len(names) // 9)
         fig, axes = plt.subplots(rows, 9, figsize=(36, 3 * rows))
         axes = axes.ravel()
@@ -2252,9 +2188,3 @@ if __name__ == '__main__':
             ax.axis('off')
         plt.tight_layout()
         plt.savefig(check + '/spectrograms.png', dpi=60)
-        fig, ax = plt.subplots(1, 1, figsize=(20, 5))
-        x = np.asarray(S['music/boss'], float)
-        ax.specgram(x / (np.max(np.abs(x)) + 1e-9), NFFT=4096, Fs=SR, noverlap=2048, cmap='magma', vmin=-110, vmax=-30)
-        ax.set_ylim(0, 3000)
-        plt.tight_layout()
-        plt.savefig(check + '/music.png', dpi=60)
