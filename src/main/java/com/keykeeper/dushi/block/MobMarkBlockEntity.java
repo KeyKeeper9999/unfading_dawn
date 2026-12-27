@@ -9,6 +9,7 @@ import com.keykeeper.dushi.entity.SoulsMob;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -98,11 +99,11 @@ public class MobMarkBlockEntity extends BlockEntity {
      * A rest: an ordinary mob is taken away and rises again at its mark; a living boss goes back to its place and heals,
      * a slain one stays slain. The keykeeper and the folk are left alone unless somebody killed them.
      */
-    private void reset(ServerLevel level) {
+    private void reset(ServerLevel level, ServerPlayer resting) {
         MobMarkBlock.Kind kind = this.getBlockState().getValue(MobMarkBlock.MOB);
         Entity current = this.mob != null ? level.getEntity(this.mob) : null;
         if (kind.boss || (kind.folk && !this.dead)) {
-            if (!this.dead && current instanceof SoulsMob boss) {
+            if (!this.dead && current instanceof SoulsMob boss && !busy(boss, resting)) {
                 BlockPos pos = this.getBlockPos();
                 boss.returnHome(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, this.getBlockState().getValue(MobMarkBlock.FACING).toYRot());
             }
@@ -118,6 +119,16 @@ public class MobMarkBlockEntity extends BlockEntity {
 
     /** Brings back the dead of every mark within {@code radius} blocks that is loaded, and heals every enemy there that lived. */
     public static int resetAround(ServerLevel level, BlockPos centre, int radius) {
+        return resetAround(level, centre, radius, null);
+    }
+
+    /** Whether a lord (or what it called) is fighting somebody other than the one who rests: a rest does not take the fight from them. */
+    private static boolean busy(SoulsMob mob, ServerPlayer resting) {
+        return resting != null && mob.getTarget() instanceof ServerPlayer other && other != resting && com.keykeeper.dushi.Coop.stands(other);
+    }
+
+    /** The same for a rest of one player among several: a lord in a fight with another of them is let be. */
+    public static int resetAround(ServerLevel level, BlockPos centre, int radius, ServerPlayer resting) {
         List<MobMarkBlockEntity> marks = new ArrayList<>();
         int minX = (centre.getX() - radius) >> 4;
         int maxX = (centre.getX() + radius) >> 4;
@@ -136,10 +147,10 @@ public class MobMarkBlockEntity extends BlockEntity {
                 }
             }
         }
-        marks.forEach(mark -> mark.reset(level));
+        marks.forEach(mark -> mark.reset(level, resting));
         // Those that no mark answers for (hatched from an egg, or called by a boss) stay, but are whole again.
         for (SoulsMob mob : level.getEntitiesOfClass(SoulsMob.class, new AABB(centre).inflate(radius), SoulsMob::isAlive)) {
-            if (homeOf(mob) == null) {
+            if (homeOf(mob) == null && !busy(mob, resting)) {
                 mob.recover();
             }
         }

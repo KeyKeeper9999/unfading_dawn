@@ -7,6 +7,7 @@ import com.keykeeper.dushi.PlayerSoul;
 import com.mojang.blaze3d.platform.InputConstants;
 
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
@@ -232,6 +233,7 @@ public final class DushiClient {
         });
         event.register(Net.OpenShop.TYPE, (payload, context) -> Minecraft.getInstance().gui.setScreen(new ShopScreen(payload)));
         event.register(Net.OpenForge.TYPE, (payload, context) -> Minecraft.getInstance().gui.setScreen(new ForgeScreen()));
+        event.register(Net.Watch.TYPE, (payload, context) -> watch(payload.on()));
         event.register(Net.Quake.TYPE, (payload, context) -> shake(payload.ticks(), payload.strength()));
         event.register(Net.EndScreen.TYPE, (payload, context) -> Cinema.endScreen(payload.ending()));
         event.register(Net.Colossus.TYPE, (payload, context) -> Cinema.colossus(payload));
@@ -244,6 +246,36 @@ public final class DushiClient {
                 Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(Dushi.sound(payload.sound()), 1.0F, 1.0F));
             }
         });
+    }
+
+    // ------------------------------------------------------------------ playing together
+
+    /** How the player looked at the world before they fell and began to watch a partner; null while they do not. */
+    private static CameraType sightBefore;
+
+    /** A partner's fight is watched from behind them; afterwards the player looks at the world as they did before. */
+    private static void watch(boolean on) {
+        Minecraft minecraft = Minecraft.getInstance();
+        if (on && sightBefore == null) {
+            sightBefore = minecraft.options.getCameraType();
+            minecraft.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+        } else if (!on && sightBefore != null) {
+            minecraft.options.setCameraType(sightBefore);
+            sightBefore = null;
+        }
+    }
+
+    @SubscribeEvent
+    static void onLeave(net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent.LoggingOut event) {
+        watch(false);
+    }
+
+    /** One whose legs are held does not see the world through a spyglass for it, as the game would have a slowed one do. */
+    @SubscribeEvent
+    static void onFov(net.neoforged.neoforge.client.event.ComputeFovModifierEvent event) {
+        if (com.keykeeper.dushi.Coop.held(event.getPlayer())) {
+            event.setNewFovModifier(1.0F);
+        }
     }
 
     // ------------------------------------------------------------------ the ground shakes (the bell tower rising, the bell tolling)
@@ -289,7 +321,7 @@ public final class DushiClient {
         while (ROLL_KEY.consumeClick()) {
             Gear.Burden burden = Gear.burden(player);
             if (minecraft.gui.screen() != null || player.isSpectator() || player.isPassenger() || !player.onGround() || player.isInWater()
-                    || soul.rollCooldown > 0 || (soul.stamina <= 0.0F && !player.isCreative())) {
+                    || soul.rollCooldown > 0 || com.keykeeper.dushi.Coop.held(player) || (soul.stamina <= 0.0F && !player.isCreative())) {
                 continue;
             }
             if (!burden.canRoll()) {

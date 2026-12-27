@@ -342,8 +342,10 @@ public final class MapSelfTest {
                 }
                 if (view.name.equals("time")) {
                     long time = (long) view.x;
-                    server.execute(() -> server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(),
-                            "time set " + time));
+                    server.execute(() -> {
+                        server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), "time set " + time);
+                        com.keykeeper.dushi.SoulMechanics.hour(server.getPlayerList().getPlayers().get(0), (int) time);
+                    });
                     say("time set to " + time);
                     next++;
                     wait = 60;
@@ -492,9 +494,9 @@ public final class MapSelfTest {
                     boolean went = com.keykeeper.dushi.block.HearthBlock.travel(player, 0);
                     say("travel: from " + before.toShortString() + ", went=" + went + ", now at " + player.blockPosition().toShortString() + ", "
                             + Math.round(Math.sqrt(player.blockPosition().distSqr(HEARTHS.get("yard")))) + " from the yard's hearth, time "
-                            + Math.floorMod(server.overworld().getDefaultClockTime(), 24000L)
+                            + com.keykeeper.dushi.SoulMechanics.hourNow(player)
                             + (went && player.blockPosition().distSqr(HEARTHS.get("yard")) < 9.0
-                            && Math.floorMod(server.overworld().getDefaultClockTime(), 24000L) == 18000L ? "" : " FAILED"));
+                            && com.keykeeper.dushi.SoulMechanics.hourNow(player) == 18000 ? "" : " FAILED"));
                 });
                 stage = 55;
                 wait = 60;
@@ -528,7 +530,7 @@ public final class MapSelfTest {
         server.execute(() -> {
             ServerPlayer player = server.getPlayerList().getPlayers().get(0);
             ServerLevel level = server.overworld();
-            server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), "time set " + hour);
+            com.keykeeper.dushi.SoulMechanics.hour(player, hour);
             player.setGameMode(GameType.ADVENTURE);
             BlockPos seat = hearth.east();
             for (Direction side : Direction.Plane.HORIZONTAL) {

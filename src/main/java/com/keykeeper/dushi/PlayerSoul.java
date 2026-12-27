@@ -101,6 +101,10 @@ public final class PlayerSoul {
             soul.rollTicks = ByteBufCodecs.VAR_INT.decode(buffer);
             soul.rollCooldown = ByteBufCodecs.VAR_INT.decode(buffer);
             soul.charm = ByteBufCodecs.STRING_UTF8.decode(buffer);
+            soul.down = ByteBufCodecs.VAR_INT.decode(buffer);
+            soul.lift = ByteBufCodecs.VAR_INT.decode(buffer);
+            soul.helping = ByteBufCodecs.VAR_INT.decode(buffer);
+            soul.fallen = ByteBufCodecs.BOOL.decode(buffer);
             return soul;
         }
 
@@ -116,6 +120,10 @@ public final class PlayerSoul {
             ByteBufCodecs.VAR_INT.encode(buffer, soul.rollTicks);
             ByteBufCodecs.VAR_INT.encode(buffer, soul.rollCooldown);
             ByteBufCodecs.STRING_UTF8.encode(buffer, soul.charm);
+            ByteBufCodecs.VAR_INT.encode(buffer, soul.down);
+            ByteBufCodecs.VAR_INT.encode(buffer, soul.lift);
+            ByteBufCodecs.VAR_INT.encode(buffer, soul.helping);
+            ByteBufCodecs.BOOL.encode(buffer, soul.fallen);
         }
     };
 
@@ -196,6 +204,15 @@ public final class PlayerSoul {
     public int rollCooldown;
     /** Whether the swing in progress was started without stamina. Not saved. */
     public boolean exhaustedSwing;
+
+    /** Playing together (see {@link Coop}): ticks left to one who lies struck down, 0 for everyone else. Not saved. */
+    public int down;
+    /** For how many ticks a partner has been raising the player; and for how many the player has been raising somebody. Not saved. */
+    public int lift;
+    public int helping;
+    /** Whether the player fell in a fight with a lord and watches a partner go on with it. Not saved. */
+    public boolean fallen;
+    public final Coop.State coop = new Coop.State();
 
     public static PlayerSoul of(Player player) {
         return player.getData(Dushi.PLAYER_SOUL);

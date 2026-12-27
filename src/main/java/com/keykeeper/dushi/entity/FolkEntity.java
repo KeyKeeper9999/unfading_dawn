@@ -88,9 +88,14 @@ public class FolkEntity extends PathfinderMob {
             if (this.who.leaves(topic)) {
                 this.leaving = LEAVING;
                 // The hanging is over, and what is left of the rope is no use to him.
-                ItemStack rope = new ItemStack(Dushi.CHARMS.get(Charm.HANGING_ROPE).get());
-                if (!player.getInventory().add(rope)) {
-                    player.spawnAtLocation(level, rope);
+                // (he goes for good: whoever else plays gets one too)
+                java.util.Set<ServerPlayer> heirs = new java.util.LinkedHashSet<>(com.keykeeper.dushi.Coop.party(level.getServer()));
+                heirs.add(player);
+                for (ServerPlayer heir : heirs) {
+                    ItemStack rope = new ItemStack(Dushi.CHARMS.get(Charm.HANGING_ROPE).get());
+                    if (!heir.getInventory().add(rope)) {
+                        heir.spawnAtLocation(heir.level(), rope);
+                    }
                 }
             }
         } else {

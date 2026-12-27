@@ -238,8 +238,8 @@ final class WorldTest {
             rose = level.addFreshEntity(late) && level.getEntity(late.getUUID()) != null;
         }
         level.getGameRules().set(net.minecraft.world.level.gamerules.GameRules.ADVANCE_TIME, false, level.getServer());
-        SoulMechanics.hour(level, 6000);
-        boolean midnight = SoulMechanics.hourNow(level) == 18000;
+        SoulMechanics.hour(player, 6000);
+        boolean midnight = SoulMechanics.hourNow(player) == 18000;
         level.getGameRules().set(net.minecraft.world.level.gamerules.GameRules.ADVANCE_TIME, true, level.getServer());
         say("clock: a lord's fall remembered=" + remembered + " (" + kind + "), the rope before the tower stood=" + (tooSoon ? "slack" : "pulled") + ", the bell struck=" + struck
                 + ", the dead lay down=" + lay + (seen ? "" : " (not in view)") + ", nothing rises after=" + !rose + ", the hour stands at midnight=" + midnight
@@ -475,8 +475,14 @@ final class WorldTest {
         int before = Forge.count(player, Dushi.FLASK_SHARD.get());
         level.getBlockState(heap).useWithoutItem(level, player, new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(heap),
                 net.minecraft.core.Direction.UP, heap, false));
-        boolean taken = Forge.count(player, Dushi.FLASK_SHARD.get()) == before + 1 && level.getBlockState(heap).isAir();
-        say("rules: the shard in the ash: taken=" + taken + (taken ? "" : " FAILED"));
+        boolean taken = Forge.count(player, Dushi.FLASK_SHARD.get()) == before + 1;
+        level.getBlockState(heap).useWithoutItem(level, player, new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(heap),
+                net.minecraft.core.Direction.UP, heap, false));
+        boolean once = Forge.count(player, Dushi.FLASK_SHARD.get()) == before + 1 && level.getBlockState(heap).is(Dushi.SHARD_HEAP.get());
+        level.setBlock(heap, Blocks.AIR.defaultBlockState(), 3);
+        PlayerOwn.of(player).shards.clear();
+        say("rules: the shard in the ash: taken=" + taken + ", once=" + once + (taken && once ? "" : " FAILED"));
+        CoopTest.run(level, at.offset(0, 0, 6));
         player.getInventory().clearContent();
         if (risen != null) {
             // (a stand-in player is not in the world, so the mob cannot hold it as a target: the choice itself is asked)
@@ -499,11 +505,12 @@ final class WorldTest {
         say("rules: the name of a place: shown on finding it=" + first + ", not again=" + !again + ", another place still=" + other + (first && !again && other ? "" : " FAILED"));
         // the hour of a place: only where time stands still
         long was = level.getDefaultClockTime();
-        SoulMechanics.hour(level, 18000);
-        boolean untouched = level.getDefaultClockTime() == was;
+        PlayerOwn.of(player).hour = -1;
+        SoulMechanics.hour(player, 18000);
+        boolean untouched = PlayerOwn.of(player).hour == -1 && SoulMechanics.hourNow(player) == -1;
         level.getGameRules().set(net.minecraft.world.level.gamerules.GameRules.ADVANCE_TIME, false, level.getServer());
-        SoulMechanics.hour(level, 18000);
-        boolean set = Math.floorMod(level.getDefaultClockTime(), 24000L) == 18000L && SoulMechanics.hourNow(level) == 18000;
+        SoulMechanics.hour(player, 18000);
+        boolean set = level.getDefaultClockTime() == was && SoulMechanics.hourNow(player) == 18000;
         level.getGameRules().set(net.minecraft.world.level.gamerules.GameRules.ADVANCE_TIME, true, level.getServer());
         say("rules: the hour of a place: left alone where time moves=" + untouched + ", set where it stands=" + set + (untouched && set ? "" : " FAILED"));
         quarry(level, at, player);

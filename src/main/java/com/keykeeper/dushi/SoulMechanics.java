@@ -60,8 +60,6 @@ public final class SoulMechanics {
     private static final float DEFAULT_SWING_COST = 6.0F;
     /** A blow struck without stamina does this share of its damage. */
     private static final float EXHAUSTED_DAMAGE = 0.4F;
-    /** Bosses reward every player this close. */
-    private static final double BOSS_REWARD_RANGE = 48.0;
     private static final Identifier OVERBURDENED = Dushi.id("overburdened");
     /** One for every number of pieces of the scale coat that can be worn: at most one of them is on a player. */
     private static final Identifier[] WADING = {Dushi.id("wading_1"), Dushi.id("wading_2"), Dushi.id("wading_3"), Dushi.id("wading_4")};
@@ -126,16 +124,22 @@ public final class SoulMechanics {
         if (souls <= 0) {
             return;
         }
+        // Souls go to everyone who plays, wherever they are and whoever struck the blow.
+        java.util.Set<ServerPlayer> heirs = new java.util.LinkedHashSet<>(Coop.party(level.getServer()));
+        if (victim.getKillCredit() instanceof ServerPlayer killer) {
+            heirs.add(killer);
+        }
         if (victim instanceof SoulsMob mob && mob.isBoss()) {
             Clock.bossSlain(level, victim);
-            for (ServerPlayer player : level.players()) {
-                if (player.isAlive() && player.distanceToSqr(victim) <= BOSS_REWARD_RANGE * BOSS_REWARD_RANGE) {
-                    giveSouls(player, Math.round(souls * Charm.COFFIN_NAIL.more(player)));
-                    PacketDistributor.sendToPlayer(player, new Net.Banner("banner.unfading_dawn.boss_defeated", Net.Banner.GOLD, "ui.boss_defeated"));
-                }
+            Coop.lordSlain(level, mob);
+            for (ServerPlayer player : heirs) {
+                giveSouls(player, Math.round(souls * Charm.COFFIN_NAIL.more(player)));
+                PacketDistributor.sendToPlayer(player, new Net.Banner("banner.unfading_dawn.boss_defeated", Net.Banner.GOLD, "ui.boss_defeated"));
             }
-        } else if (victim.getKillCredit() instanceof ServerPlayer player) {
-            giveSouls(player, Math.round(souls * Charm.COFFIN_NAIL.more(player)));
+        } else if (victim.getKillCredit() instanceof ServerPlayer) {
+            for (ServerPlayer player : heirs) {
+                giveSouls(player, Math.round(souls * Charm.COFFIN_NAIL.more(player)));
+            }
             level.sendParticles(ParticleTypes.SOUL, victim.getX(), victim.getY() + victim.getBbHeight() * 0.5, victim.getZ(), 5, 0.2, 0.3, 0.2, 0.02);
         }
     }
@@ -143,6 +147,7 @@ public final class SoulMechanics {
     /** The souls carried stay where the player fell; an older stain of theirs, if any, is lost for good. */
     public static void onPlayerDeath(ServerLevel level, ServerPlayer player) {
         PlayerSoul soul = PlayerSoul.of(player);
+        Coop.forget(player, soul);
         soul.stainGeneration++;
         soul.lostSouls = soul.souls;
         if (soul.souls > 0) {
@@ -154,8 +159,11 @@ public final class SoulMechanics {
         player.syncData(Dushi.PLAYER_SOUL);
         PacketDistributor.sendToPlayer(player, new Net.Banner("", Net.Banner.RED, "ui.death"));
         // The enemies around are whole again at once, and the dead among them rise: the next attempt starts from the beginning,
-        // wherever the player comes back to.
-        MobMarkBlockEntity.resetAround(level, BlockPos.containing(deathPlace(player)), MobMarkBlockEntity.RESET_RADIUS);
+        // wherever the player comes back to. (Not while somebody else plays on: it is their attempt too.)
+        if (!Coop.othersStand(player)) {
+            MobMarkBlockEntity.resetAround(level, BlockPos.containing(deathPlace(player)), MobMarkBlockEntity.RESET_RADIUS);
+        }
+        soul.coop.place = null;
         // Remember what was carried and where: death takes the souls, not the belongings.
         Inventory inventory = player.getInventory();
         List<ItemStack> kept = new ArrayList<>(inventory.getContainerSize());
@@ -212,6 +220,7 @@ public final class SoulMechanics {
             soul.applyAttributes(player);
             player.syncData(Dushi.PLAYER_SOUL);
             settle(player);
+            showHour(player);
         }
     }
 
@@ -247,12 +256,13 @@ public final class SoulMechanics {
             soul.regenPause = 0;
             player.syncData(Dushi.PLAYER_SOUL);
             refill(player);
-            // Dying is a rest of a kind: the dead around the place the player comes back to rise again too.
-            if (player.level() instanceof ServerLevel level) {
-                MobMarkBlockEntity.resetAround(level, player.blockPosition(), MobMarkBlockEntity.RESET_RADIUS);
-                // the player comes back to the hearth they rested at, and to its hour; a newcomer's first place is the world's own
-                hour(level, soul.hearthHour);
+            // Dying is a rest of a kind: the dead around the place the player comes back to rise again too, unless others play on.
+            if (!Coop.othersStand(player)) {
+                MobMarkBlockEntity.resetAround(player.level(), player.blockPosition(), MobMarkBlockEntity.RESET_RADIUS);
             }
+            // the player comes back to the hearth they rested at, and to its hour; a newcomer's first place is the world's own
+            PlayerOwn.of(player).hour = soul.hearthHour;
+            showHour(player);
             if (soul.lostSouls > 0) {
                 player.sendOverlayMessage(Component.translatable("message.unfading_dawn.souls_left", soul.lostSouls));
             }
@@ -263,6 +273,7 @@ public final class SoulMechanics {
     static void onChangeDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             player.syncData(Dushi.PLAYER_SOUL);
+            showHour(player);
         }
     }
 
@@ -303,10 +314,19 @@ public final class SoulMechanics {
                 player.setSprinting(false);
             }
         }
-        if (soul.rollTicks == 0 && (wasRolling || player.getForcedPose() == Pose.SWIMMING)) {
+        if (soul.down > 0) {
+            if (player.getForcedPose() != Pose.SWIMMING) {
+                player.setForcedPose(Pose.SWIMMING);       // one who lies, lies: on their own screen too
+            }
+        } else if (soul.rollTicks == 0 && (wasRolling || player.getForcedPose() == Pose.SWIMMING)) {
             player.setForcedPose(null);
         }
         if (player instanceof ServerPlayer serverPlayer) {
+            Coop.tick(serverPlayer, soul);
+            OwnLoot.tick(serverPlayer, soul);
+            if (!player.isAlive() || soul.fallen) {
+                return;
+            }
             if (player.tickCount % 10 == 0) {
                 weighDown(serverPlayer);
                 wade(serverPlayer);
@@ -322,7 +342,7 @@ public final class SoulMechanics {
                 player.heal(1.0F);
             }
             if (player.tickCount % 10 == 0) {
-                soul.atHearth = nearHearth(serverPlayer);
+                soul.atHearth = soul.down > 0 || nearHearth(serverPlayer);
             }
             // A threshold crossed: the name of the place, the first time the player comes to it and never again.
             BlockState at = serverPlayer.level().getBlockState(serverPlayer.blockPosition());
@@ -331,8 +351,8 @@ public final class SoulMechanics {
                 if (place.named && soul.discover(place.id)) {
                     PacketDistributor.sendToPlayer(serverPlayer, new Net.Banner("place.unfading_dawn." + place.id, Net.Banner.PALE, "ui.place"));
                 }
-                // Every place has its hour; time stands still there, so the clock is simply set.
-                hour(serverPlayer.level(), place.hour);
+                // Every place has its hour, for whoever comes into it.
+                hour(serverPlayer, place.hour);
             }
             // The client counts by itself between these corrections.
             if (player.tickCount % 40 == 0) {
@@ -342,25 +362,49 @@ public final class SoulMechanics {
     }
 
     /**
-     * Sets the hour of a world whose time stands still (an adventure map: there every place has its own hour, and the clock
-     * is turned in the passages between them, where no sky is seen). In a world where time moves nothing is touched.
+     * Sets the hour a player sees in a world whose time stands still (an adventure map: there every place has its own hour, and
+     * it changes in the passages between them, where no sky is seen). The world's own clock is not touched: two players in
+     * two places see two hours. In a world where time moves nothing is done.
      */
-    public static void hour(ServerLevel level, int hour) {
+    public static void hour(ServerPlayer player, int hour) {
+        ServerLevel level = player.level();
         if (hour >= 0 && Clock.ended(level)) {
             hour = MIDNIGHT;                               // the bell has struck: the day is over, in every place
         }
-        if (hour < 0 || level.getGameRules().get(GameRules.ADVANCE_TIME) || Math.floorMod(level.getDefaultClockTime(), 24000L) == hour) {
+        PlayerOwn own = PlayerOwn.of(player);
+        if (hour < 0 || level.getGameRules().get(GameRules.ADVANCE_TIME) || own.hour == hour) {
             return;
         }
-        level.getServer().getCommands().performPrefixedCommand(level.getServer().createCommandSourceStack().withSuppressedOutput(), "time set " + hour);
+        own.hour = hour;
+        showHour(player);
+    }
+
+    /** Tells the player's client their own hour: when it changes, and again whenever the game has told it the world's. */
+    private static void showHour(ServerPlayer player) {
+        ServerLevel level = player.level();
+        PlayerOwn own = PlayerOwn.of(player);
+        if (level.getGameRules().get(GameRules.ADVANCE_TIME)) {
+            return;
+        }
+        if (Clock.ended(level)) {
+            own.hour = MIDNIGHT;
+        }
+        long shown = own.hour >= 0 ? own.hour : level.getDefaultClockTime();
+        level.dimensionType().defaultClock().ifPresent(clock -> player.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTimePacket(
+                level.getGameTime(), Map.of(clock, new net.minecraft.world.clock.ClockNetworkState(shown, 0.0F, 0.0F)))));
     }
 
     /** The hour of the night that comes when the day is ended. */
     private static final int MIDNIGHT = 18000;
 
-    /** The hour as a hearth remembers it; -1 where time moves. */
-    public static int hourNow(ServerLevel level) {
-        return level.getGameRules().get(GameRules.ADVANCE_TIME) ? -1 : (int) Math.floorMod(level.getDefaultClockTime(), 24000L);
+    /** The hour the player sees, as a hearth remembers it; -1 where time moves. */
+    public static int hourNow(ServerPlayer player) {
+        ServerLevel level = player.level();
+        if (level.getGameRules().get(GameRules.ADVANCE_TIME)) {
+            return -1;
+        }
+        int own = PlayerOwn.of(player).hour;
+        return own >= 0 ? own : (int) Math.floorMod(level.getDefaultClockTime(), 24000L);
     }
 
     /** A fall this long over nothing at all is not waited out to the bottom of the world. */
@@ -456,6 +500,9 @@ public final class SoulMechanics {
     /** Where a stain or a reset should be centred for a player who has just died: where they last stood, if they fell. */
     public static Vec3 deathPlace(ServerPlayer player) {
         PlayerSoul soul = PlayerSoul.of(player);
+        if (soul.coop.place != null) {
+            return soul.coop.place;                        // they have been watching somebody since
+        }
         if (soul.hasGround && (soul.undertow > 0 || player.getY() < soul.groundY - 4.0 || player.getY() < player.level().getMinY() + 2)) {
             return new Vec3(soul.groundX, soul.groundY, soul.groundZ);
         }

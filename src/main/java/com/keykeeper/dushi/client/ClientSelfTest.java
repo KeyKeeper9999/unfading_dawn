@@ -352,6 +352,20 @@ public final class ClientSelfTest {
         server(level -> level.players().forEach(action));
     }
 
+    /** Tells the client alone that the player lies, raises somebody or watches, for long enough to take a picture of it. */
+    private static void together(java.util.function.Consumer<PlayerSoul> state) {
+        for (int i = 0; i < 8; i++) {
+            client(() -> {
+                PlayerSoul soul = PlayerSoul.of(Minecraft.getInstance().player);
+                soul.down = 0;
+                soul.lift = 0;
+                soul.helping = 0;
+                soul.fallen = false;
+                state.accept(soul);
+            });
+        }
+    }
+
     private static String summon(String id, double x, double z, String extra) {
         return "summon unfading_dawn:" + id + " " + x + " " + GROUND + " " + z + " {NoAI:1b,PersistenceRequired:1b,Rotation:[180f,0f]" + extra + "}";
     }
@@ -1828,6 +1842,32 @@ public final class ClientSelfTest {
             say("after walking into the stain: souls=" + soul.souls + " lost=" + soul.lostSouls);
         });
         shot("38_souls_back", 5);
+
+        // 10b. playing together: what one who lies, raises, or watches is shown (there is nobody to play with here: the client is
+        // only told so), and a heap of ash the player has taken the shard from beside one they have not
+        command(gone, "gamemode survival @p", look(0.5, 0.5, 0, 10), "clear @p", "item replace entity @p armor.chest with unfading_dawn:guard_hauberk");
+        camera(CameraType.THIRD_PERSON_BACK);
+        together(soul -> soul.down = 430);
+        shot("39_coop_lying", 1);
+        together(soul -> {
+            soul.down = 430;
+            soul.lift = 50;
+        });
+        shot("39_coop_raised", 1);
+        camera(CameraType.FIRST_PERSON);
+        together(soul -> soul.helping = 30);
+        shot("39_coop_raising", 1);
+        together(soul -> soul.fallen = true);
+        shot("39_coop_watching", 1);
+        command(look(0.5, 0.5, 0, 35), "setblock -1 " + GROUND + " 3 unfading_dawn:shard_heap", "setblock 1 " + GROUND + " 3 unfading_dawn:shard_heap");
+        pause(20);
+        player(player -> {
+            BlockPos heap = new BlockPos(1, GROUND, 3);
+            player.level().getBlockState(heap).useWithoutItem(player.level(), player, new net.minecraft.world.phys.BlockHitResult(
+                    net.minecraft.world.phys.Vec3.atCenterOf(heap), net.minecraft.core.Direction.UP, heap, false));
+        });
+        shot("39_shard_taken_and_not", 30);
+        command("setblock -1 " + GROUND + " 3 minecraft:air", "setblock 1 " + GROUND + " 3 minecraft:air");
 
         // 11. the buildings, found in the world as it was generated
         command("gamemode creative @p", "time set 6000");

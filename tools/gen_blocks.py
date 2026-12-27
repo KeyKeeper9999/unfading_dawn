@@ -119,15 +119,16 @@ def hearth(lit):
     return m
 
 
-def shard_heap():
+def shard_heap(taken=False):
     """A heap of ash with a shard of a flask standing in it, still glowing."""
     m = JsonModel(32, 'shard_heap')
     m.add(3, 0, 3, 13, 1, 13, 'ash', 'heap0')
     m.add(4, 1, 4, 12, 2, 12, 'ash', 'heap1')
     m.add(6, 2, 5, 11, 3, 10, 'ash', 'heap2')
-    m.add(7, 2, 7, 10, 6, 9, 'shard', 'shard', shade=False, light=15)
-    m.add(8, 6, 7, 10, 8, 9, 'shard', 'tip', shade=False, light=15)
-    m.add(5, 2, 9, 7, 4, 11, 'shard', 'chip', shade=False, light=12)
+    if not taken:
+        m.add(7, 2, 7, 10, 6, 9, 'shard', 'shard', shade=False, light=15)
+        m.add(8, 6, 7, 10, 8, 9, 'shard', 'tip', shade=False, light=15)
+        m.add(5, 2, 9, 7, 4, 11, 'shard', 'chip', shade=False, light=12)
     m.pack()
 
     def paint(e, d, px, py, w, h, rnd):
@@ -651,7 +652,11 @@ if __name__ == '__main__':
     heap = shard_heap()
     heap.save(A, 'block/shard_heap', 'block/shard_heap')
     shots.append(heap.render(size=(300, 300), zoom=13))
-    write_json(f'{A}/blockstates/shard_heap.json', {'variants': {'': {'model': f'{MOD}:block/shard_heap'}}})
+    # what is left of it for a player who has taken the shard
+    ash = shard_heap(taken=True)
+    ash.save(A, 'block/shard_heap_taken', 'block/shard_heap_taken')
+    write_json(f'{A}/blockstates/shard_heap.json', {'variants': {
+        'taken=false': {'model': f'{MOD}:block/shard_heap'}, 'taken=true': {'model': f'{MOD}:block/shard_heap_taken'}}})
 
     anvil = forge()
     anvil.save(A, 'block/forge', 'block/forge')

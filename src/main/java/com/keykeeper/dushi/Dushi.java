@@ -99,6 +99,10 @@ public class Dushi {
             () -> AttachmentType.builder(PlayerSoul::new).serialize(PlayerSoul.CODEC).copyOnDeath()
                     .sync((holder, to) -> holder == to, PlayerSoul.STREAM_CODEC).build());
 
+    /** What of the world is a player's own: see {@link PlayerOwn}. */
+    public static final Supplier<AttachmentType<PlayerOwn>> PLAYER_OWN = ATTACHMENTS.register("player_own",
+            () -> AttachmentType.builder(PlayerOwn::new).serialize(PlayerOwn.CODEC).copyOnDeath().build());
+
     /** What the clock under the Sky Beneath remembers, for the whole world: kept with the overworld. See {@link Clock}. */
     public static final Supplier<AttachmentType<ClockState>> CLOCK = ATTACHMENTS.register("clock",
             () -> AttachmentType.builder(ClockState::new).serialize(ClockState.CODEC).build());
@@ -223,7 +227,7 @@ public class Dushi {
     /** A flask shard glowing in a heap of ash, for whoever takes it: see {@link ShardBlock}. No item; maps set it. */
     public static final DeferredBlock<ShardBlock> SHARD_HEAP = BLOCKS.registerBlock("shard_heap", ShardBlock::new,
             props -> props.mapColor(MapColor.COLOR_ORANGE).strength(-1.0F, 3600000.0F).noOcclusion().noLootTable()
-                    .pushReaction(PushReaction.IMMOVEABLE).lightLevel(state -> 10).sound(SoundType.SAND));
+                    .pushReaction(PushReaction.IMMOVEABLE).lightLevel(state -> state.getValue(ShardBlock.TAKEN) ? 0 : 10).sound(SoundType.SAND));
 
     /** A threshold that names the place beyond it: see {@link PlaceNameBlock}. It has no item; maps set it with their builder. */
     public static final DeferredBlock<PlaceNameBlock> PLACE_NAME = BLOCKS.registerBlock("place_name", PlaceNameBlock::new,
@@ -977,6 +981,7 @@ public class Dushi {
             registrar.playToServer(Net.Travel.TYPE, Net.Travel.CODEC, Net.Travel::handle);
             registrar.playToClient(Net.OpenHearth.TYPE, Net.OpenHearth.CODEC);
             registrar.playToClient(Net.Banner.TYPE, Net.Banner.CODEC);
+            registrar.playToClient(Net.Watch.TYPE, Net.Watch.CODEC);
             registrar.playToClient(Net.Quake.TYPE, Net.Quake.CODEC);
             registrar.playToClient(Net.EndScreen.TYPE, Net.EndScreen.CODEC);
             registrar.playToClient(Net.Colossus.TYPE, Net.Colossus.CODEC);

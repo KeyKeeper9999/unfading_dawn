@@ -469,6 +469,16 @@ t(f'message.{M}.flask_shard_useless', 'Нет фляги, или она уже �
 t(f'message.{M}.flask_given', 'Очаг оставил тебе Флягу тепла', 'The hearth has left you a Flask of Warmth')
 t(f'message.{M}.overburdened', 'Слишком тяжело: не перекатиться', 'Too heavy to roll')
 t(f'message.{M}.mob_mark', 'Здесь восстаёт: %s', 'Rises here: %s')
+# playing together
+t(f'message.{M}.coop.down', '%s при смерти: присядь рядом, чтобы поднять (нужен заряд фляги)', '%s is down: crouch beside them to raise them (it takes a gulp of the flask)')
+t(f'message.{M}.coop.no_charge', 'Фляга пуста: поднять нечем', 'The flask is empty: there is nothing to raise them with')
+t(f'message.{M}.coop.share', 'Твоя доля с павших: %s × %s', 'Your share of what the fallen left: %s × %s')
+t(f'hud.{M}.coop.down', 'Ты при смерти. Напарник может тебя поднять', 'You are dying. A partner can raise you')
+t(f'hud.{M}.coop.raised', 'Тебя поднимают', 'You are being raised')
+t(f'hud.{M}.coop.give_up', 'Осталось %2$s с. Держи «%1$s», чтобы не ждать', '%2$s s left. Hold %1$s to stop waiting')
+t(f'hud.{M}.coop.helping', 'Ты поднимаешь напарника', 'You are raising your partner')
+t(f'hud.{M}.coop.watching', 'Ты пал. Вернёшься, когда падёт враг напарника', "You have fallen. You will be back when your partner's foe falls")
+t(f'hud.{M}.coop.next', '%s: смотреть за другим', '%s: watch another')
 t(f'message.{M}.souls_left', 'На месте гибели осталось душ: %s', 'Souls left where you fell: %s')
 
 t(f'banner.{M}.boss_defeated', 'ГАД ПОВЕРЖЕН', 'FIEND FELLED')

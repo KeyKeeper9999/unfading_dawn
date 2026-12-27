@@ -165,8 +165,21 @@ public abstract class SoulsMob extends Monster {
      * struck it first.
      */
     public boolean overlooks(LivingEntity target) {
+        if (target instanceof Player lying && com.keykeeper.dushi.Coop.spared(lying)) {
+            return true;
+        }
         return target instanceof Player player && target != this.getTarget() && this.getLastHurtByMob() != target
                 && com.keykeeper.dushi.PlayerSoul.of(player).atHearth;
+    }
+
+    @Override
+    public boolean canAttack(LivingEntity target) {
+        return !(target instanceof Player lying && com.keykeeper.dushi.Coop.spared(lying)) && super.canAttack(target);
+    }
+
+    /** Whether a lord is in the middle of a fight, or was a moment ago. */
+    public boolean fighting() {
+        return this.isBoss() && this.isAlive() && (this.getTarget() != null || this.idleTicks <= 200 && this.getHealth() < this.getMaxHealth());
     }
 
     @Override
@@ -338,7 +351,7 @@ public abstract class SoulsMob extends Monster {
 
     protected boolean isFoe(LivingEntity entity) {
         return entity != this && entity.isAlive() && !(entity instanceof SoulsMob) && !(entity instanceof ArmorStand)
-                && !(entity instanceof Player player && (player.isCreative() || player.isSpectator()));
+                && !(entity instanceof Player player && (player.isCreative() || player.isSpectator() || com.keykeeper.dushi.Coop.spared(player)));
     }
 
     /**
@@ -542,6 +555,14 @@ public abstract class SoulsMob extends Monster {
     }
 
     // ------------------------------------------------------------------ what is left behind
+
+    /** Throws once more for what the mob leaves, and gives it back instead of dropping it: another player's share of it. */
+    public java.util.Collection<net.minecraft.world.entity.item.ItemEntity> rollDrops(ServerLevel level, DamageSource source, boolean killedByPlayer) {
+        this.captureDrops(new java.util.ArrayList<>());
+        this.dropFromLootTable(level, source, killedByPlayer);
+        this.dropCustomDeathLoot(level, source, killedByPlayer);
+        return this.captureDrops(null);
+    }
 
     /** Drops between {@code min} and {@code max} of an item. */
     protected void leave(ServerLevel level, ItemLike item, int min, int max) {

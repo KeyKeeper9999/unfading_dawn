@@ -1,7 +1,10 @@
 {
   "variants": {
-    "": {
+    "taken=false": {
       "model": "unfading_dawn:block/shard_heap"
+    },
+    "taken=true": {
+      "model": "unfading_dawn:block/shard_heap_taken"
     }
   }
 }

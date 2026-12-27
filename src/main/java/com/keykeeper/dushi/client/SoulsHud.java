@@ -1,5 +1,6 @@
 package com.keykeeper.dushi.client;
 
+import com.keykeeper.dushi.Coop;
 import com.keykeeper.dushi.Dushi;
 import com.keykeeper.dushi.PlayerSoul;
 import com.keykeeper.dushi.SoulMechanics;
@@ -125,6 +126,7 @@ public final class SoulsHud {
         if (!player.isSpectator()) {
             souls(graphics, minecraft.font, player, soul);
         }
+        together(graphics, minecraft.font, soul);
         if (bannerKey != null) {
             banner(graphics, minecraft.font, event.getPartialTick().getGameTimeDeltaPartialTick(true));
         }
@@ -193,6 +195,40 @@ public final class SoulsHud {
             String lost = Component.translatable("hud.unfading_dawn.lost", soul.lostSouls).getString();
             graphics.text(font, lost, right - font.width(lost), bottom + 0 - 28 - (gained > 0 ? 10 : 0), 0xC0B8C8D8, true);
         }
+    }
+
+    /** What a player who lies, raises somebody or watches has to know: how long it still takes, and what can be done. */
+    private static void together(GuiGraphicsExtractor graphics, Font font, PlayerSoul soul) {
+        int y = graphics.guiHeight() * 3 / 5;
+        if (soul.down > 0) {
+            boolean raised = soul.lift > 0;
+            line(graphics, font, Component.translatable(raised ? "hud.unfading_dawn.coop.raised" : "hud.unfading_dawn.coop.down"), y, 0xFFE8D8B8);
+            bar(graphics, y + 14, raised ? soul.lift / (float) Coop.LIFT_TICKS : soul.down / (float) Coop.DOWN_TICKS, raised ? 0xFFFFB050 : 0xFFB01A1A);
+            if (!raised) {
+                line(graphics, font, Component.translatable("hud.unfading_dawn.coop.give_up", Minecraft.getInstance().options.keyJump.getTranslatedKeyMessage(),
+                        (soul.down + 19) / 20), y + 24, 0xFFA8A098);
+            }
+        } else if (soul.helping > 0) {
+            line(graphics, font, Component.translatable("hud.unfading_dawn.coop.helping"), y, 0xFFE8D8B8);
+            bar(graphics, y + 14, soul.helping / (float) Coop.LIFT_TICKS, 0xFFFFB050);
+        } else if (soul.fallen) {
+            line(graphics, font, Component.translatable("hud.unfading_dawn.coop.watching"), graphics.guiHeight() - 40, 0xFFE8D8B8);
+            line(graphics, font, Component.translatable("hud.unfading_dawn.coop.next", Minecraft.getInstance().options.keyShift.getTranslatedKeyMessage()),
+                    graphics.guiHeight() - 28, 0xFFA8A098);
+        }
+    }
+
+    private static void line(GuiGraphicsExtractor graphics, Font font, Component text, int y, int color) {
+        graphics.text(font, text, (graphics.guiWidth() - font.width(text)) / 2, y, color, true);
+    }
+
+    private static void bar(GuiGraphicsExtractor graphics, int y, float share, int color) {
+        int width = 120;
+        int x = (graphics.guiWidth() - width) / 2;
+        graphics.fill(x - 2, y - 2, x + width + 2, y + 6, FRAME);
+        graphics.fill(x - 1, y - 1, x + width + 1, y + 5, FRAME_LIGHT);
+        graphics.fill(x, y, x + width, y + 4, BAR_BACK);
+        graphics.fill(x, y, x + Math.round(width * Mth.clamp(share, 0.0F, 1.0F)), y + 4, color);
     }
 
     private static void banner(GuiGraphicsExtractor graphics, Font font, float partialTick) {

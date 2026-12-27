@@ -109,7 +109,7 @@ public class HearthBlock extends Block {
      */
     public static boolean travel(ServerPlayer player, int index) {
         PlayerSoul soul = PlayerSoul.of(player);
-        if (index < 0 || index >= soul.rests.size() || !SoulMechanics.nearHearth(player)) {
+        if (index < 0 || index >= soul.rests.size() || !SoulMechanics.nearHearth(player) || com.keykeeper.dushi.Coop.held(player)) {
             return false;
         }
         PlayerSoul.Rest rest = soul.rests.get(index);
@@ -125,7 +125,7 @@ public class HearthBlock extends Block {
         from.playSound(null, player.getX(), player.getY(), player.getZ(), Dushi.sound("block.fog_gate.pass"), SoundSource.PLAYERS, 0.9F, 0.8F);
         player.teleport(new TeleportTransition(to, Vec3.atBottomCenterOf(BlockPos.of(rest.seat())), Vec3.ZERO, rest.yaw(), 0.0F, TeleportTransition.DO_NOTHING));
         player.resetFallDistance();
-        SoulMechanics.hour(to, rest.hour());
+        SoulMechanics.hour(player, rest.hour());
         to.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 1.0, player.getZ(), 30, 0.3, 0.8, 0.3, 0.03);
         rest(to, hearth, player, false);
         return true;
@@ -151,9 +151,9 @@ public class HearthBlock extends Block {
             }
         }
         FlaskShardItem.meltAll(level, player);
-        soul.hearthHour = SoulMechanics.hourNow(level);
+        soul.hearthHour = SoulMechanics.hourNow(player);
         SoulMechanics.refill(player);
-        MobMarkBlockEntity.resetAround(level, pos, MobMarkBlockEntity.RESET_RADIUS);
+        MobMarkBlockEntity.resetAround(level, pos, MobMarkBlockEntity.RESET_RADIUS, player);
         // The player comes back to where they sat, not into the fire.
         player.setRespawnPosition(new ServerPlayer.RespawnConfig(
                 LevelData.RespawnData.of(level.dimension(), player.blockPosition(), player.getYRot(), 0.0F), true), false);

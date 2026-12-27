@@ -42,7 +42,7 @@ public final class Net {
             }
             PlayerSoul soul = PlayerSoul.of(player);
             Gear.Burden burden = Gear.burden(player);
-            if (soul.rollCooldown > 0 || !burden.canRoll() || (soul.stamina <= 0.0F && !player.isCreative())) {
+            if (soul.rollCooldown > 0 || Coop.held(player) || !burden.canRoll() || (soul.stamina <= 0.0F && !player.isCreative())) {
                 return;
             }
             if (!player.isCreative()) {
@@ -306,6 +306,17 @@ public final class Net {
 
         @Override
         public Type<Banner> type() {
+            return TYPE;
+        }
+    }
+
+    /** Server to client: the player fell and now watches a partner from behind ({@code on}), or no longer does. */
+    public record Watch(boolean on) implements CustomPacketPayload {
+        public static final Type<Watch> TYPE = new Type<>(Dushi.id("watch"));
+        public static final StreamCodec<ByteBuf, Watch> CODEC = StreamCodec.composite(ByteBufCodecs.BOOL, Watch::on, Watch::new);
+
+        @Override
+        public Type<Watch> type() {
             return TYPE;
         }
     }

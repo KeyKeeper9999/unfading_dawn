@@ -454,6 +454,7 @@ public final class Clock {
             lieDown(level);
             for (ServerPlayer player : level.players()) {
                 player.sendSystemMessage(Component.translatable("message.unfading_dawn.clock.silence"));
+                SoulMechanics.hour(player, 0);             // (whatever is asked for, it is midnight from now on)
             }
         }
         if (t == SCREEN_AT) {
