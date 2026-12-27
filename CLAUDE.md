@@ -110,7 +110,7 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
   that room dies (`lift` clears the nearest fog and every seal within reach of the boss's mark).
 - `block/PlaceNameBlock` - a threshold nobody sees or feels: a player who steps through it is shown the name of the
   place (`place.unfading_dawn.<id>` in the texts; the list of places is the enum in the block). Every place has its
-  hour, and in a world whose time stands still the threshold sets the clock (`SoulMechanics.hour`); a name is shown
+  hour, and in a world whose time stands still the threshold sets the hour that player sees (`SoulMechanics.hour`: a packet to them alone; the world's clock is not touched); a name is shown
   once, when the player first comes to the place (`PlayerSoul.placesSeen`, by id, saved with the player); `to_night`,
   `to_dusk` and `to_murk` have no name and only do that. No item: a map's builder sets it; with a mob mark in hand it can be seen
   and removed in creative. A hearth remembers the hour it was rested at, for those who come back to it by dying.
@@ -123,7 +123,7 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
   somewhere else: whoever touches it with the key among their things opens the whole gate, for good (the key is kept).
   `lock=` in the state says which key (`LockedGateBlock.Lock`): a new gate is a new entry there and a new key item.
   No item: maps set it.
-- `block/ShardBlock` (`shard_heap`) - a flask shard glowing in a heap of ash: taken with a click, once. Flask shards
+- `block/ShardBlock` (`shard_heap`) - a flask shard glowing in a heap of ash: taken with a click, once by every player. Flask shards
   are not put in chests: they lie in such heaps or are left by the lords, about two to a part of a map.
 - `Clock` + `ClockState` (a level attachment, `Dushi.CLOCK`) - the end of the map: seven `block/ClockSocketBlock`s (the keys of the six gates and
   the keykeeper's `clock_key`) start the clock; a started clock raises the tower of `plan/clock_tower.txt` in the borough as soon as a
@@ -156,6 +156,14 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
   (`Ware.after`). `Net.OpenShop` carries whose list it is and what of it is out; `Net.Buy` names the trader's entity and the place in the whole
   list, and the server checks both. A new ware is a line there; a new trader also needs a title, `screen.unfading_dawn.shop.<id>`.
 - `MapBuilder` (build only) and `client/MapSelfTest` (build only) - see "The map".
+- `Coop` - playing together: who plays (`party`), the struck down who lie and are raised for a gulp, the fallen who watch a lord's fight
+  (spectators for that time; `PlayerOwn.owed` keeps the death owed by whoever leaves the game meanwhile), and how much hardier the
+  dead are (a blow is divided, their health is not raised: the game caps it). A death or a respawn resets the marks only if nobody else
+  stands (`othersStand`); a rest always does, but for a lord in a fight with another player. Whatever new looks for players to harm
+  should ask `Coop.spared` (`SoulsMob.isFoe`, `setTarget` and `canAttack` do). `CoopTest` plays it through with two stand-in players.
+- `PlayerOwn` (attachment, saved, server only) and `OwnLoot` - what is each player's own: the hour they see, their share of every chest of the
+  mod (the chest's loot table is never unpacked), the shard heaps they have taken (the block stays; the taker is sent `taken=true`), and
+  what the dead leave (`OwnDropEntity`, seen by its heir only).
 - `Gear` - what the rules know about any piece of gear, the game's own included: stamina cost, scaling and backstab of
   a weapon (by item tag for vanilla ones), stability of a shield, weight of everything worn or held, and the burden that
   follows from the weight (it decides the roll). `ArmorSet` - the mod's ten suits (the last the coat of those who wound the clock) and the gift of each (the prisoner's,

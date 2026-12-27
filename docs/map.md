@@ -77,8 +77,8 @@ Things learnt the hard way:
   `balance.py` counts it.
 - A willow is a stair too: nothing of one that can be stood on is lower than five blocks over the ground.
 - Time does not move; the hours (`PlaceNameBlock.DUSK`, `NIGHT`, `MURK`, `FOREDAWN`) were chosen by looking at pictures
-  (`*_TRIED` in `gen_world.py` takes the same views at other hours). `time set` is for the whole world: with several
-  players in different places the last threshold crossed wins. Before sunrise the game lights the edge of the sky from
+  (`*_TRIED` in `gen_world.py` takes the same views at other hours). The hour is each player's own (`SoulMechanics.hour`
+  tells their client alone); `time set` is still for the whole world and shows only until the next threshold. Before sunrise the game lights the edge of the sky from
   about 22500 and shows the sun itself from about 22900: 22600 is a glow with no sun in it, 22200 is plain night.
 - A camera set down in a wood looks at bark, a lamp or the back of a tent: the views of such a place stand on its ways
   (the cells a place keeps free), and a lord is not looked at across the post in the middle of his hollow.

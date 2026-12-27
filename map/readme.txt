@@ -39,6 +39,14 @@
 Карта идёт в режиме приключения: блоки не ломаются, границы - стены и скалы ущелья.
 Очаг - отдых, фляга, уровни и точка возрождения; пока сидишь у очага, мёртвые тебя не замечают.
 Старая наковальня - вещи из лома, тряпья и душ. Ключник у первого очага продаёт самое нужное.
+Вдвоём и больше. Мод и NeoForge нужны каждому. Проще всего: открой карту, Esc -> «Открыть для сети», режим
+«Приключение»; вне одной сети понадобится программа вроде Radmin VPN. Для отдельного сервера положи папку
+High_Stockade рядом с ним, а в server.properties впиши level-name=High_Stockade, gamemode=adventure,
+difficulty=normal, spawn-protection=0.
+Сражённый при живом напарнике не умирает, а лежит полминуты: присядь рядом и не вставай, пока не поднимешь
+(стоит глотка из фляги). Не подняли - вернётся к своему очагу, и враги от этого не воскреснут. Павший в бою
+с хозяином смотрит за напарником, пока не падёт хозяин или последний из вас. Отдых у очага поднимает врагов для
+всех. Сундуки, осколки и добыча у каждого свои, души идут всем, ворота и хозяева общие. Чем вас больше, тем враги крепче.
 Осколки фляги тлеют в золе там, куда ещё надо дойти, и остаются от хозяев мест.
 Умирая, теряешь только души: вернись за ними.
 
@@ -63,4 +71,9 @@ Keep the keys when their gates are open: you will need them again. When the last
 How it ends is yours to choose, once for the whole world.
 Some of those you meet are alive: right click them, and more than once. They talk of what has happened, and some of them trade;
 when the lord of their place falls they have more to sell.
+Playing together: everyone needs the mod. Open the map to LAN in Adventure mode, or run a server with level-name=High_Stockade,
+gamemode=adventure, difficulty=normal, spawn-protection=0. Whoever is struck down while a partner stands lies for half a minute:
+crouch beside them to raise them for a gulp of the flask. Otherwise they come back at their hearth and the dead do not rise for it;
+whoever fell in a fight with a lord watches until the lord or the last of you falls. Resting raises the dead for everyone. Chests,
+shards and loot are each player's own, souls go to all, gates and lords are shared. The more of you, the hardier the dead.
 Charms: take one in your hand and right click; one is worn at a time, and it is taken off at a hearth.

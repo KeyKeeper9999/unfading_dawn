@@ -65,6 +65,7 @@ final class CoopTest {
     }
 
     private static void strike(ServerPlayer player) {
+        player.setHealth(0.0F);
         player.die(player.level().damageSources().generic());
     }
 

@@ -354,7 +354,7 @@ public final class ClientSelfTest {
 
     /** Tells the client alone that the player lies, raises somebody or watches, for long enough to take a picture of it. */
     private static void together(java.util.function.Consumer<PlayerSoul> state) {
-        for (int i = 0; i < 8; i++) {
+        for (int i = 0; i < 35; i++) {
             client(() -> {
                 PlayerSoul soul = PlayerSoul.of(Minecraft.getInstance().player);
                 soul.down = 0;
