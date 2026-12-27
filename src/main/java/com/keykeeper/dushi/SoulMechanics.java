@@ -355,6 +355,9 @@ public final class SoulMechanics {
             if (player.tickCount % 10 == 0) {
                 soul.atHearth = soul.down > 0 || nearHearth(serverPlayer);
             }
+            if (player.tickCount % 40 == 0) {
+                TravelMap.raise(serverPlayer);
+            }
             // A threshold crossed: the name of the place, the first time the player comes to it and never again.
             BlockState at = serverPlayer.level().getBlockState(serverPlayer.blockPosition());
             if (at.getBlock() instanceof PlaceNameBlock) {

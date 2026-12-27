@@ -6,13 +6,14 @@ Called by gen_world.py with the finished world; writes
 - textures/gui/travel/ground.png - what is seen from above;
 - textures/gui/travel/under.png - what lies under other things: the drifts of the quarry and the Sky Beneath, each the floor of
   its hollows, side by side in one picture (they do not lie over each other), the rest of the country a shadow round them;
-- textures/gui/travel/fog_<zone>.png - the mist over a place that is still shut, half as fine; it covers all that is nearer
-  to that place than to any other, and thins out a little way into its neighbours;
-- data/unfading_dawn/travel_map.txt - where all that lies in the world (TravelMap.java), and for every place the block whose
-  going (a locked gate, or a lord's seal) opens it.
+- textures/gui/travel/fog_<piece>.png, under_fog_<piece>.png - the mist over a piece of the country nobody has come to yet, half as fine,
+  on either picture; it covers all that is nearer to that piece than to any other and thins out a little way into its neighbours;
+- data/unfading_dawn/travel_map.txt - where all that lies in the world, and what opens every piece (TravelMap.java).
 
-A zone is what a player comes to between one gate and the next (gen_map.analyse.seen_at); what the old key opens is left out:
-those are secrets."""
+A piece is the way from the hearth before it to a hearth, that hearth included: resting there opens it, so that what lies ahead
+is never seen before one has come through it (the owner drew it so). What lies behind the last hearth of a place opens when the lord
+who stood before it is down. A place is what a player comes to between one gate and the next (gen_map.analyse.seen_at); what
+the old key opens is left out: those are secrets."""
 import json
 import os
 
@@ -24,22 +25,63 @@ from gen_structures import AIR, COLOURS
 OUT = 'src/main/resources/assets/unfading_dawn/textures/gui/travel'
 TABLE = 'src/main/resources/data/unfading_dawn/travel_map.txt'
 GROUND, UNDER = 0, 1
-# id (the text is place.unfading_dawn.ID), its picture, the seal that shuts it, the stages of the way in which it is walked
+GY = 16                             # the valley's ground (gen_world.GY)
+# id (the text is place.unfading_dawn.ID), its picture, the stages of the way in which it is walked
 ZONES = (
-    ('posad', GROUND, None, (None,)),
-    ('stockade', GROUND, 'gravedigger', ('gravedigger', 'overseer', 'chaplain')),
-    ('quarry', GROUND, 'quarry_key', ('quarry_key', 'taskmaster', 'stone_eater')),
-    ('mire', GROUND, 'mire_key', ('mire_key', 'wallower', 'weeping_mother')),
-    ('firwood', GROUND, 'firwood_key', ('firwood_key', 'shatun', 'elder')),
-    ('wharf', GROUND, 'shore_key', ('shore_key', 'helmsman', 'capsized')),
-    ('stubble', GROUND, 'stubble_key', ('stubble_key', 'scorched_warden', 'hollow_miller')),
-    ('under_sky', UNDER, 'depths_key', ('depths_key', 'bolt', 'coming')),
+    ('posad', GROUND, (None,)),
+    ('stockade', GROUND, ('gravedigger', 'overseer', 'chaplain')),
+    ('quarry', GROUND, ('quarry_key', 'taskmaster', 'stone_eater')),
+    ('mire', GROUND, ('mire_key', 'wallower', 'weeping_mother')),
+    ('firwood', GROUND, ('firwood_key', 'shatun', 'elder')),
+    ('wharf', GROUND, ('shore_key', 'helmsman', 'capsized')),
+    ('stubble', GROUND, ('stubble_key', 'scorched_warden', 'hollow_miller')),
+    ('under_sky', UNDER, ('depths_key', 'bolt', 'coming')),
 )
-SITES = {'posad': ('yard', 'lodge'), 'stockade': ('keeper', 'smithy', 'sacristy', 'terrace'), 'quarry': ('maw', 'sump'), 'mire': ('ferry', 'mill'),
-         'firwood': ('old_fir', 'skete', 'reliquary'), 'wharf': ('harbour', 'karbas', 'lighthouse'), 'stubble': ('balk', 'kiln', 'granary'),
-         'under_sky': ('brink', 'works', 'tear')}
-# where a place's name is written on the picture: beside what there is to see, not over it
-NAMES = {'posad': (481, 206), 'stockade': (170, 204), 'quarry': (541, 484), 'mire': (532, 12), 'firwood': (240, 64), 'wharf': (800, 352), 'stubble': (230, 436)}
+# The pieces, in the order they are walked: id (a hearth's, or a stretch behind the last hearth), its place, what opens it (None: the hearth
+# of that name; else the lord whose seal must be gone and the hearth that must have been rested at before), and lines along it on
+# the two pictures (x to the east, y to the south): of a place's ground a piece has what is nearer to its lines than to another's.
+PIECES = (
+    ('yard', 'posad', None, {GROUND: (((541, 250), (541, 296)), ((552, 254), (552, 292)))}),
+    ('lodge', 'posad', None, {GROUND: (((456, 235), (456, 312)), ((480, 220), (480, 325)), ((508, 220), (508, 325)), ((527, 222), (527, 326)))}),
+    ('keeper', 'stockade', None, {GROUND: (((425, 252), (425, 294)), ((410, 285), (290, 285)), ((292, 240), (292, 335)))}),
+    ('smithy', 'stockade', None, {GROUND: (((252, 240), (252, 335)), ((252, 290), (140, 290)), ((130, 262), (130, 308)), ((108, 248), (146, 248)))}),
+    ('sacristy', 'stockade', None, {GROUND: (((82, 270), (115, 270)), ((82, 300), (115, 300)), ((82, 320), (150, 332)))}),
+    ('terrace', 'stockade', None, {GROUND: (((50, 248), (50, 310)),)}),
+    ('maw', 'quarry', None, {GROUND: (((535, 330), (535, 480)), ((500, 380), (500, 480)), ((575, 380), (575, 480))),
+                             UNDER: (((535, 340), (535, 400)), ((520, 356), (520, 388)), ((550, 356), (550, 388)))}),
+    ('sump', 'quarry', None, {UNDER: (((535, 414), (535, 470)), ((555, 404), (555, 428)), ((517, 430), (517, 450)), ((545, 440), (545, 475)))}),
+    ('breach', 'quarry', ('stone_eater', 'sump'), {UNDER: (((520, 480), (490, 476)), ((507, 462), (507, 476)), ((484, 450), (440, 453)))}),
+    ('ferry', 'mire', None, {GROUND: (((510, 142), (510, 212)), ((530, 142), (530, 212)), ((548, 142), (548, 205)))}),
+    ('mill', 'mire', None, {GROUND: (((492, 122), (590, 122)), ((495, 102), (590, 102)), ((497, 92), (496, 66)))}),
+    ('grove', 'mire', None, {GROUND: (((492, 36), (560, 36)), ((520, 64), (560, 64)), ((578, 52), (614, 52)))}),
+    ('old_fir', 'firwood', None, {GROUND: (((402, 262), (386, 235)), ((386, 235), (389, 200)))}),
+    ('skete', 'firwood', None, {GROUND: (((368, 180), (340, 150)), ((340, 150), (318, 126)), ((318, 126), (290, 126)), ((294, 106), (319, 92)))}),
+    ('reliquary', 'firwood', None, {GROUND: (((345, 60), (440, 64)), ((365, 30), (365, 90)), ((385, 30), (385, 90)))}),
+    ('harbour', 'wharf', None, {GROUND: (((560, 274), (600, 274)), ((600, 274), (645, 250)), ((660, 196), (660, 316)), ((684, 196), (684, 316)))}),
+    ('karbas', 'wharf', None, {GROUND: (((712, 253), (760, 243)), ((735, 240), (735, 140)), ((700, 90), (700, 140)), ((700, 115), (742, 127)), ((765, 286), (820, 215)), ((820, 215), (790, 193)))}),
+    ('lighthouse', 'wharf', None, {GROUND: (((766, 130), (820, 150)), ((820, 150), (855, 185)), ((855, 185), (865, 220)), ((865, 220), (850, 265)), ((850, 265), (825, 300)), ((825, 300), (796, 325)))}),
+    ('balk', 'stubble', None, {GROUND: (((402, 280), (384, 292)), ((384, 292), (380, 318)))}),
+    ('kiln', 'stubble', None, {GROUND: (((372, 338), (372, 470)), ((405, 345), (405, 470)), ((60, 395), (360, 395)), ((60, 430), (360, 430)), ((60, 470), (470, 470)), ((440, 408), (440, 460)), ((465, 400), (465, 460)))}),
+    ('granary', 'stubble', None, {GROUND: (((430, 356), (446, 356)), ((424, 376), (452, 376)))}),
+    ('brink', 'under_sky', None, {UNDER: (((562, 475), (580, 464)), ((580, 464), (603, 464)))}),
+    ('works', 'under_sky', None, {UNDER: (((616, 455), (640, 440)), ((640, 440), (650, 365)), ((655, 440), (672, 375)), ((685, 412), (738, 412)), ((707, 398), (707, 430)))}),
+    ('tear', 'under_sky', None, {UNDER: (((739, 426), (743, 455)), ((743, 455), (758, 474)), ((752, 390), (757, 440)), ((757, 440), (750, 460)), ((764, 410), (766, 413)))}),
+    ('rift', 'under_sky', ('coming', 'tear'), {UNDER: (((772, 430), (798, 430)), ((784, 412), (784, 392)))}),
+)
+# where a place's name is written: at the first of these spots whose piece is open (beside what there is to see, not over it)
+NAMES = (
+    ('posad', GROUND, 'lodge', 481, 206), ('posad', GROUND, 'yard', 548, 236),
+    ('stockade', GROUND, 'smithy', 200, 204), ('stockade', GROUND, 'keeper', 325, 232),
+    ('quarry', GROUND, 'maw', 541, 484), ('quarry', UNDER, 'maw', 535, 334),
+    ('mire', GROUND, 'grove', 532, 12), ('mire', GROUND, 'mill', 560, 86), ('mire', GROUND, 'ferry', 530, 120),
+    ('firwood', GROUND, 'skete', 240, 90), ('firwood', GROUND, 'old_fir', 389, 172),
+    ('wharf', GROUND, 'lighthouse', 800, 352), ('wharf', GROUND, 'karbas', 780, 262), ('wharf', GROUND, 'harbour', 655, 330),
+    ('stubble', GROUND, 'kiln', 230, 436), ('stubble', GROUND, 'balk', 380, 284),
+    ('under_sky', UNDER, 'works', 660, 350), ('under_sky', UNDER, 'brink', 588, 442),
+)
+# Hearths that are not in the plan: the mod sets them down itself once a lord's seal is gone (TravelMap.raise), because the owner was in the
+# middle of the map when they were thought of. Where (a cell of the plan), and whose seal.
+LATE = {'grove': ((443, GY + 1, 606), 'weeping_mother')}
 UNDER_SITES = ('maw', 'sump', 'brink', 'works', 'tear')
 # not there to the eye
 UNSEEN = ('place_name', 'mob_mark', 'shard_heap', 'fog_gate', 'locked_gate', 'barrier', 'light[', 'structure_void', 'torch', 'lantern', 'glow_lichen')
@@ -48,7 +90,7 @@ VEILS = UNSEEN + ('sky_veil', 'sky_lid')
 # the colours of the previews are chosen to tell things apart; these are what the things look like
 TRUE = (('hearth', (200, 120, 50)), ('lily_pad', (40, 84, 36)), ('vine', (52, 84, 40)), ('sugar_cane', (120, 150, 80)), ('water', (44, 66, 92)), ('shallows', (96, 128, 136)))
 UNDER_TOP = 15                      # the drifts' ceilings are under this layer, the valley's ground is at 16
-REACH = 14                          # how far a mist goes into what is not its own
+REACH = 11                          # how far a mist goes into what is not its own
 
 
 def noise(shape, cell, seed):
@@ -91,6 +133,17 @@ def distance(mask, limit=400):
         out[new] = step
         now = grown
     return out
+
+
+def along(shape, lines):
+    """How far every cell is from the nearest of these lines, squared."""
+    y, x = np.indices(shape).astype(np.float32)
+    best = np.full(shape, 1e9, np.float32)
+    for (x0, y0), (x1, y1) in lines:
+        dx, dy = x1 - x0, y1 - y0
+        t = np.clip(((x - x0) * dx + (y - y0) * dy) / max(1, dx * dx + dy * dy), 0, 1)
+        best = np.minimum(best, (x - x0 - t * dx) ** 2 + (y - y0 - t * dy) ** 2)
+    return best
 
 
 def relief(rgb, height, strength):
@@ -159,7 +212,7 @@ def draw(b, seen_at, spawn, world, scenery):
     for opened, seen in seen_at:
         where[opened] = seen - before
         before = seen
-    for name, layer, seal, stages in ZONES:
+    for name, layer, stages in ZONES:
         zones[name] = np.array(sorted(set().union(*(where[s] for s in stages))))
 
     # -- under the ground: the floors of the hollows that are walked in, and what is within a few steps of where one walks
@@ -221,20 +274,32 @@ def draw(b, seen_at, spawn, world, scenery):
         return out
 
     spots = {}
-    for name, layer, seal, stages in ZONES:
+    for name, layer, stages in ZONES:
         m = np.zeros((W, D), bool)
         m[zones[name][:, 0], zones[name][:, 2]] = True
         for x, z in scenery.get(name, ()):                 # (fields nobody can walk to are the Stubble's, not whoever's is nearer)
             m[x, z] = True
         spots[name] = picture(m)
-    on_ground = [z[0] for z in ZONES if z[1] == GROUND]
-    fog = mists(on_ground, spots)
-    down = mists(['quarry', 'under_sky'], open_zone)
-    fog['under_sky'] = down['under_sky']
+    # every place shared out among its pieces, and then all the rest of the country among those
+    fog, own = {}, {}
+    for layer, places in ((GROUND, [z[0] for z in ZONES if z[1] == GROUND]), (UNDER, ['quarry', 'under_sky'])):
+        parts = {}
+        for place in places:
+            mine = [p for p in PIECES if p[1] == place and layer in p[3]]
+            nearest = np.stack([along(shape, p[3][layer]) for p in mine]).argmin(0)
+            for i, p in enumerate(mine):
+                parts[p[0]] = (spots if layer == GROUND else open_zone)[place] & (nearest == i)
+        if layer == GROUND:                                # (the churchyard is walked in with the town, but it lies behind the lodge)
+            yard = np.zeros(shape, bool)
+            yard[:, :441] = True
+            parts['keeper'] |= parts['lodge'] & yard
+            parts['lodge'] &= ~yard
+        own[layer] = parts
+        fog[layer] = mists(list(parts), parts)
     # what is remembered of the ground, down there: the town above and the hill of the quarry, which is open to whoever looks
     known = np.zeros(shape, np.float32)
-    for n in ('posad', 'quarry'):
-        known = np.maximum(known, fog[n][0])
+    for n in ('yard', 'lodge', 'maw'):
+        known = np.maximum(known, fog[GROUND][n][0])
     under = np.where(((edge > 3) | (edge >= 6))[..., None], under * (1 - 0.55 * known[..., None]) + ghost * known[..., None] * 1.0, under)
     under = np.clip(under, 0, 255).astype(np.uint8)
 
@@ -250,34 +315,40 @@ def draw(b, seen_at, spawn, world, scenery):
     x0, z0 = int(np.floor(wx)), int(np.floor(wz)) - (W - 1)   # the world's block under the picture's first pixel
     lines.append(f'size {D} {W}')
     lines.append(f'origin {x0} {z0}')
-    for name, layer, seal, stages in ZONES:
-        a, own = fog[name]
-        if seal:
-            alpha = np.clip(a * 255, 0, 255)
-            half = np.concatenate([mist, alpha[..., None]], -1)
+    at = {h[0]: h[1:] for h in b.hearths} | {name: cell for name, (cell, _) in LATE.items()}
+    spot = lambda cell: ' '.join(str(int(np.floor(v))) for v in world(*cell, spawn))
+    number = {p[0]: i for i, p in enumerate(PIECES)}
+    for site in sorted(set(at) ^ {p[0] for p in PIECES if p[2] is None}):
+        print(f'  PROBLEM: the hearth {site} and the map of travelling (gen_travel_map.PIECES) do not agree')
+    for old in os.listdir(OUT):
+        if 'fog_' in old:
+            os.remove(f'{OUT}/{old}')
+    for name, place, behind, _ in PIECES:
+        # (what opens it: its hearth, or a lord's seal - and the piece before it)
+        lines.append(f'piece {name} {place} ' + (f'{spot(sorted(b.seals[behind[0]])[0])} {number[behind[1]]}' if behind else '- - - -1'))
+        if not behind:
+            lines.append(f'site {name} {UNDER if name in UNDER_SITES else GROUND} {spot(at[name])} {number[name]}')
+    for name, (cell, seal) in LATE.items():
+        x, y, z = cell
+        if b.cells.get(cell) not in (None, AIR) or b.cells.get((x, y - 1, z)) in (None, AIR) or cell not in seen_at[-1][1]:
+            print(f'  PROBLEM: there is no room for the hearth {name} at {cell}')
+        lines.append(f'late {name} {spot(sorted(b.seals[seal])[0])}')
+    for layer, start in ((GROUND, ''), (UNDER, 'under_')):
+        for name in own[layer]:
+            half = np.concatenate([mist, np.clip(fog[layer][name][0] * 255, 0, 255)[..., None]], -1)
             half = half[:W // 2 * 2, :D // 2 * 2].reshape(W // 2, 2, D // 2, 2, 4).mean((1, 3)).astype(np.uint8)
             rows, cols = np.nonzero(half[..., 3])
             box = (int(cols.min()), int(rows.min()), int(cols.max()) + 1, int(rows.max()) + 1)
             half[half[..., 3] == 0] = 0
-            save(Image.fromarray(half).crop(box), f'fog_{name}')
-            with open(f'{OUT}/fog_{name}.png.mcmeta', 'w') as f:
+            save(Image.fromarray(half).crop(box), f'{start}fog_{name}')
+            with open(f'{OUT}/{start}fog_{name}.png.mcmeta', 'w') as f:
                 json.dump({'texture': {'blur': True, 'clamp': True}}, f)
                 f.write('\n')
-            gate = [int(np.floor(v)) for v in world(*sorted(b.seals[seal])[0], spawn)]
-        else:
-            box, gate = (0, 0, 0, 0), None
-        lines.append(f'zone {name} {layer} ' + (' '.join(map(str, gate)) if gate else '- - -') + ' ' + ' '.join(str(v * 2) for v in box) + ' %d %d' % NAMES.get(name, (0, 0)))
-        if name in open_zone:                               # what is looked at when the picture of what lies under is opened
-            rows, cols = np.nonzero(open_zone[name])
-            lines.append(f'under {name} {cols.min()} {rows.min()} {cols.max()} {rows.max()}')
-    at = {h[0]: h[1:] for h in b.hearths}
-    owner = {site: zone for zone, sites in SITES.items() for site in sites}
-    for site in sorted(set(at) ^ set(owner)):
-        print(f'  PROBLEM: the hearth {site} and the map of travelling (gen_travel_map.SITES) do not agree')
-    for site, zone in owner.items():
-        if site in at:
-            spot = [int(np.floor(v)) for v in world(*at[site], spawn)]
-            lines.append(f'site {site} {UNDER if site in UNDER_SITES else GROUND} ' + ' '.join(map(str, spot)) + f' {zone}')
+            # its mist's box, and the box of what there is to see in it
+            rows, cols = np.nonzero(own[layer][name])
+            lines.append(f'fog {layer} {number[name]} ' + ' '.join(str(v * 2) for v in box) + f' {cols.min()} {rows.min()} {cols.max()} {rows.max()}')
+    for place, layer, name, x, y in NAMES:
+        lines.append(f'name {place} {layer} {number[name]} {x} {y}')
     with open(TABLE, 'w') as f:
         f.write('\n'.join(lines) + '\n')
-    print(f'  the map to travel by: {D}x{W}, {len(ZONES)} places, {len(at)} hearths')
+    print(f'  the map to travel by: {D}x{W}, {len(PIECES)} pieces, {len(at)} hearths')

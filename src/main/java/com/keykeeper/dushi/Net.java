@@ -118,7 +118,7 @@ public final class Net {
                 ByteBufCodecs.BOOL, Stop::here, ByteBufCodecs.VAR_INT, Stop::layer, Stop::new);
     }
 
-    /** Server to client: the player sat down at a hearth, show the level-up screen; with it, every hearth they have rested at, and which places of the map are open (a bit for each: TravelMap; 0 in a world that is not the map's). */
+    /** Server to client: the player sat down at a hearth, show the level-up screen; with it, every hearth they have rested at, and which pieces of the map are open to them (a bit for each: TravelMap; 0 in a world that is not the map's). */
     public record OpenHearth(BlockPos pos, List<Stop> stops, int open) implements CustomPacketPayload {
         public static final Type<OpenHearth> TYPE = new Type<>(Dushi.id("open_hearth"));
         public static final StreamCodec<ByteBuf, OpenHearth> CODEC = StreamCodec.composite(BlockPos.STREAM_CODEC, OpenHearth::pos,

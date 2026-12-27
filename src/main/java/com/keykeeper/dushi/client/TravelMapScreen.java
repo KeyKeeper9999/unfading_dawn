@@ -1,6 +1,8 @@
 package com.keykeeper.dushi.client;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import com.keykeeper.dushi.Dushi;
 import com.keykeeper.dushi.Net;
@@ -19,7 +21,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 /**
  * The way from hearth to hearth over a picture of the country (tools/gen_travel_map.py draws it from the map's own blocks): a
- * light on it for every hearth the player has rested at, mist over every place whose gate still stands. A click on a light
+ * light on it for every hearth the player has rested at, mist over every piece of the country they have not come through yet. A click on a light
  * is the way there. What lies under other things - the quarry's drifts, the Sky Beneath - is a second picture.
  */
 public class TravelMapScreen extends Screen {
@@ -83,16 +85,11 @@ public class TravelMapScreen extends Screen {
         return Math.min((float) this.viewWidth() / TravelMap.width, (float) this.viewHeight() / TravelMap.height);
     }
 
-    private boolean isOpen(int zone) {
-        return (this.open & 1 << zone) != 0;
+    private boolean isOpen(int piece) {
+        return (this.open & 1 << piece) != 0;
     }
 
     private boolean anythingUnder() {
-        for (String id : TravelMap.DEEP.keySet()) {
-            if (this.isOpen(TravelMap.zone(id))) {
-                return true;
-            }
-        }
         return this.stops.stream().anyMatch(stop -> stop.layer() == TravelMap.UNDER);
     }
 
@@ -105,9 +102,9 @@ public class TravelMapScreen extends Screen {
         int bottom = TravelMap.height;
         if (layer == TravelMap.UNDER) {
             boolean any = false;
-            for (var entry : TravelMap.DEEP.entrySet()) {
-                if (this.isOpen(TravelMap.zone(entry.getKey()))) {
-                    int[] box = entry.getValue();
+            for (TravelMap.Mist mist : TravelMap.MISTS) {
+                if (mist.layer() == layer && this.isOpen(mist.piece())) {
+                    int[] box = mist.seen();
                     left = any ? Math.min(left, box[0]) : box[0];
                     top = any ? Math.min(top, box[1]) : box[1];
                     right = any ? Math.max(right, box[2]) : box[2];
@@ -322,35 +319,27 @@ public class TravelMapScreen extends Screen {
         graphics.pose().translate((float) this.screenX(0.0), (float) this.screenY(0.0));
         graphics.pose().scale(this.zoom, this.zoom);
         graphics.blit(RenderPipelines.GUI_TEXTURED, PICTURES[this.layer], 0, 0, 0.0F, 0.0F, TravelMap.width, TravelMap.height, TravelMap.width, TravelMap.height);
-        for (int i = 0; i < TravelMap.ZONES.size(); i++) {
-            TravelMap.Zone zone = TravelMap.ZONES.get(i);
-            if (zone.layer() == this.layer && !this.isOpen(i)) {
-                int w = zone.right() - zone.left();
-                int h = zone.bottom() - zone.top();
-                graphics.blit(RenderPipelines.GUI_TEXTURED, Dushi.id("textures/gui/travel/fog_" + zone.id() + ".png"), zone.left(), zone.top(), 0.0F, 0.0F, w, h, w, h);
+        String start = this.layer == TravelMap.UNDER ? "textures/gui/travel/under_fog_" : "textures/gui/travel/fog_";
+        for (TravelMap.Mist mist : TravelMap.MISTS) {
+            if (mist.layer() == this.layer && !this.isOpen(mist.piece())) {
+                int w = mist.right() - mist.left();
+                int h = mist.bottom() - mist.top();
+                graphics.blit(RenderPipelines.GUI_TEXTURED, Dushi.id(start + TravelMap.PIECES.get(mist.piece()).id() + ".png"), mist.left(), mist.top(), 0.0F, 0.0F, w, h, w, h);
             }
         }
         graphics.pose().popMatrix();
     }
 
-    /** The names of the places that are open, each on a dark strip: the country under it is too motley to read letters on. */
+    /** The names of the places the player has come to, each on a dark strip: the country under it is too motley to read letters on. */
     private void drawNames(GuiGraphicsExtractor graphics) {
-        for (int i = 0; i < TravelMap.ZONES.size(); i++) {
-            TravelMap.Zone zone = TravelMap.ZONES.get(i);
-            // (the quarry is on both pictures)
-            if (!this.isOpen(i) || zone.layer() != this.layer && !(this.layer == TravelMap.UNDER && TravelMap.DEEP.containsKey(zone.id()))) {
+        Set<String> written = new HashSet<>();
+        for (TravelMap.Name spot : TravelMap.NAMES) {
+            if (spot.layer() != this.layer || !this.isOpen(spot.piece()) || !written.add(spot.place())) {
                 continue;
             }
-            int x = zone.nameX();
-            int y = zone.nameY();
-            if (this.layer == TravelMap.UNDER) {
-                int[] box = TravelMap.DEEP.get(zone.id());
-                x = (box[0] + box[2]) / 2;
-                y = box[1] - 6;
-            }
             graphics.pose().pushMatrix();
-            graphics.pose().translate((float) this.screenX(x), (float) this.screenY(y));
-            Component name = Component.translatable("place.unfading_dawn." + zone.id());
+            graphics.pose().translate((float) this.screenX(spot.x()), (float) this.screenY(spot.y()));
+            Component name = Component.translatable("place.unfading_dawn." + spot.place());
             int half = this.font.width(name) / 2 + 4;
             graphics.fill(-half, -7, half, 7, 0xB0100C09);
             graphics.fill(-half, 6, half, 7, 0xB06B5A40);

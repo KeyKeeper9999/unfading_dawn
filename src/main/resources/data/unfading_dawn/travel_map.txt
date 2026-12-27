@@ -1,34 +1,95 @@
 size 1012 492
 origin -552 -273
-zone posad 0 - - - 0 0 0 0 481 206
-zone stockade 0 -143 10 1 0 0 428 414 170 204
-zone quarry 0 -18 10 55 428 306 654 492 541 484
-under quarry 439 341 567 483
-zone mire 0 -18 10 -56 392 0 690 250 532 12
-zone firwood 0 -151 10 -8 68 0 468 276 240 64
-zone wharf 0 4 10 1 542 0 1012 492 800 352
-zone stubble 0 -152 10 7 0 264 526 492 230 436
-zone under_sky 1 -12 -3 202 544 0 1012 492 0 0
-under under_sky 567 357 805 475
-site yard 0 -7 10 0 posad
-site lodge 0 -102 10 -11 posad
-site keeper 0 -270 18 3 stockade
-site smithy 0 -406 32 -16 stockade
-site sacristy 0 -466 35 46 stockade
-site terrace 0 -505 35 -17 stockade
-site maw 1 -21 4 128 quarry
-site sump 1 -15 -3 202 quarry
-site ferry 0 -28 10 -128 mire
-site mill 0 -56 10 -207 mire
-site old_fir 0 -163 10 -66 firwood
-site skete 0 -233 10 -184 firwood
-site reliquary 0 -112 10 -209 firwood
-site harbour 0 97 10 -24 wharf
-site karbas 0 170 10 -148 wharf
-site lighthouse 0 244 12 52 wharf
-site balk 0 -172 10 40 stubble
-site kiln 0 -124 10 172 stubble
-site granary 0 -114 10 83 stubble
-site brink 1 50 -43 191 under_sky
-site works 1 188 -41 143 under_sky
-site tear 1 203 -41 159 under_sky
+piece yard posad - - - -1
+site yard 0 -7 10 0 0
+piece lodge posad - - - -1
+site lodge 0 -102 10 -11 1
+piece keeper stockade - - - -1
+site keeper 0 -270 18 3 2
+piece smithy stockade - - - -1
+site smithy 0 -406 32 -16 3
+piece sacristy stockade - - - -1
+site sacristy 0 -466 35 46 4
+piece terrace stockade - - - -1
+site terrace 0 -505 35 -17 5
+piece maw quarry - - - -1
+site maw 1 -21 4 128 6
+piece sump quarry - - - -1
+site sump 1 -15 -3 202 7
+piece breach quarry -94 -3 180 7
+piece ferry mire - - - -1
+site ferry 0 -28 10 -128 9
+piece mill mire - - - -1
+site mill 0 -56 10 -207 10
+piece grove mire - - - -1
+site grove 0 54 10 -225 11
+piece old_fir firwood - - - -1
+site old_fir 0 -163 10 -66 12
+piece skete firwood - - - -1
+site skete 0 -233 10 -184 13
+piece reliquary firwood - - - -1
+site reliquary 0 -112 10 -209 14
+piece harbour wharf - - - -1
+site harbour 0 97 10 -24 15
+piece karbas wharf - - - -1
+site karbas 0 170 10 -148 16
+piece lighthouse wharf - - - -1
+site lighthouse 0 244 12 52 17
+piece balk stubble - - - -1
+site balk 0 -172 10 40 18
+piece kiln stubble - - - -1
+site kiln 0 -124 10 172 19
+piece granary stubble - - - -1
+site granary 0 -114 10 83 20
+piece brink under_sky - - - -1
+site brink 1 50 -43 191 21
+piece works under_sky - - - -1
+site works 1 188 -41 143 22
+piece tear under_sky - - - -1
+site tear 1 203 -41 159 23
+piece rift under_sky 231 -41 137 23
+late grove 40 10 -221
+fog 0 0 518 226 598 334 534 243 555 303
+fog 0 1 408 172 580 356 441 218 536 327
+fog 0 2 252 164 454 384 271 207 440 370
+fog 0 3 8 0 286 384 79 207 271 370
+fog 0 4 36 230 214 388 49 241 200 371
+fog 0 5 0 0 100 412 24 208 78 369
+fog 0 6 432 310 652 492 445 328 567 483
+fog 0 9 422 120 612 248 473 132 588 217
+fog 0 10 408 38 654 196 461 51 608 161
+fog 0 11 394 0 688 112 417 9 627 82
+fog 0 12 352 152 452 274 370 181 403 265
+fog 0 13 72 0 442 216 272 75 387 198
+fog 0 14 214 0 466 150 330 22 446 100
+fog 0 15 544 148 752 492 556 171 738 491
+fog 0 16 630 0 850 350 674 3 840 335
+fog 0 17 716 0 1012 492 728 3 1011 491
+fog 0 18 342 272 432 342 350 280 402 333
+fog 0 19 0 310 520 492 40 318 497 491
+fog 0 20 402 310 512 406 415 340 486 395
+fog 1 6 0 0 1012 492 517 341 553 407
+fog 1 7 486 360 614 492 515 404 567 478
+fog 1 8 28 160 546 492 439 438 528 483
+fog 1 21 546 422 640 492 567 457 616 475
+fog 1 22 582 0 896 492 609 357 745 469
+fog 1 23 676 292 814 492 736 388 775 474
+fog 1 24 724 0 1012 492 765 387 805 450
+name posad 0 1 481 206
+name posad 0 0 548 236
+name stockade 0 3 200 204
+name stockade 0 2 325 232
+name quarry 0 6 541 484
+name quarry 1 6 535 334
+name mire 0 11 532 12
+name mire 0 10 560 86
+name mire 0 9 530 120
+name firwood 0 13 240 90
+name firwood 0 12 389 172
+name wharf 0 17 800 352
+name wharf 0 16 780 262
+name wharf 0 15 655 330
+name stubble 0 19 230 436
+name stubble 0 18 380 284
+name under_sky 1 22 660 350
+name under_sky 1 21 588 442

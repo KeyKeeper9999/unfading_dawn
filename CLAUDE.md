@@ -120,11 +120,12 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
   sent to the client when the hearth's screen opens). A map's hearth has a name, `site=` in its block state
   (`HearthBlock.Site`, text `hearth.unfading_dawn.<id>`): a new hearth of a map needs a new entry there and its text.
   Arriving is resting: the hour of the place comes back with it.
-- `TravelMap` + `client/TravelMapScreen` - the way from hearth to hearth over a picture of the country, mist over every place
-  whose gate still stands. The pictures and their table (`data/unfading_dawn/travel_map.txt`) are drawn from the plan's own blocks by
+- `TravelMap` + `client/TravelMapScreen` - the way from hearth to hearth over a picture of the country, mist over every piece
+  of it the player has not come through (each player's own). The pictures and their table (`data/unfading_dawn/travel_map.txt`) are drawn from the plan's own blocks by
   `tools/gen_travel_map.py`, at the end of `gen_world.py`. Nothing of it is saved: the world is known for the map by a named hearth
-  standing where the table says, a place is open if its gate's block is gone or the player has rested there. In any other world
-  the list (`TravelScreen`) opens. A new place or hearth of the map is a line in `ZONES` / `SITES` there (`check_assets.py` asks).
+  standing where the table says; a rest opens the piece up to that hearth and what of its place lies before it, the stretch behind a place's last hearth opens when its
+  lord's seal is gone, the last piece of all opens everything. In any other world the list (`TravelScreen`) opens. A new hearth of the map is a line in `PIECES` there
+  (`check_assets.py` asks). `LATE` there are hearths that are not in the plan: `TravelMap.raise` sets them down in a world already being played (the grove's, behind the Weeping Mother).
 - `block/LockedGateBlock` (`locked_gate`) - an iron grate across a way that a map keeps shut until a key is found
   somewhere else: whoever touches it with the key among their things opens the whole gate, for good (the key is kept).
   `lock=` in the state says which key (`LockedGateBlock.Lock`): a new gate is a new entry there and a new key item.

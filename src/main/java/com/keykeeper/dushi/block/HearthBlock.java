@@ -56,7 +56,9 @@ public class HearthBlock extends Block {
         FERRY("ferry"), MILL("mill"), OLD_FIR("old_fir"), SKETE("skete"), RELIQUARY("reliquary"),
         HARBOUR("harbour"), KARBAS("karbas"), LIGHTHOUSE("lighthouse"),
         BALK("balk"), KILN("kiln"), GRANARY("granary"),
-        BRINK("brink"), WORKS("works"), TEAR("tear");
+        BRINK("brink"), WORKS("works"), TEAR("tear"),
+        /** Not in the map as it was built: it rises behind the Weeping Mother when she has fallen (TravelMap.raise). */
+        GROVE("grove");
 
         public final String id;
 

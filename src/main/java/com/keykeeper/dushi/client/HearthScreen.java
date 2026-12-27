@@ -33,7 +33,7 @@ public class HearthScreen extends Screen {
 
     /** The hearths the player has rested at, as the server told them when this one's screen was opened. */
     public static List<Net.Stop> stops = List.of();
-    /** Which places of the map are open, a bit for each (TravelMap); 0 in a world that is not the map's. */
+    /** Which pieces of the map are open, a bit for each (TravelMap); 0 in a world that is not the map's. */
     public static int open;
 
     /** The way to the other hearths: over the map where there is one, down a list elsewhere. */

@@ -502,22 +502,16 @@ public final class MapSelfTest {
                 wait = 8;
             }
             case 523 -> {
-                // two gates opened by whoever has the keys: their places come out of the mist, though this player has not rested there
+                // a rest in the quarry's sump: the pieces up to it come out of the mist, on both pictures, and nothing ahead of it does
                 minecraft.gui.setScreen(null);
                 MinecraftServer server = minecraft.getSingleplayerServer();
-                server.execute(() -> {
-                    for (String id : new String[] {"quarry", "mire"}) {
-                        BlockPos gate = com.keykeeper.dushi.TravelMap.ZONES.get(com.keykeeper.dushi.TravelMap.zone(id)).gate();
-                        say("travel: the gate of the " + id + " opened, " + com.keykeeper.dushi.block.LockedGateBlock.open(server.overworld(), gate) + " blocks");
-                    }
-                });
                 sit(server, "sump", 18000);
                 stage = 524;
                 wait = 60;
             }
             case 524 -> {
                 minecraft.gui.setScreen(HearthScreen.travel());
-                sayMap(minecraft, "the quarry and the mire opened");
+                sayMap(minecraft, "the quarry up to the sump");
                 stage = 525;
                 wait = 20;
             }
@@ -534,11 +528,47 @@ public final class MapSelfTest {
                 wait = 10;
             }
             case 527 -> {
-                shot(minecraft, "m973_travel_screen_two_gates");
+                shot(minecraft, "m973_travel_screen_quarry");
                 minecraft.gui.setScreen(null);
                 resting = 0;
+                // the hearth that is not in the plan: the Mother's seal goes, somebody comes near, and it stands there
+                MinecraftServer server = minecraft.getSingleplayerServer();
+                BlockPos grove = com.keykeeper.dushi.TravelMap.SITES.get("grove").pos();
+                server.execute(() -> {
+                    ServerPlayer player = server.getPlayerList().getPlayers().get(0);
+                    player.connection.teleport(grove.getX() + 0.5, grove.getY(), grove.getZ() + 2.5, 0.0F, 0.0F);
+                });
+                stage = 5271;
+                wait = 100;
+            }
+            case 5271 -> {
+                MinecraftServer server = minecraft.getSingleplayerServer();
+                BlockPos grove = com.keykeeper.dushi.TravelMap.SITES.get("grove").pos();
+                server.execute(() -> {
+                    ServerLevel level = server.overworld();
+                    say("travel: with the Mother alive there stands " + level.getBlockState(grove).getBlock() + (level.getBlockState(grove).isAir() ? "" : " FAILED"));
+                    com.keykeeper.dushi.block.FogGateBlock.lift(level, grove, 30);
+                });
+                stage = 5272;
+                wait = 100;
+            }
+            case 5272 -> {
+                MinecraftServer server = minecraft.getSingleplayerServer();
+                BlockPos grove = com.keykeeper.dushi.TravelMap.SITES.get("grove").pos();
+                server.execute(() -> {
+                    BlockState state = server.overworld().getBlockState(grove);
+                    say("travel: with her seal gone there stands " + state + (state.is(com.keykeeper.dushi.Dushi.HEARTH.get()) ? "" : " FAILED"));
+                    // (and the two lords behind whom the last pieces lie are down)
+                    for (com.keykeeper.dushi.TravelMap.Piece piece : com.keykeeper.dushi.TravelMap.PIECES) {
+                        if (piece.seal() != null) {
+                            com.keykeeper.dushi.block.FogGateBlock.lift(server.overworld(), piece.seal(), 6);
+                        }
+                    }
+                });
+                HEARTHS.put("grove", grove);
+                shot(minecraft, "m9731_travel_screen_grove");
                 stage = 528;
-                wait = 8;
+                wait = 20;
             }
             case 528 -> {
                 // and a rest at every hearth there is
@@ -547,12 +577,30 @@ public final class MapSelfTest {
                     minecraft.gui.setScreen(null);
                     sit(minecraft.getSingleplayerServer(), names.get(resting++), 18000);
                     wait = 25;
+                    if (names.get(resting - 1).equals("mill")) {
+                        stage = 5281;
+                        wait = 40;
+                    }
                 } else {
                     minecraft.gui.setScreen(HearthScreen.travel());
                     sayMap(minecraft, "everything");
+                    if (minecraft.gui.screen() instanceof TravelMapScreen map) {
+                        map.turnTo(com.keykeeper.dushi.TravelMap.UNDER);
+                    }
                     stage = 529;
                     wait = 20;
                 }
+            }
+            case 5281 -> {
+                minecraft.gui.setScreen(HearthScreen.travel());
+                sayMap(minecraft, "as far as the mill");
+                stage = 5282;
+                wait = 20;
+            }
+            case 5282 -> {
+                shot(minecraft, "m9732_travel_screen_mill");
+                stage = 528;
+                wait = 8;
             }
             case 529 -> {
                 shot(minecraft, "m974_travel_screen_under_all");
@@ -640,9 +688,9 @@ public final class MapSelfTest {
     /** What the map to travel by was told, and whether it is that screen that opened. */
     private static void sayMap(Minecraft minecraft, String when) {
         StringBuilder open = new StringBuilder();
-        for (int i = 0; i < com.keykeeper.dushi.TravelMap.ZONES.size(); i++) {
+        for (int i = 0; i < com.keykeeper.dushi.TravelMap.PIECES.size(); i++) {
             if ((HearthScreen.open & 1 << i) != 0) {
-                open.append(' ').append(com.keykeeper.dushi.TravelMap.ZONES.get(i).id());
+                open.append(' ').append(com.keykeeper.dushi.TravelMap.PIECES.get(i).id());
             }
         }
         long shown = HearthScreen.stops.stream().filter(stop -> stop.layer() >= 0).count();
