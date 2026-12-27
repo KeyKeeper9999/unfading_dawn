@@ -33,6 +33,13 @@ public class HearthScreen extends Screen {
 
     /** The hearths the player has rested at, as the server told them when this one's screen was opened. */
     public static List<Net.Stop> stops = List.of();
+    /** Which places of the map are open, a bit for each (TravelMap); 0 in a world that is not the map's. */
+    public static int open;
+
+    /** The way to the other hearths: over the map where there is one, down a list elsewhere. */
+    static Screen travel() {
+        return open != 0 ? new TravelMapScreen() : new TravelScreen();
+    }
 
     private final Button[] plus = new Button[PlayerSoul.STAT_COUNT];
     private Button charmOff;
@@ -71,7 +78,7 @@ public class HearthScreen extends Screen {
                 button -> ClientPacketDistributor.sendToServer(new Net.Unwear())).bounds(left + PANEL_WIDTH - 62, this.charmY(), 50, 16).build());
         // from one hearth to another: only when there is another to go to
         Button travel = this.addRenderableWidget(Button.builder(Component.translatable("screen.unfading_dawn.hearth.travel"),
-                button -> this.minecraft.gui.setScreen(new TravelScreen())).bounds(left + 12, top + PANEL_HEIGHT - 22, 108, 18).build());
+                button -> this.minecraft.gui.setScreen(travel())).bounds(left + 12, top + PANEL_HEIGHT - 22, 108, 18).build());
         travel.active = stops.size() > 1;
         this.addRenderableWidget(Button.builder(Component.translatable("screen.unfading_dawn.hearth.leave"), button -> this.onClose())
                 .bounds(left + PANEL_WIDTH - 120, top + PANEL_HEIGHT - 22, 108, 18).build());

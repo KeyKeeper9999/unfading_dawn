@@ -603,6 +603,12 @@ t(f'screen.{M}.travel', 'От очага к очагу', 'From Hearth to Hearth'
 t(f'screen.{M}.travel.go', 'В путь', 'Go')
 t(f'screen.{M}.travel.here', 'ты здесь', 'you are here')
 t(f'screen.{M}.travel.back', 'Назад', 'Back')
+t(f'screen.{M}.travel.map', 'Картой', 'Map')
+t(f'screen.{M}.travel.list', 'Списком', 'List')
+t(f'screen.{M}.travel.ground', 'На земле', 'Above ground')
+t(f'screen.{M}.travel.under', 'Под землёй', 'Underground')
+t(f'screen.{M}.travel.click', 'Нажми, чтобы отправиться', 'Click to go there')
+t(f'screen.{M}.travel.map_hint', 'Колесо — ближе и дальше, мышью — двигать', 'Wheel to zoom, drag to move')
 t(f'screen.{M}.travel.hint', 'Очаги, у которых ты отдыхал', 'The hearths you have rested at')
 t(f'message.{M}.hearth_gone', 'Того очага больше нет.', 'That hearth is no more.')
 for key, ru, en in (('none', 'Очаг (%s, %s, %s)', 'A hearth (%s, %s, %s)'), ('yard', 'Двор первого очага', 'The Yard of the First Hearth'),

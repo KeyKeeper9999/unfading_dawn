@@ -4,6 +4,7 @@ import com.keykeeper.dushi.Dushi;
 import com.keykeeper.dushi.Net;
 import com.keykeeper.dushi.PlayerSoul;
 import com.keykeeper.dushi.SoulMechanics;
+import com.keykeeper.dushi.TravelMap;
 import com.keykeeper.dushi.item.FlaskShardItem;
 
 import java.util.ArrayList;
@@ -166,11 +167,12 @@ public class HearthBlock extends Block {
                 site, soul.hearthHour));
         if (open) {
             List<Net.Stop> stops = new ArrayList<>();
+            int places = TravelMap.open(level.getServer(), soul.rests);
             for (int i = 0; i < soul.rests.size(); i++) {
                 PlayerSoul.Rest rest = soul.rests.get(i);
-                stops.add(new Net.Stop(rest.site(), BlockPos.of(rest.hearth()), i == here));
+                stops.add(new Net.Stop(rest.site(), BlockPos.of(rest.hearth()), i == here, places == 0 ? -1 : TravelMap.layer(rest)));
             }
-            PacketDistributor.sendToPlayer(player, new Net.OpenHearth(pos, stops));
+            PacketDistributor.sendToPlayer(player, new Net.OpenHearth(pos, stops, places));
         }
     }
 

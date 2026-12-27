@@ -24,6 +24,7 @@ import gen_depths
 import gen_ways
 import gen_stubble
 import gen_swamp
+import gen_travel_map
 import gen_village
 from gen_map import (BARS, BELL, CY, FLOOR_LANTERN, GAL, L0, L1, L2, LANTERN, LC, PASSABLE, VAULT, Map, analyse, cobbles, dark_places, hsh, stairs, valid_blocks)
 from gen_structures import AIR, COLOURS, MOD
@@ -751,6 +752,8 @@ if __name__ == '__main__':
     figure_at = tuple(math.floor(v_) for v_ in world(FIGURE[0], w.shore.sea, FIGURE[1], spawn))
     with open('src/main/resources/data/unfading_dawn/clock_sites.txt', 'w') as f:
         f.write('tower %d %d %d\nfigure %d %d %d\n' % (tower_at + figure_at))
+    gen_travel_map.draw(b, analyse.seen_at, spawn, world, {
+        'mire': w.swamp.biome_columns(), 'wharf': w.shore.biome_columns(), 'stubble': w.stubble.biome_columns()})     # (the picture a player travels by)
     with open('map/views.txt', 'w') as f:
         for view in views(w):
             if view[0] == 'time':

@@ -81,7 +81,9 @@ public final class MapSelfTest {
     private static int next;
     private static int clockWaited;
     private static final List<View> LIST = new ArrayList<>();
-    /** The hearths of the map, by name: the test rests at two of them and travels from one to the other. */
+    /** How many of them the test has rested at, when it goes to every one. */
+    private static int resting;
+    /** The hearths of the map, by name: the test rests at two of them and travels from one to the other, and then at every one. */
     private static final java.util.Map<String, BlockPos> HEARTHS = new java.util.LinkedHashMap<>();
 
     private MapSelfTest() {}
@@ -230,7 +232,7 @@ public final class MapSelfTest {
                     next++;
                 }
                 if (next >= LIST.size()) {
-                    stage = ONLY.isEmpty() ? 5 : 99;
+                    stage = ONLY.isEmpty() || (" " + ONLY + " ").contains(" travel ") ? 5 : 99;   // ("travel" in .ci/mapshots: only the travelling)
                     return;
                 }
                 View view = LIST.get(next);
@@ -477,27 +479,137 @@ public final class MapSelfTest {
             case 52 -> {
                 say("travel: the client knows of " + HearthScreen.stops.size() + " hearths, screen is "
                         + (screen == null ? "none" : screen.getClass().getSimpleName()));
-                minecraft.gui.setScreen(new TravelScreen());
-                stage = 53;
+                if (screen instanceof HearthScreen) {
+                    minecraft.gui.setScreen(HearthScreen.travel());
+                }
+                sayMap(minecraft, "the borough and the stockade");
+                stage = 520;
                 wait = 20;
             }
-            case 53 -> {
-                shot(minecraft, "m97_travel_screen");
+            case 520 -> {
+                shot(minecraft, "m970_travel_screen_begun");
+                stage = 521;
+                wait = 8;
+            }
+            case 521 -> {
+                minecraft.gui.setScreen(new TravelScreen());
+                stage = 522;
+                wait = 10;
+            }
+            case 522 -> {
+                shot(minecraft, "m971_travel_screen_list");
+                stage = 523;
+                wait = 8;
+            }
+            case 523 -> {
+                // two gates opened by whoever has the keys: their places come out of the mist, though this player has not rested there
+                minecraft.gui.setScreen(null);
+                MinecraftServer server = minecraft.getSingleplayerServer();
+                server.execute(() -> {
+                    for (String id : new String[] {"quarry", "mire"}) {
+                        BlockPos gate = com.keykeeper.dushi.TravelMap.ZONES.get(com.keykeeper.dushi.TravelMap.zone(id)).gate();
+                        say("travel: the gate of the " + id + " opened, " + com.keykeeper.dushi.block.LockedGateBlock.open(server.overworld(), gate) + " blocks");
+                    }
+                });
+                sit(server, "sump", 18000);
+                stage = 524;
+                wait = 60;
+            }
+            case 524 -> {
+                minecraft.gui.setScreen(HearthScreen.travel());
+                sayMap(minecraft, "the quarry and the mire opened");
+                stage = 525;
+                wait = 20;
+            }
+            case 525 -> {
+                shot(minecraft, "m972_travel_screen_under");
+                stage = 526;
+                wait = 8;
+            }
+            case 526 -> {
+                if (minecraft.gui.screen() instanceof TravelMapScreen map) {
+                    map.turnTo(com.keykeeper.dushi.TravelMap.GROUND);
+                }
+                stage = 527;
+                wait = 10;
+            }
+            case 527 -> {
+                shot(minecraft, "m973_travel_screen_two_gates");
+                minecraft.gui.setScreen(null);
+                resting = 0;
+                stage = 528;
+                wait = 8;
+            }
+            case 528 -> {
+                // and a rest at every hearth there is
+                List<String> names = new ArrayList<>(HEARTHS.keySet());
+                if (resting < names.size()) {
+                    minecraft.gui.setScreen(null);
+                    sit(minecraft.getSingleplayerServer(), names.get(resting++), 18000);
+                    wait = 25;
+                } else {
+                    minecraft.gui.setScreen(HearthScreen.travel());
+                    sayMap(minecraft, "everything");
+                    stage = 529;
+                    wait = 20;
+                }
+            }
+            case 529 -> {
+                shot(minecraft, "m974_travel_screen_under_all");
+                stage = 530;
+                wait = 8;
+            }
+            case 530 -> {
+                if (minecraft.gui.screen() instanceof TravelMapScreen map) {
+                    map.turnTo(com.keykeeper.dushi.TravelMap.GROUND);
+                }
+                stage = 531;
+                wait = 10;
+            }
+            case 531 -> {
+                shot(minecraft, "m975_travel_screen_all");
+                stage = 532;
+                wait = 8;
+            }
+            case 532 -> {
+                if (minecraft.gui.screen() instanceof TravelMapScreen map) {
+                    double[] at = map.lightOf("smithy");
+                    if (at != null) {
+                        map.mouseScrolled(at[0], at[1], 0.0, 4.0);
+                        map.pointer = map.lightOf("smithy");
+                    }
+                }
+                stage = 533;
+                wait = 10;
+            }
+            case 533 -> {
+                shot(minecraft, "m976_travel_screen_near");
                 stage = 54;
                 wait = 8;
             }
             case 54 -> {
-                minecraft.gui.setScreen(null);
+                // the way itself: the button of the mouse goes down and up on the light of the yard
+                boolean clicked = false;
+                if (minecraft.gui.screen() instanceof TravelMapScreen map) {
+                    map.turnTo(com.keykeeper.dushi.TravelMap.GROUND);
+                    double[] at = map.lightOf("yard");
+                    if (at != null) {
+                        var press = new net.minecraft.client.input.MouseButtonEvent(at[0] + 1.0, at[1] - 1.0, new net.minecraft.client.input.MouseButtonInfo(0, 0));
+                        clicked = map.mouseClicked(press, false) && map.mouseReleased(press);
+                    }
+                }
+                say("travel: the light of the yard clicked: " + clicked + (clicked ? "" : " FAILED"));
+                stage = 540;
+                wait = 40;
+            }
+            case 540 -> {
                 MinecraftServer server = minecraft.getSingleplayerServer();
                 server.execute(() -> {
                     ServerPlayer player = server.getPlayerList().getPlayers().get(0);
-                    BlockPos before = player.blockPosition();
-                    boolean went = com.keykeeper.dushi.block.HearthBlock.travel(player, 0);
-                    say("travel: from " + before.toShortString() + ", went=" + went + ", now at " + player.blockPosition().toShortString() + ", "
-                            + Math.round(Math.sqrt(player.blockPosition().distSqr(HEARTHS.get("yard")))) + " from the yard's hearth, time "
-                            + com.keykeeper.dushi.SoulMechanics.hourNow(player)
-                            + (went && player.blockPosition().distSqr(HEARTHS.get("yard")) < 9.0
-                            && com.keykeeper.dushi.SoulMechanics.hourNow(player) == 18000 ? "" : " FAILED"));
+                    double away = Math.sqrt(player.blockPosition().distSqr(HEARTHS.get("yard")));
+                    int hour = com.keykeeper.dushi.SoulMechanics.hourNow(player);
+                    say("travel: now at " + player.blockPosition().toShortString() + ", " + Math.round(away) + " from the yard's hearth, time " + hour
+                            + (away < 3.0 && hour == 18000 ? "" : " FAILED"));
                 });
                 stage = 55;
                 wait = 60;
@@ -523,6 +635,19 @@ public final class MapSelfTest {
                 minecraft.stop();
             }
         }
+    }
+
+    /** What the map to travel by was told, and whether it is that screen that opened. */
+    private static void sayMap(Minecraft minecraft, String when) {
+        StringBuilder open = new StringBuilder();
+        for (int i = 0; i < com.keykeeper.dushi.TravelMap.ZONES.size(); i++) {
+            if ((HearthScreen.open & 1 << i) != 0) {
+                open.append(' ').append(com.keykeeper.dushi.TravelMap.ZONES.get(i).id());
+            }
+        }
+        long shown = HearthScreen.stops.stream().filter(stop -> stop.layer() >= 0).count();
+        say("travel: " + when + ": open are" + open + "; " + shown + " of " + HearthScreen.stops.size() + " hearths on the map"
+                + (minecraft.gui.screen() instanceof TravelMapScreen && shown == HearthScreen.stops.size() ? "" : " FAILED"));
     }
 
     /** Sets the hour, puts the player beside the hearth of that name and has them rest at it. */

@@ -10,7 +10,10 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
-/** Opened from the hearth's screen: the hearths the player has rested at, and a way to any of them. */
+/**
+ * The hearths the player has rested at in a list, and a way to any of them: what the hearth's screen opens in a world that is not the
+ * map's. On the map it is behind a button of {@link TravelMapScreen}, for the hearths that are not on it.
+ */
 public class TravelScreen extends Screen {
     private static final int PANEL_WIDTH = 248;
     private static final int ROW_HEIGHT = 22;
@@ -67,6 +70,10 @@ public class TravelScreen extends Screen {
                     .bounds(left + 36, top + PANEL_HEIGHT - 28, 20, 20).build());
             up.active = this.first > 0;
             down.active = this.first + ROWS < this.stops.size();
+        }
+        if (HearthScreen.open != 0) {
+            this.addRenderableWidget(Button.builder(Component.translatable("screen.unfading_dawn.travel.map"), button -> this.minecraft.gui.setScreen(new TravelMapScreen()))
+                    .bounds(left + 62, top + PANEL_HEIGHT - 28, 62, 20).build());
         }
         this.addRenderableWidget(Button.builder(Component.translatable("screen.unfading_dawn.travel.back"), button -> this.minecraft.gui.setScreen(new HearthScreen()))
                 .bounds(left + PANEL_WIDTH - 120, top + PANEL_HEIGHT - 28, 108, 20).build());

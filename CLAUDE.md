@@ -91,7 +91,7 @@ works the light out again, sets the rules of the world, saves and stops; the wor
 What is written in `.ci/client` and `.ci/mapshots` is what gets photographed; empty is everything. `.ci/client`: places (`borough` `quarry`
 `mire` `firwood` `wharf` `stubble` `depths`), `base` (the stockade's dead, gear, items, buildings) or the beginning of a picture's name (`k6_`);
 the roll, the death and the buildings are then left out. `.ci/mapshots`: `borough` `stockade` `quarry` `mire` `firwood` `wharf` `stubble`
-`depths` `lords`, or the beginning of a view's name; the levers, the lords' seals and the travelling are then left out. While one place is
+`depths` `lords`, or the beginning of a view's name; the levers, the lords' seals and the travelling are then left out (`travel` is the travelling alone). While one place is
 worked on, name it in both (a run is then about ten minutes); empty both for the one full run at the end of a stage.
 
 `.ci/skip_server` skips the server self-test (to save minutes while only the map is worked on); delete it and restore
@@ -116,10 +116,15 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
   `to_dusk` and `to_murk` have no name and only do that. No item: a map's builder sets it; with a mob mark in hand it can be seen
   and removed in creative. A hearth remembers the hour it was rested at, for those who come back to it by dying.
 - `block/HearthBlock` - rest, level up, and travel: a player can go from the hearth they sit by to any other they have
-  rested at (`HearthBlock.travel`, `client/TravelScreen`; the list is `PlayerSoul.rests`, saved with the player, and is
+  rested at (`HearthBlock.travel`, `client/TravelMapScreen`, `client/TravelScreen`; the list is `PlayerSoul.rests`, saved with the player, and is
   sent to the client when the hearth's screen opens). A map's hearth has a name, `site=` in its block state
   (`HearthBlock.Site`, text `hearth.unfading_dawn.<id>`): a new hearth of a map needs a new entry there and its text.
   Arriving is resting: the hour of the place comes back with it.
+- `TravelMap` + `client/TravelMapScreen` - the way from hearth to hearth over a picture of the country, mist over every place
+  whose gate still stands. The pictures and their table (`data/unfading_dawn/travel_map.txt`) are drawn from the plan's own blocks by
+  `tools/gen_travel_map.py`, at the end of `gen_world.py`. Nothing of it is saved: the world is known for the map by a named hearth
+  standing where the table says, a place is open if its gate's block is gone or the player has rested there. In any other world
+  the list (`TravelScreen`) opens. A new place or hearth of the map is a line in `ZONES` / `SITES` there (`check_assets.py` asks).
 - `block/LockedGateBlock` (`locked_gate`) - an iron grate across a way that a map keeps shut until a key is found
   somewhere else: whoever touches it with the key among their things opens the whole gate, for good (the key is kept).
   `lock=` in the state says which key (`LockedGateBlock.Lock`): a new gate is a new entry there and a new key item.
@@ -269,7 +274,7 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
     it puts together the land, `gen_village.py` (the Dead Borough), `gen_map.py` (the High Stockade),
     `gen_quarry.py` (the White Pit), `gen_swamp.py` (the Mire), `gen_skete.py` (the Black Firwood), `gen_shore.py`
     (the Morning Wharf), `gen_stubble.py` (the Stubble and its open country; `preview_stubble.py DIR` builds that place alone, in half a minute)
-    `gen_ways.py` (the barred ways between them) and `gen_depths.py` (the Sky Beneath: caves far under the ground, the great ones with a sky; `preview_depths.py DIR` builds it alone in seconds and walks it); without a preview directory it takes about three and a half minutes, with one about six;
+    `gen_travel_map.py` (the picture a player travels by, drawn from the finished world), `gen_ways.py` (the barred ways between them) and `gen_depths.py` (the Sky Beneath: caves far under the ground, the great ones with a sky; `preview_depths.py DIR` builds it alone in seconds and walks it); without a preview directory it takes about three and a half minutes, with one about six;
   - `balance.py` - the sums of the map's progression (`PYTHONPATH=tools python3 tools/balance.py`): it reads
     `map/census.json`, which `gen_world.py` writes (what comes into reach before each lord), so it takes a second -
     run it after `gen_world.py` when the map changed, and by itself when only numbers in the Java changed.
