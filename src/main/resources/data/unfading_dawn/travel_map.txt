@@ -84,7 +84,7 @@ name quarry 1 6 535 334
 name mire 0 11 532 12
 name mire 0 10 560 86
 name mire 0 9 530 120
-name firwood 0 13 240 90
+name firwood 0 13 212 90
 name firwood 0 12 389 172
 name wharf 0 17 800 352
 name wharf 0 16 780 262

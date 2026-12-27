@@ -74,7 +74,7 @@ NAMES = (
     ('stockade', GROUND, 'smithy', 200, 204), ('stockade', GROUND, 'keeper', 325, 232),
     ('quarry', GROUND, 'maw', 541, 484), ('quarry', UNDER, 'maw', 535, 334),
     ('mire', GROUND, 'grove', 532, 12), ('mire', GROUND, 'mill', 560, 86), ('mire', GROUND, 'ferry', 530, 120),
-    ('firwood', GROUND, 'skete', 240, 90), ('firwood', GROUND, 'old_fir', 389, 172),
+    ('firwood', GROUND, 'skete', 212, 90), ('firwood', GROUND, 'old_fir', 389, 172),
     ('wharf', GROUND, 'lighthouse', 800, 352), ('wharf', GROUND, 'karbas', 780, 262), ('wharf', GROUND, 'harbour', 655, 330),
     ('stubble', GROUND, 'kiln', 230, 436), ('stubble', GROUND, 'balk', 380, 284),
     ('under_sky', UNDER, 'works', 660, 350), ('under_sky', UNDER, 'brink', 588, 442),
