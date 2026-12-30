@@ -31,6 +31,8 @@ public final class Voices {
     /** How far off the speaker is still listened to, blocks. */
     private static final double HEARD = 20.0;
 
+    private static final boolean TOLD = System.getenv("DUSHI_CLIENTTEST") != null;
+
     private static final Deque<String> lines = new ArrayDeque<>();
     private static int speaker;
     private static Line playing;
@@ -89,7 +91,7 @@ public final class Voices {
             return;
         }
         if (playing != null) {
-            if (minecraft.player.distanceToSqr(playing.x, playing.y, playing.z) > HEARD * HEARD) {
+            if (minecraft.player.distanceToSqr(playing.getX(), playing.getY(), playing.getZ()) > HEARD * HEARD) {
                 hush();
             } else if (++playing.age > 10 && !minecraft.getSoundManager().isActive(playing)) {
                 playing = null;
@@ -105,7 +107,11 @@ public final class Voices {
             hush();
             return;
         }
-        playing = new Line(lines.poll(), who);
+        String line = lines.poll();
+        if (TOLD) {
+            System.out.println("DUSHI VOICE " + line + " at " + System.currentTimeMillis() % 1000000 + " ms");
+        }
+        playing = new Line(line, who);
         minecraft.getSoundManager().play(playing);
     }
 
@@ -123,11 +129,15 @@ public final class Voices {
         for (Folk.Topic topic : Folk.KEEPER_TOPICS) {
             known += count(Folk.KEEPER + "." + topic.id(), topic.lines(), missing);
         }
+        Entity nearest = null;
         for (Entity entity : minecraft.level.entitiesForRendering()) {
-            if (entity instanceof com.keykeeper.dushi.entity.FolkEntity) {
-                speak(new Net.Speak(entity.getId(), Folk.BELLMAN.id + ".first", 0, 3));
-                break;
+            if (entity instanceof com.keykeeper.dushi.entity.FolkEntity
+                    && (nearest == null || entity.distanceToSqr(minecraft.player) < nearest.distanceToSqr(minecraft.player))) {
+                nearest = entity;
             }
+        }
+        if (nearest != null) {
+            speak(new Net.Speak(nearest.getId(), Folk.BELLMAN.id + ".first", 0, 3));
         }
         return known + " lines known" + (missing.isEmpty() ? "" : ", MISSING" + missing);
     }

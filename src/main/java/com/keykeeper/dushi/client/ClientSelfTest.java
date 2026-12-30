@@ -425,6 +425,8 @@ public final class ClientSelfTest {
         client(() -> say("voices: " + Voices.check()));
         pause(40);
         client(() -> say("voices: " + Voices.now()));
+        pause(260);
+        client(() -> say("voices, some seconds later: " + Voices.now()));
         shot("n2_folk_voice");
         // their wares: as a newcomer sees them, and with every lord fallen
         for (String who : List.of("candlewife", "debtor", "carver", "ferryman", "cellarer")) {

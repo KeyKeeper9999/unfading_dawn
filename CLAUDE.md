@@ -32,7 +32,9 @@ A new place gets a new file in `docs/places/`.
 
 ## Building and checking
 
-Nothing can be built on a machine without access to the NeoForge and Mojang servers, so the build runs in GitHub Actions
+The owner allowed the cloud containers the NeoForge and Mojang servers (2026-12-30), so a build and both tests run there too, when GitHub gives no machine:
+`apt-get install openjdk-25-jdk-headless`, `./gradlew build --no-daemon`, then the commands of the workflow (`eula.txt` as there; for the client `earlyWindowControl = false`
+in `run/config/fml.toml` and `+extension GLX +render` for xvfb; under two minutes for a few pictures). What is handed over is still checked by the build in GitHub Actions
 (`.github/workflows/build.yml`) on every push to `main`. The repository is public (`KeyKeeper9999/unfading_dawn`), which is what makes the hosted minutes free:
 it must stay public, or go back to a runner of the owner's own. Branches `claude/**` and `sounds**` are built too, each into its own `ci-out-<branch, / as ->` and `ci-shots-<...>`, and cancel only their own runs. A push cancels the run before it, so changes are gathered and pushed together, and nothing is
 pushed while a run is awaited. The workflow publishes its results to the `ci-out` branch:
