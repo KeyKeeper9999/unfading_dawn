@@ -4,10 +4,10 @@ python voice_lines.py MODEL_DIR OUT_DIR [--takes 3] [--only npc or npc:topic.n .
 Every line of talk.txt is acted on its own: the reference in refs/ gives the voice, the direction in brackets the acting.
 Writes OUT_DIR/<npc>__<topic.n>_<take>.flac and skips the takes that are already there.
 """
-import argparse, os, time, zlib, pathlib, torch, soundfile as sf
+import argparse, os, time, zlib, torch, soundfile as sf
 from voxcpm import VoxCPM
+from voice_text import HERE, lines
 
-HERE = pathlib.Path(__file__).parent
 BASE = {
     'keykeeper': 'very low deep voice, quiet',
     'candlewife': 'calm woman, soft low even voice, plain everyday speech, no sighing, no moaning',
@@ -18,15 +18,6 @@ BASE = {
     'cellarer': 'fussy sleepless monk, dry quiet low voice',
     'bellman': 'deaf old man, low hoarse voice, speaks loudly',
 }
-
-def lines():
-    who = None
-    for l in open(HERE / 'talk.txt', encoding='utf-8'):
-        l = l.rstrip('\n')
-        if l.startswith('@'): who = l[1:].split('|')[0].strip()
-        elif l and l[0] != '#':
-            k, text, how = l.split('|')
-            yield who, k, text, how
 
 if __name__ == '__main__':
     a = argparse.ArgumentParser()
