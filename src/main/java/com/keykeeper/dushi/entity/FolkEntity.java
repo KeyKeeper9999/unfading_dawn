@@ -9,9 +9,7 @@ import com.keykeeper.dushi.Net;
 import com.keykeeper.dushi.PlayerSoul;
 import com.keykeeper.dushi.block.MobMarkBlockEntity;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -34,8 +32,8 @@ import net.minecraft.world.level.Level;
  * fallen ({@link Clock#slain}), and his mark raises nobody after that.
  */
 public class FolkEntity extends PathfinderMob {
-    /** Ticks between the hangman's last word and his going. */
-    private static final int LEAVING = 80;
+    /** Ticks between the hangman's beginning his last words and his going: he says them to the end (27 seconds). */
+    private static final int LEAVING = 600;
 
     private final Folk who;
     private int leaving;
@@ -81,12 +79,12 @@ public class FolkEntity extends PathfinderMob {
         PlayerSoul soul = PlayerSoul.of(player);
         Folk.Topic topic = this.who.next(clock, soul.heard);
         if (topic != null) {
-            for (int n = 0; n < topic.lines(); n++) {
-                this.say(player, this.who.line(topic, n));
-            }
+            Net.Speak.say(this, player, this.who.key(topic), 0, topic.lines());
             soul.heard.add(this.who.key(topic));
             if (this.who.leaves(topic)) {
                 this.leaving = LEAVING;
+                // (remembered at once: whoever leaves the game while he speaks does not find him there again)
+                clock.slain.add(this.who.id);
                 // The hanging is over, and what is left of the rope is no use to him.
                 // (he goes for good: whoever else plays gets one too)
                 java.util.Set<ServerPlayer> heirs = new java.util.LinkedHashSet<>(com.keykeeper.dushi.Coop.party(level.getServer()));
@@ -99,15 +97,9 @@ public class FolkEntity extends PathfinderMob {
                 }
             }
         } else {
-            this.say(player, this.who.idleLine(this.random.nextInt(this.who.idle)));
+            Net.Speak.say(this, player, this.who.id + ".idle", this.random.nextInt(this.who.idle), 1);
         }
-        this.playSound(this.getAmbientSound(), 0.8F, 1.0F);
         return topic;
-    }
-
-    private void say(ServerPlayer player, String key) {
-        player.sendSystemMessage(Component.translatable("dialogue.unfading_dawn.line",
-                this.getDisplayName().copy().withStyle(ChatFormatting.GOLD), Component.translatable(key)));
     }
 
     @Override
@@ -119,7 +111,7 @@ public class FolkEntity extends PathfinderMob {
         // One who has gone does not come back with the rest of the borough.
         if (!this.checked) {
             this.checked = true;
-            if (Clock.slain(level, this.who.id)) {
+            if (this.leaving == 0 && Clock.slain(level, this.who.id)) {
                 this.discard();
                 return;
             }

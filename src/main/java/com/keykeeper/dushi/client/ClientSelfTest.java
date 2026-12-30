@@ -422,6 +422,10 @@ public final class ClientSelfTest {
         shot("n1_folk", 30);
         command(look(-5.5, 2.5, -40, 12));
         shot("n2_folk_side");
+        client(() -> say("voices: " + Voices.check()));
+        pause(40);
+        client(() -> say("voices: " + Voices.now()));
+        shot("n2_folk_voice");
         // their wares: as a newcomer sees them, and with every lord fallen
         for (String who : List.of("candlewife", "debtor", "carver", "ferryman", "cellarer")) {
             client(() -> Minecraft.getInstance().gui.setScreen(shop(who, false)));

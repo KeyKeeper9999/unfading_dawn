@@ -121,7 +121,11 @@ sounds = json.load(open(f'{A}/sounds.json'))
 registered = set(re.findall(r'"((?:entity|ui|block|item|player|music|ambient)\.[\w.]+)"', main[main.index('SOUND_NAMES'):main.index('static {', main.index('SOUND_NAMES'))]))
 used = set(re.findall(r'sound\("([\w.]+)"\)', ''.join(open(f).read() for f in glob.glob(f'{J}/**/*.java', recursive=True))))
 used |= set(re.findall(r'new Net\.Banner\("[\w.]*", [\w.]+, "([\w.]+)"\)', ''.join(open(f).read() for f in glob.glob(f'{J}/**/*.java', recursive=True))))
-for name in registered ^ set(sounds):
+# the folk's voices are played by the client alone and are not registered: every line said has one, and no other
+voiced = {name for name in sounds if name.startswith('voice.')}
+for name in voiced ^ {'voice.' + k.split('.', 2)[2] for k in lang['ru_ru'] if k.startswith('dialogue.') and k.count('.') == 4}:
+    problems.append(f'voice {name} ' + ('has no line' if name in voiced else 'is missing'))
+for name in registered ^ (set(sounds) - voiced):
     problems.append(f'sound {name} is {"not in sounds.json" if name in registered else "in sounds.json but not registered"}')
 for name in used - registered:
     problems.append(f'sound {name} is played but not registered')

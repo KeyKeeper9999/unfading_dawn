@@ -154,11 +154,16 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
 - `Folk` + `entity/FolkEntity` - the folk of the map (seven people who talk; `client/FolkModel`, `FolkRenderer`, one mesh and
   seven textures by `tools/gen_folk.py`). A click says the next topic the world allows (a lord fallen, the clock started, the
   tower raised, the seat taken: read off `ClockState`) that this player has not heard (`PlayerSoul.heard`), then idle talk.
-  A topic is an entry in the enum with its count of lines; its texts are `dialogue.unfading_dawn.<who>.<topic>.<n>` in
-  `gen_lang.py` (FOLK), and `check_assets.py` checks that the counts and the texts agree. The keykeeper tells of the world the same way (`Folk.KEEPER_TOPICS`), before his advice and wares. Their marks are left alone at a
+  A topic is an entry in the enum with its count of lines; its texts are `dialogue.unfading_dawn.<who>.<topic>.<n>`, written in
+  `tools/voices/talk.txt` (Russian, with how each is acted) and `talk_en.txt`, and `check_assets.py` checks that the counts and the texts agree. The keykeeper tells of the world the same way (`Folk.KEEPER_TOPICS`), before his advice and wares. Their marks are left alone at a
   rest unless they were killed (`MobMarkBlock.Kind.folk`, like the keykeeper's). The hangman goes for good once the
   Weeping Mother has fallen, and gives the talker a charm, the `hanging_rope`. When a trader among them has nothing new to say, a click
   is idle talk and his wares (`Shop`).
+- The folk and the keykeeper speak aloud, in Russian: `Net.Speak.say` puts the lines into the chat of the player who clicked and has their client
+  play them one after another (`client/Voices`; the game's "voice" slider; only that player hears them). The sounds `voice.<who>.<topic>.<n>` are in `sounds.json` but not registered.
+  They are made outside the build, by `tools/voices/`: `voice_lines.py` (the model VoxCPM2 acts each line, several takes; a video card or patience) ->
+  `pick.py` (measures, cleans and picks; `picks.txt` overrules it) -> `finish.py PICKED src/main/resources/assets/unfading_dawn/sounds/voice ogg`, then `SOUNDS_NEW=1` `gen_sounds.py`.
+  A line whose text changes needs a new take; `check_assets.py` asks only that every line has some file. Plain living speech, no riddles: the owner judged the old lines dead.
 - `Shop` - the lists of the keykeeper and five of the folk: a thing, its price, and the lord who has to fall before it is laid out
   (`Ware.after`). `Net.OpenShop` carries whose list it is and what of it is out; `Net.Buy` names the trader's entity and the place in the whole
   list, and the server checks both. Every trader also buys (`Shop.gives`, `Net.Sell`, the second tab of `ShopScreen`). A new material or a thing in neither list needs its price in `Shop.worth`. A new ware is a line there; a new trader also needs a title, `screen.unfading_dawn.shop.<id>`.

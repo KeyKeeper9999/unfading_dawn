@@ -1,0 +1,168 @@
+@keykeeper
+first.0|Stop, stop. Who goes there?.. A living one, is it? Well, at last! I had started talking to myself.
+first.1|Wait, I have something for you. One moment, one moment... Not that. Not that either. Bah, nothing but keys! Ah, here it is. Take it. And don't drop it.
+first.2|This is a flask. When things get bad, take a gulp, it helps. When it runs dry, sit by a hearth and it fills itself. How? How should I know.
+first.3|And don't go looking for trouble. Die, and you leave all your souls where you fell. Go back and pick them up. If you get that far, of course.
+idle.0|The Gravedigger is still at it. He has put the whole borough in the ground, and he digs on. Go and see him, would you?
+idle.1|If you hear a little bell, hit the watchman first. Right away! Or the whole street comes running, I know them.
+idle.2|Don't be afraid of the hounds. They are quick, but there is nothing to them. Shield up, wait for the leap, and hit.
+idle.3|A guard sits behind his shield like a snail. Don't hammer at him. Walk round the back, that's all.
+idle.4|Can you roll? Then roll. I would too, but my back won't let me.
+idle.5|Past the churchyard is the road to the Stockade. They say the sun there just won't set. And ours just won't rise. They might have shared.
+idle.6|If you see something glowing in the ash, take it. It's a shard of a flask. Gives you one gulp more.
+idle.7|Spend those souls, why carry them about? Sit by a hearth and spend them. You'll be sorry when you fall.
+idle.8|The Quarrymen's Gate? End of Low Street. Locked, yes. The key went to the Stockade with the last cart. No, I don't have it. I would say.
+idle.9|There are some in the quarry with no eyes at all. Like me. Only I don't bite. Go past them nice and quiet.
+clock.0|The Coming is done for? Down? So that's why the ground sighed. Well... Then it's time I gave it up, too.
+clock.1|Here. This one is not for a gate. It's for the clock, right below us, under the borough. The seventh. You have the other six already.
+clock.2|Go on, put the key in, don't be afraid. It will run, it used to. But what happens after... I don't know. Honestly: I don't know.
+gravedigger.0|Hear that? No digging. I used to fall asleep to that spade of his, can you imagine? And now it's quiet... and I can't sleep. I might as well dig myself.
+gravedigger.1|He puts them in the ground, and back they come. He puts them in the ground, and back they come. And no end to it! I don't even know who to pity more.
+overseer.0|You killed the Overseer? Oh dear. He used to take the keys from me, every day, by count. There was only one day left, and he still came and counted.
+overseer.1|That key of his was a huge thing, did you see? You think he ever let anyone out? Not once.
+chaplain.0|The Chaplain kept coming to me. Give me the key, he says, it will be safer with me. And I tell him: I lost it, father. Forgot where I put it.
+chaplain.1|I didn't lose anything. Only don't ask yet, all right? It's too soon.
+stone_eater.0|Over there in the quarry they carve the Founder's face. And it's smooth as an egg. Quite right, too.
+stone_eater.1|I did see him, you know. Once, from below. Sun in my eyes, couldn't make out the face. And I kept looking like that, for as long as I could see.
+mother.0|They led the Weeping one past me. I could still see then. She says: open up, grandfather. And I tell her: it's not my key.
+mother.1|And it really wasn't mine. I didn't lie.
+mother.2|But still... Whoever asks me now, it's the only thing on my tongue: not mine, not mine.
+elder.0|The Unsleeping asked me to join them. It will be easy for you not to sleep, they say, you don't even need to shut your eyes. Jokers.
+elder.1|I didn't go. I like my sleep.
+capsized.0|What's that you smell of?.. Salt! Were you by the sea? It's still there? Well, I never.
+capsized.1|They say it's light there. Properly light. No, don't tell me. I'll want to have a look, and what with.
+miller.0|The mill has stopped? It stopped long ago. That was him walking about inside. Creaking.
+miller.1|And no bread came to the borough from that very day. And nobody asked, you know. It only just came to me. Nobody asked.
+started.0|Quiet! Hear that? Ticking. Right below us. Oh, I'd lost the habit of it.
+started.1|It ticked before, too, but who listened. And when it stopped, everybody looked up. So did I.
+raised.0|Something has grown up close by, hasn't it? Something big. The wind goes differently, I can hear it.
+raised.1|You'll go up there. Oh, you will, you will, I know your kind. Well, off you go. Only eat something first.
+seat.0|Warm. Right on my face. Like back then.
+seat.1|Oh well. Light is light. I've done my share of looking at it. Sit down, tell me what it's like up there.
+@candlewife
+first.0|Careful, don't step on them, they're lying here! There, now they aren't. They got up. I have to sing from the start again.
+first.1|Did you see the dawn over the Stockade? Pretty, isn't it? The Founder holds it up so that the night won't come to us. And it came. We must not have earned it.
+first.2|Light a candle, if you like. Take a small one, the small ones burn longer. I don't know why.
+gravedigger.0|I sang the Gravedigger to his rest. And he lies there! Can you imagine? The first one who lay down and stays down.
+gravedigger.1|He didn't bury them, you know, he woke them all. And now who will wake them?.. Oh, sorry. I don't know myself if I should cry or what.
+chaplain.0|The Chaplain gave me candles, from the cathedral. Stand and wait, he says, the dawn will come. So I stood.
+chaplain.1|That was you?.. Oh well. I'll stand by myself now.
+mother.0|They took her down, out on the Mire, didn't they? That woman. They said it was right to hang her. Everybody said so. I said so.
+mother.1|I lit a candle for her. Only I didn't know what for. Not for her rest, she had no rest. But now I may?
+elder.0|The Elder died? They used to come to me for candles, those ones who don't sleep. Took a lot of them. I even asked: what do you need so many for?
+elder.1|And they say: for one night. For one! That was when I should have been scared.
+coming.0|You killed who? Under the ground? No, no, don't tell me. I sleep here.
+coming.1|We have our own lying under the ground. They are enough for me.
+started.0|Do you hear? Knocking. At first I thought it was one of them, in a coffin... No. It's a steady knock. It's the clock, isn't it?
+raised.0|A tower grew right in the market square! People walk there. They used to. No, I won't set foot in it, there's a bell.
+raised.1|When it strikes, it will strike for all of them at once. And there's one of me. I can't sing that many to rest.
+seat.0|The dawn is standing still again. So he's sitting up there again. Or is it not him?
+seat.1|Do you know who's up there?
+idle.0|I sang three to their rest today. Two are walking already. The third one's all right so far, holding on.
+idle.1|Do you have anyone lying here? Tell me the name, I remember them all. Every one. It's only my own I forgot.
+idle.2|We have night here because all the dawn was taken up there. There wasn't enough for everyone. Well, it happens.
+idle.3|Our keykeeper is blind, and he sees everything. I asked him. He says nothing, the sly old thing.
+idle.4|If your candle goes out, don't light it from a hearth. They don't like living fire. It scares them.
+@debtor
+first.0|It's open, it's open. I know. I'm not going anywhere. They gave me a hundred days.
+first.1|A hundred days is a hundred sunsets, right? And there's just the one sunset here! And it doesn't end. So work out how much I've served. None of it.
+first.2|I owe a man. He's dead, true. But you've seen how people die around here. He'll come yet.
+overseer.0|The Overseer, eh? He kept telling me: sit there till dawn. And I tell him: what dawn, have a look out of the window!
+overseer.1|Well, I didn't say it out loud, of course.
+chaplain.0|The Chaplain used to visit us. Taught us to say "dawn". Say it, and you get bread. And I, like a fool, argued.
+chaplain.1|You don't have any bread, by the way?
+mother.0|That woman, from the Mire, they brought her here first. She sat right there, behind the wall. And shouted to the whole yard: the day must end! It gave me the shivers.
+mother.1|And I kept quiet. I could at least have knocked on her wall. And I kept quiet.
+wharf.0|They say it's morning by the sea. A real one. Lying, I bet. After a morning comes a day, and where is it?
+coming.0|Why did he stop the day, do you think? So that tomorrow wouldn't come. You were there, you saw it, that tomorrow. Is it scary?
+coming.1|I think it's simpler than that. He didn't want to pay his debts! They'd come tomorrow and ask. I understand him.
+started.0|The clock is running? Wait, that means... That means my term is running!
+started.1|Just a hundred days. I'll do that standing on one leg!
+seat.0|Sunset again. Stopped. And I had already scratched my first line on the wall.
+seat.1|So somebody sat down up there. Well, I'll sit here, too. Where would I go.
+idle.0|Don't touch the door! You didn't open it, it's not for you to shut. Not for me either. Let it stand like that.
+idle.1|The key to the Quarrymen's Gate? It came with the stone, on the last cart. I saw it. They took it up, to the city. All the good things go up there.
+idle.2|It's a sunset. A sunset! Do you hear? Sunset!.. There's nobody there, is there?
+idle.3|They used to feed us here. Then they forgot. You still get hungry, though. I sit and think about porridge.
+idle.4|You owe somebody, too. I'm telling you, I can always spot one. Try to remember who.
+@carver
+first.0|Move. You're in my light. Not that way, to the left!
+first.1|I'm carving a face, for the Founder. They told me to hand it in by dawn. And there it is, the dawn, standing there already. Well, I'm carving.
+first.2|I remember the nose. It was a good nose, with a bump. But after that... Did he have a moustache? You don't remember, did he have a moustache?
+taskmaster.0|You killed the Taskmaster? He used to hit a wedge right by our ears so we wouldn't doze off. As hard as he could. Well, now I'll get some sleep.
+taskmaster.1|He didn't remember the face himself! Runs about, yelling: it's like him, it's like him! Like who?
+stone_eater.0|Ah, the Stone-Eater. He ate our best stone, the white one, meant for the head. I hated him.
+stone_eater.1|And now I think: maybe he was just hungry. An animal, after all.
+coming.0|Under the quarry, you say? Well, it was us who opened it. We were driving a tunnel, after clean stone, gave it a knock, and it was hollow.
+coming.1|There's a sky in there. Down below. I looked in and my legs gave way. The Taskmaster says: put up a grate, and not a word to anyone.
+coming.2|And now I've told you. You won't go blabbing, will you?
+started.0|Hear that knocking? So even. That's how you should work. And I've been off the beat all my life.
+raised.0|Did you see the tower? I went and felt it. Not a single chip! That doesn't happen.
+raised.1|Who cut it, eh? I'd go and be his apprentice.
+seat.0|What, dawn again? Well, good. So I'm not late. Hand me that chisel over there.
+idle.0|Did you see the head in the wall, the huge one? Our work. A hundred men, a hundred days. Well, days... A long time, anyway.
+idle.1|If you take any powder, keep it away from fire. We had one who didn't.
+idle.2|I carved my own face once. Instead of his. Nobody even noticed... Right, I never said that.
+idle.3|White stone is soft while it's fresh. Here it's always fresh. So you cut and cut. I just can't finish.
+idle.4|There are blind ones in the tunnels. They follow sound. You might take those boots off.
+@ferryman
+first.0|Oh, a passenger! Where to? Ah, it won't work, the water's standing still. Well, sit down, since you're here, let's sit a while.
+first.1|I used to take people to the far bank. And now it makes no odds, that bank or this one. All the same.
+first.2|It's noon here. Noon all the time. There's the sun, over the gallows. I've even lost my hat, my head is baking.
+wallower.0|You killed the Wallower? And who's going to hold the water now? Or was it the water that held him. Go figure.
+wallower.1|Maybe it'll drop by a finger at least. I cut a notch. So I'm watching.
+mother.0|They took her down? Thank God. I was here when they hanged her, you know. The hangman kept fumbling with the rope: it won't draw tight, he says, and that's that.
+mother.1|And then noon stood still. And she's hanging. And I'm sitting. And nobody goes home.
+mother.2|She only ever said one thing: the day must end. And I think so, too! Only I think it quietly. I have a boat.
+elder.0|And those ones, from the firwood, they came to watch, too. Three of them. One kept turning a key in his hand, from that gate of theirs. He'd locked it so nobody would follow.
+elder.1|And he lost it in the grove! But he's scared to go back: at noon, he says, I get sleepy. So he left without the key.
+helmsman.0|The Helmsman of the Daybreak? Oh, I knew him. He used to call me: come to sea. No, I say, I'm a river man. And he roars with laughter: the water's standing still everywhere!
+helmsman.1|And he turned out to be right. Poor fellow.
+coming.0|What did you get up to down there under the ground? My water shook! Went in rings! I nearly fell out of the boat.
+started.0|The clock is running? So that means, there'll be an evening? Oh. I have a boat to tar!
+seat.0|Noon again. And I'd already got the oars out, old fool. All right, I'll carry them back.
+idle.0|The boat? On a rope, yes. If I untie it, it'll float away. Where to? That's what I wonder, where to.
+idle.1|Keep to the log roads and don't stop. Stand still, and that's it, down you go.
+idle.2|See the little lights on the bog? Don't wave at them. I did. I don't any more.
+idle.3|I charge one soul for the crossing. But since I'm not taking you, I'm not charging. See, I'm honest.
+idle.4|They say it's dawn in the Stockade. What dawn, I've been there! It's a sunset, all red. Don't I know a sunset when I see one?
+@hangman
+first.0|Stop. Keep away from the rope.
+first.1|They told me: get it done before sunset. But what sunset, it's dawn. We're told to call it that, dawn. So I didn't get it done.
+first.2|She's over there, on her island. Alive. Roots have grown out of her. And I wait. I'm not allowed to leave.
+mother.0|Is it over?.. Really over?
+mother.1|She said to me back then: you will see the sunset. I thought she'd cursed me. And it turns out she was sorry for me. There it is. Red.
+mother.2|Well, I'll be going. Here, take it. It's a piece of that rope. I don't need it any more.
+idle.0|She says: the day must end. And I tell her: what about me, I'm nobody, I just do my job. Just my job, yes.
+idle.1|I changed the rope three times. Took a new one, a strong one. It doesn't hold. It doesn't want to.
+idle.2|There's a woman in the borough who burns candles. They say she lit one for her, too. Tell her... Ah, don't tell her anything.
+idle.3|It's dawn. Dawn, I said. That's what they told me.
+@cellarer
+first.0|Shh! Two thousand nine hundred... There. I've lost count.
+first.1|I count the days. By candles: a dozen burned down, a night has passed. It's gone over three thousand! And outside the window it's as dark as ever.
+first.2|It doesn't add up. You're not sleepy, are you? No? Good. Because it's not allowed here.
+shatun.0|They killed the Shatun? Right, I'll write that down. Beast, one. We kept it on a chain and didn't let it sleep. It howled. I wrote that down, too.
+mother.0|Some of ours went to the hanging, too, three of them. The Elder sent them to see if the day would end. They came back and said: no.
+mother.1|And they lost the key to the gate! I ask them: where? They won't say. So I wrote: lost.
+elder.0|The Elder fell asleep? By himself?.. One moment. One moment, I'll write it down. My hand won't write, somehow.
+elder.1|We promised not to sleep till morning. Till morning! But there is no morning. So what is this, never again?
+wharf.0|The Sea Gate key was here in my candle store. They brought it from the port: you don't sleep anyway, they say, so you guard it.
+wharf.1|Well, what's it like there? Light?.. No, wait, don't tell me. I'd have to write it in the book.
+coming.0|Wait. You killed what was coming. But what if it was the morning that was coming? You didn't look? You should have looked!
+started.0|The clock is running, I checked against it. We're three thousand days apart! Either it's wrong or I am. Not me!
+seat.0|It's not getting light. All right. A dozen candles. Another dozen. Where was I?
+idle.0|The wax? Better not ask where the wax is from. They're not getting up again anyway. Almost all of them.
+idle.1|Don't touch those grey moths with your hands. You breathe it in and fall asleep. And if you fall asleep, I'll write it down.
+idle.2|Whoever nods off gets the mallet. I've never been hit. I lay my cheek on the book as if I were reading.
+idle.3|Have you been here long? Three days or so? I'll put that down: three days or so. At least something exact.
+@bellman
+first.0|Eh? What? Speak up! I'm deaf! Forty years under a bell, you try it!
+first.1|It hasn't struck since that day, the bell! Wait, they say, we'll tell you when. I'm waiting! Did they send you? Do I strike?
+first.2|And what's up there in the sky? I can't see from here!
+seat.0|Somebody sat down up there? Yes, the floor shook. So we're not striking today. Oh well.
+seat.1|So what is it up there in the sky?
+idle.0|What's in the sky, I said? Eh? Why don't you answer?
+idle.1|The rope's over there, up top! Pull it yourself if you want! They didn't tell me to! Maybe they did, I can't hear!
+idle.2|He used to sit there, in the chair. I went up to him once, said hello. Maybe he answered.
+idle.3|When you're about to strike it, give me a push! I'll hear it with my feet! I hear very well with my feet!
+idle.4|I used to ring for evensong. The people come, all dressed up... And now what? I just stand here. Stroking the rope.

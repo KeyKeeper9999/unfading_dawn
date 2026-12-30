@@ -366,6 +366,32 @@ public final class Net {
         }
     }
 
+    /**
+     * Server to client: one of the folk speaks to this player - {@code count} lines of a topic, one after another, from line {@code first}.
+     * {@code topic} is "who.topic"; the voice of a line is the sound {@code voice.who.topic.n} (tools/voices), its text goes to the chat apart.
+     */
+    public record Speak(int entity, String topic, int first, int count) implements CustomPacketPayload {
+        public static final Type<Speak> TYPE = new Type<>(Dushi.id("speak"));
+        public static final StreamCodec<ByteBuf, Speak> CODEC = StreamCodec.composite(ByteBufCodecs.VAR_INT, Speak::entity,
+                ByteBufCodecs.STRING_UTF8, Speak::topic, ByteBufCodecs.VAR_INT, Speak::first, ByteBufCodecs.VAR_INT, Speak::count, Speak::new);
+
+        @Override
+        public Type<Speak> type() {
+            return TYPE;
+        }
+
+        /** Says it: the lines into the chat of this player, the voice after them; whoever speaks does not mutter meanwhile. */
+        public static void say(net.minecraft.world.entity.Mob who, net.minecraft.server.level.ServerPlayer player, String topic, int first, int count) {
+            for (int n = first; n < first + count; n++) {
+                player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("dialogue.unfading_dawn.line",
+                        who.getDisplayName().copy().withStyle(net.minecraft.ChatFormatting.GOLD),
+                        net.minecraft.network.chat.Component.translatable("dialogue.unfading_dawn." + topic + "." + n)));
+            }
+            who.ambientSoundTime = -200 * count - who.getAmbientSoundInterval();
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, new Speak(who.getId(), topic, first, count));
+        }
+    }
+
     /** Server to client: the player fell and now watches a partner from behind ({@code on}), or no longer does. */
     public record Watch(boolean on) implements CustomPacketPayload {
         public static final Type<Watch> TYPE = new Type<>(Dushi.id("watch"));

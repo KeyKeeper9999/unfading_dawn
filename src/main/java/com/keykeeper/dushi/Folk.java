@@ -11,7 +11,7 @@ import java.util.function.Predicate;
  * which lords have fallen, whether the clock runs, whether the tower stands, how the day ended.
  *
  * <p>The texts are {@code dialogue.unfading_dawn.<id>.<topic>.<n>} and {@code dialogue.unfading_dawn.<id>.idle.<n>}, written by
- * tools/gen_lang.py; tools/check_assets.py checks that every line counted here has its text. The story behind them is in
+ * tools/gen_lang.py from tools/voices/talk.txt, and every line has its voice ({@link Net.Speak}); tools/check_assets.py checks that every line counted here has its text. The story behind them is in
  * docs/story.md: who says "dawn", who says "sunset", and who neither.
  */
 public enum Folk {
@@ -148,17 +148,9 @@ public enum Folk {
         return this.id + "." + topic.id;
     }
 
-    public String line(Topic topic, int n) {
-        return "dialogue." + Dushi.MODID + "." + this.id + "." + topic.id + "." + n;
-    }
-
     /** Whether he sells anything ({@link Shop}): not the hangman, who gives one thing and goes, and not the bellman. */
     public boolean trades() {
         return !Shop.wares(this.id).isEmpty();
-    }
-
-    public String idleLine(int n) {
-        return "dialogue." + Dushi.MODID + "." + this.id + ".idle." + n;
     }
 
     /** The hangman goes once he has said the hanging is over: nothing keeps him on the island after that. */

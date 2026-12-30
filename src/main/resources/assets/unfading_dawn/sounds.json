@@ -2499,5 +2499,1285 @@
         "stream": true
       }
     ]
+  },
+  "voice.keykeeper.first.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/first.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.first.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/first.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.first.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/first.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.first.3": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/first.3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.idle.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/idle.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.idle.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/idle.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.idle.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/idle.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.idle.3": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/idle.3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.idle.4": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/idle.4",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.idle.5": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/idle.5",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.idle.6": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/idle.6",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.idle.7": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/idle.7",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.idle.8": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/idle.8",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.idle.9": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/idle.9",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.clock.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/clock.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.clock.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/clock.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.clock.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/clock.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.gravedigger.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/gravedigger.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.gravedigger.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/gravedigger.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.overseer.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/overseer.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.overseer.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/overseer.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.chaplain.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/chaplain.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.chaplain.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/chaplain.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.stone_eater.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/stone_eater.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.stone_eater.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/stone_eater.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.mother.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/mother.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.mother.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/mother.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.mother.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/mother.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.elder.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/elder.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.elder.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/elder.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.capsized.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/capsized.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.capsized.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/capsized.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.miller.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/miller.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.miller.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/miller.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.started.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/started.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.started.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/started.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.raised.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/raised.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.raised.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/raised.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.seat.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/seat.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.keykeeper.seat.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/keykeeper/seat.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.first.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/first.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.first.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/first.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.first.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/first.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.gravedigger.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/gravedigger.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.gravedigger.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/gravedigger.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.chaplain.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/chaplain.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.chaplain.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/chaplain.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.mother.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/mother.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.mother.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/mother.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.elder.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/elder.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.elder.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/elder.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.coming.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/coming.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.coming.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/coming.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.started.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/started.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.raised.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/raised.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.raised.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/raised.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.seat.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/seat.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.seat.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/seat.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.idle.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/idle.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.idle.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/idle.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.idle.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/idle.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.idle.3": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/idle.3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.candlewife.idle.4": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/candlewife/idle.4",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.first.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/first.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.first.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/first.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.first.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/first.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.overseer.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/overseer.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.overseer.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/overseer.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.chaplain.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/chaplain.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.chaplain.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/chaplain.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.mother.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/mother.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.mother.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/mother.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.wharf.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/wharf.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.coming.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/coming.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.coming.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/coming.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.started.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/started.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.started.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/started.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.seat.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/seat.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.seat.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/seat.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.idle.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/idle.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.idle.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/idle.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.idle.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/idle.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.idle.3": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/idle.3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.debtor.idle.4": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/debtor/idle.4",
+        "stream": true
+      }
+    ]
+  },
+  "voice.carver.first.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/carver/first.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.carver.first.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/carver/first.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.carver.first.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/carver/first.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.carver.taskmaster.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/carver/taskmaster.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.carver.taskmaster.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/carver/taskmaster.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.carver.stone_eater.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/carver/stone_eater.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.carver.stone_eater.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/carver/stone_eater.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.carver.coming.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/carver/coming.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.carver.coming.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/carver/coming.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.carver.coming.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/carver/coming.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.carver.started.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/carver/started.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.carver.raised.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/carver/raised.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.carver.raised.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/carver/raised.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.carver.seat.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/carver/seat.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.carver.idle.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/carver/idle.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.carver.idle.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/carver/idle.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.carver.idle.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/carver/idle.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.carver.idle.3": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/carver/idle.3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.carver.idle.4": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/carver/idle.4",
+        "stream": true
+      }
+    ]
+  },
+  "voice.ferryman.first.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/ferryman/first.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.ferryman.first.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/ferryman/first.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.ferryman.first.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/ferryman/first.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.ferryman.wallower.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/ferryman/wallower.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.ferryman.wallower.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/ferryman/wallower.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.ferryman.mother.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/ferryman/mother.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.ferryman.mother.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/ferryman/mother.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.ferryman.mother.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/ferryman/mother.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.ferryman.elder.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/ferryman/elder.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.ferryman.elder.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/ferryman/elder.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.ferryman.helmsman.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/ferryman/helmsman.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.ferryman.helmsman.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/ferryman/helmsman.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.ferryman.coming.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/ferryman/coming.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.ferryman.started.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/ferryman/started.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.ferryman.seat.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/ferryman/seat.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.ferryman.idle.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/ferryman/idle.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.ferryman.idle.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/ferryman/idle.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.ferryman.idle.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/ferryman/idle.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.ferryman.idle.3": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/ferryman/idle.3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.ferryman.idle.4": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/ferryman/idle.4",
+        "stream": true
+      }
+    ]
+  },
+  "voice.hangman.first.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/hangman/first.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.hangman.first.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/hangman/first.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.hangman.first.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/hangman/first.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.hangman.mother.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/hangman/mother.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.hangman.mother.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/hangman/mother.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.hangman.mother.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/hangman/mother.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.hangman.idle.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/hangman/idle.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.hangman.idle.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/hangman/idle.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.hangman.idle.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/hangman/idle.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.hangman.idle.3": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/hangman/idle.3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.cellarer.first.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/cellarer/first.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.cellarer.first.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/cellarer/first.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.cellarer.first.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/cellarer/first.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.cellarer.shatun.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/cellarer/shatun.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.cellarer.mother.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/cellarer/mother.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.cellarer.mother.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/cellarer/mother.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.cellarer.elder.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/cellarer/elder.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.cellarer.elder.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/cellarer/elder.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.cellarer.wharf.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/cellarer/wharf.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.cellarer.wharf.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/cellarer/wharf.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.cellarer.coming.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/cellarer/coming.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.cellarer.started.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/cellarer/started.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.cellarer.seat.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/cellarer/seat.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.cellarer.idle.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/cellarer/idle.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.cellarer.idle.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/cellarer/idle.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.cellarer.idle.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/cellarer/idle.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.cellarer.idle.3": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/cellarer/idle.3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.bellman.first.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/bellman/first.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.bellman.first.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/bellman/first.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.bellman.first.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/bellman/first.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.bellman.seat.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/bellman/seat.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.bellman.seat.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/bellman/seat.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.bellman.idle.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/bellman/idle.0",
+        "stream": true
+      }
+    ]
+  },
+  "voice.bellman.idle.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/bellman/idle.1",
+        "stream": true
+      }
+    ]
+  },
+  "voice.bellman.idle.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/bellman/idle.2",
+        "stream": true
+      }
+    ]
+  },
+  "voice.bellman.idle.3": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/bellman/idle.3",
+        "stream": true
+      }
+    ]
+  },
+  "voice.bellman.idle.4": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/bellman/idle.4",
+        "stream": true
+      }
+    ]
   }
 }

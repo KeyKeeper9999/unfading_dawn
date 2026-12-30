@@ -1,6 +1,7 @@
 """The last touch on the picked lines: a little room, an even loudness, mono files.
 
 python finish.py PICKED_DIR OUT_DIR [ogg|mp3]
+ogg is what the game plays: OUT_DIR (the mod's sounds/voice)/<npc>/<topic.n>.ogg, at 32 kHz, since nothing is left above 10.7.
 """
 import sys, os, glob, subprocess
 import numpy as np, soundfile as sf
@@ -18,8 +19,10 @@ def even(y):
 
 def finish(f):
     y, _ = sf.read(f); y = even(room(np.pad(y, (2400, 4800))))
-    codec = ['-c:a', 'libvorbis', '-q:a', '3'] if kind == 'ogg' else ['-b:a', '80k']
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', *codec, os.path.join(out, os.path.basename(f)[:-5] + '.' + kind)], input=y.astype('<f4').tobytes(), check=True)
+    codec = ['-ar', '32000', '-c:a', 'libvorbis', '-q:a', '3'] if kind == 'ogg' else ['-b:a', '80k']
+    name = os.path.basename(f)[:-5]
+    if kind == 'ogg': name = name.replace('__', '/'); os.makedirs(os.path.join(out, os.path.dirname(name)), exist_ok=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', *codec, os.path.join(out, name + '.' + kind)], input=y.astype('<f4').tobytes(), check=True)
 
 if __name__ == '__main__':
     src, out = sys.argv[1:3]; kind = (sys.argv + ['ogg'])[3]; os.makedirs(out, exist_ok=True)

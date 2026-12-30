@@ -9,9 +9,7 @@ import com.keykeeper.dushi.PlayerSoul;
 import com.keykeeper.dushi.SoulMechanics;
 import com.keykeeper.dushi.block.ClockSocketBlock;
 
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -62,9 +60,7 @@ public class KeykeeperEntity extends PathfinderMob {
             PlayerSoul soul = PlayerSoul.of(serverPlayer);
             if (!soul.metKeykeeper) {
                 soul.metKeykeeper = true;
-                for (int line = 0; line < FIRST_LINES; line++) {
-                    this.say(serverPlayer, "dialogue.unfading_dawn.keykeeper.first." + line);
-                }
+                Net.Speak.say(this, serverPlayer, Folk.KEEPER + ".first", 0, FIRST_LINES);
                 // Whoever already carries a flask from a hearth gets a soul instead of a second one.
                 if (soul.flaskGiven || SoulMechanics.hasFlask(serverPlayer)) {
                     this.give(serverPlayer, new ItemStack(Dushi.GREAT_SOUL.get()));
@@ -79,9 +75,7 @@ public class KeykeeperEntity extends PathfinderMob {
                 if (Clock.slain(level, "coming") && !Clock.state(level).has(ClockSocketBlock.Socket.KEEPER.bit)
                         && Forge.count(serverPlayer, Dushi.CLOCK_KEY.get()) <= 0) {
                     // The Coming is down: the key he kept for the borough, seventh of the clock's, is given at last.
-                    for (int line = 0; line < CLOCK_LINES; line++) {
-                        this.say(serverPlayer, "dialogue.unfading_dawn.keykeeper.clock." + line);
-                    }
+                    Net.Speak.say(this, serverPlayer, Folk.KEEPER + ".clock", 0, CLOCK_LINES);
                     this.give(serverPlayer, new ItemStack(Dushi.CLOCK_KEY.get()));
                     this.playSound(Dushi.sound("entity.keykeeper.give"), 1.0F, 1.0F);
                     return InteractionResult.SUCCESS;
@@ -89,15 +83,12 @@ public class KeykeeperEntity extends PathfinderMob {
                 // What has happened in the world since: a click, a topic, each once.
                 Folk.Topic topic = Folk.keeperNext(Clock.state(level), soul.heard);
                 if (topic != null) {
-                    for (int line = 0; line < topic.lines(); line++) {
-                        this.say(serverPlayer, "dialogue.unfading_dawn.keykeeper." + topic.id() + "." + line);
-                    }
+                    Net.Speak.say(this, serverPlayer, Folk.KEEPER + "." + topic.id(), 0, topic.lines());
                     soul.heard.add(Folk.KEEPER + "." + topic.id());
-                    this.playSound(this.getAmbientSound(), 0.8F, 1.0F);
                     return InteractionResult.SUCCESS;
                 }
                 // Then he trades: a word of advice and his wares.
-                this.say(serverPlayer, "dialogue.unfading_dawn.keykeeper.idle." + this.advice(level));
+                Net.Speak.say(this, serverPlayer, Folk.KEEPER + ".idle", this.advice(level), 1);
                 Net.OpenShop.send(serverPlayer, this);
             }
         }
@@ -111,11 +102,6 @@ public class KeykeeperEntity extends PathfinderMob {
             line = this.random.nextInt(IDLE_LINES);
         } while (line == DIGGING && Clock.slain(level, "gravedigger") || line == QUARRY_KEY && Clock.slain(level, "chaplain"));
         return line;
-    }
-
-    private void say(ServerPlayer player, String key) {
-        player.sendSystemMessage(Component.translatable("dialogue.unfading_dawn.line",
-                this.getDisplayName().copy().withStyle(ChatFormatting.GOLD), Component.translatable(key)));
     }
 
     private void give(ServerPlayer player, ItemStack stack) {

@@ -339,7 +339,7 @@ final class WorldTest {
             boolean ok = first != null && first.id().equals("first") && second == null && said == wanted;
             report.append(' ').append(who.id).append('=').append(said).append('/').append(wanted);
             if (who == Folk.HANGMAN) {
-                for (int i = 0; i < 100 && folk.isAlive(); i++) {
+                for (int i = 0; i < 700 && folk.isAlive(); i++) {
                     folk.tick();
                 }
                 boolean gone = !folk.isAlive() && Clock.slain(level, "hangman");

@@ -1015,6 +1015,7 @@ public class Dushi {
             registrar.playToClient(Net.Watch.TYPE, Net.Watch.CODEC);
             registrar.playToClient(Net.Quake.TYPE, Net.Quake.CODEC);
             registrar.playToClient(Net.Music.TYPE, Net.Music.CODEC);
+            registrar.playToClient(Net.Speak.TYPE, Net.Speak.CODEC);
             registrar.playToClient(Net.EndScreen.TYPE, Net.EndScreen.CODEC);
             registrar.playToClient(Net.Colossus.TYPE, Net.Colossus.CODEC);
             registrar.playToClient(Net.Cutscene.TYPE, Net.Cutscene.CODEC);

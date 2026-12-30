@@ -11,3 +11,15 @@ def lines():
         elif l and l[0] != '#':
             k, text, how = l.split('|')
             yield who, k, text, how
+
+
+def english():
+    """{(who, topic.n): the English text} of talk_en.txt."""
+    out = {}
+    for l in (HERE / 'talk_en.txt').read_text(encoding='utf-8').splitlines():
+        if l.startswith('@'):
+            who = l[1:].strip()
+        elif l.strip():
+            k, text = l.split('|', 1)
+            out[who, k] = text
+    return out

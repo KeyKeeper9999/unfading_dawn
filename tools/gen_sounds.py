@@ -13,6 +13,8 @@ from scipy import signal
 from scipy.io import wavfile
 
 import gen_music
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voices'))
+import voice_text
 import recorded
 
 SR = 44100
@@ -2166,6 +2168,8 @@ if __name__ == '__main__':
         sounds[event] = {'subtitle': f'subtitles.{MOD}.{event}', 'sounds': entries}
     for track in gen_music.NAMES:                                              # (the music has a generator of its own, and no subtitles)
         sounds[f'music.{track}'] = {'sounds': [{'name': f'{MOD}:music/{track}', 'stream': True}]}
+    for who, line, _, _ in voice_text.lines():                                 # (the folk's voices: tools/voices; what they say is in the chat)
+        sounds[f'voice.{who}.{line}'] = {'sounds': [{'name': f'{MOD}:voice/{who}/{line}', 'stream': True}]}
     with open(f'{A}/sounds.json', 'w') as fh:
         json.dump(sounds, fh, indent=2)
         fh.write('\n')
