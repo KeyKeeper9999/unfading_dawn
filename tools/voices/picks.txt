@@ -1,0 +1,9 @@
+# lines whose take is chosen by hand: line, take. Take 9 is a line Key heard and approved, cleaned already.
+keykeeper__first.0 9
+keykeeper__first.1 9
+keykeeper__gravedigger.0 9
+keykeeper__gravedigger.1 9
+keykeeper__clock.2 9
+keykeeper__elder.1 3
+ferryman__first.1 3
+ferryman__wallower.1 3
