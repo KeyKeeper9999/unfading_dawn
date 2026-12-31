@@ -1,0 +1,131 @@
+commit 954b52256be7dd56ad8d9d7bf2e505a1d7a1fd9c
+switches: client map mapshots
+RESULT: LOOK (2)
+  - server: 1 suspicious test lines
+  - server: what the checks say changed (see the end)
+
+== BUILD
+ok, unfading_dawn.jar 51024 KB
+
+== SERVER
+273 test lines
+reached its end: yes
+spawned 68 of 68 mobs
+spawn eggs: 69, weapons: 43, shields: 13, spells: 17, sounds: 381
+mobs fought: 68; dead after the fight: withered_prisoner, withered_guard, withered_archer, withered_acolyte, withered_townsman, withered_butcher, withered_watchman, withered_digger, withered_barrowman, withered_sapper, withered_drowned, rust_knight, carrion_hound, gravedigger, blind_crawler, unhewn, bone_pike, lanky, wisp, wakeful, sleeper, sleep_moth, dockhand, harpooner, sand_crab, reaper, scarecrow, sungazer, stray_shadow, longarm, handwalker, deepling, overseer, chaplain; made no move: withered_acolyte, carrion_hound, skua, stook
+drills: 55; moves not finished: withered_sapper 1/2
+suspicious lines:
+  clock: a wrong key refused=true, seven keys went in and stayed=true, the clock runs=true, the keys are used up=true
+game errors: none
+
+== CLIENT
+15 test lines, 4 pictures
+reached its end: yes
+missing resources: none
+game errors: none
+
+== MAP
+saved: yes
+High_Stockade.zip: 14137 KB
+  plan 492x194x1012, box BoundingBox{minX=-552, minY=9, minZ=-273, maxX=459, maxY=130, maxZ=218}, the world's ground under the origin is Block{minecraft:grass_block}, over it Block{minecraft:air}
+  cleared 856364 blocks of forest in 47648 ms
+  blocks set in 63584 ms
+  biomes: 326 boxes, 1514040 cells changed, 0 failed
+  rules set: time 18000, regeneration false, game type ADVENTURE, spawn RespawnData[globalPos=ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=0, y=10, z=0}, yaw=90.0, pitch=0.0]
+  what stands in the world: {BannerBlockEntity=20, BarrelBlockEntity=274, BellBlockEntity=1, BlastFurnaceBlockEntity=1, CampfireBlockEntity=45, ChestBlockEntity=74, DecoratedPotBlockEntity=9, LecternBlockEntity=2, MobMarkBlockEntity=406, SkullBlockEntity=32, S ...
+  saved=true, done
+light probes: 86
+game errors: none
+
+== MAPCLIENT
+72 test lines, 12 pictures
+reached its end: yes
+missing resources: none
+  menu reached, 363 views, opening High_Stockade
+  the world is called "Вышний Острог"
+  after a while: at 0, 10, 0, health 20.0, on the ground true
+  on the server: game mode ADVENTURE, respawn RespawnData[globalPos=ResourceKey[minecraft:dimension / minecraft:overworld] BlockPos{x=0, y=10, z=0}, yaw=90.0, pitch=0.0], players harm each other false
+  travel: rested at yard -7, 10, 0 (Block{unfading_dawn:hearth}), seat -7, 10, -1: Success
+  travel: rested at keeper -270, 18, 3 (Block{unfading_dawn:hearth}), seat -270, 18, 2: Success
+  travel: the client knows of 2 hearths, screen is HearthScreen
+  travel: the borough and the stockade: open are yard keeper; 2 of 2 hearths on the map
+  travel: rested at sump -15, -3, 202 (Block{unfading_dawn:hearth}), seat -15, -3, 201: Success
+  travel: the quarry up to the sump: open are yard keeper maw sump; 3 of 3 hearths on the map
+  travel: with the Mother alive there stands Block{minecraft:air}
+  travel: with her seal gone there stands Block{unfading_dawn:hearth}[lit=false,site=grove]
+  travel: rested at yard -7, 10, 0 (Block{unfading_dawn:hearth}), seat -7, 10, -1: Success
+  travel: rested at lodge -102, 10, -11 (Block{unfading_dawn:hearth}), seat -102, 10, -12: Success
+  travel: rested at keeper -270, 18, 3 (Block{unfading_dawn:hearth}), seat -270, 18, 2: Success
+  travel: rested at smithy -406, 32, -16 (Block{unfading_dawn:hearth}), seat -406, 32, -17: Success
+  travel: rested at sacristy -466, 35, 46 (Block{unfading_dawn:hearth}), seat -465, 35, 46: Success
+  travel: rested at terrace -505, 35, -17 (Block{unfading_dawn:hearth}), seat -505, 35, -18: Success
+  travel: rested at maw -21, 4, 128 (Block{unfading_dawn:hearth}), seat -21, 4, 127: Success
+  travel: rested at sump -15, -3, 202 (Block{unfading_dawn:hearth}), seat -15, -3, 201: Success
+  travel: rested at ferry -28, 10, -128 (Block{unfading_dawn:hearth}), seat -28, 10, -129: Success
+  travel: rested at mill -56, 10, -207 (Block{unfading_dawn:hearth}), seat -56, 10, -208: Success
+  travel: as far as the mill: open are yard lodge keeper smithy sacristy terrace maw sump breach ferry mill; 10 of 10 hearths on the map
+  travel: rested at old_fir -163, 10, -66 (Block{unfading_dawn:hearth}), seat -163, 10, -67: Success
+  travel: rested at skete -233, 10, -184 (Block{unfading_dawn:hearth}), seat -233, 10, -185: Success
+  travel: rested at reliquary -112, 10, -209 (Block{unfading_dawn:hearth}), seat -112, 10, -210: Success
+  travel: rested at harbour 97, 10, -24 (Block{unfading_dawn:hearth}), seat 97, 10, -25: Success
+  travel: rested at karbas 170, 10, -148 (Block{unfading_dawn:hearth}), seat 170, 10, -149: Success
+  travel: rested at lighthouse 244, 12, 52 (Block{unfading_dawn:hearth}), seat 244, 12, 51: Success
+  travel: rested at balk -172, 10, 40 (Block{unfading_dawn:hearth}), seat -172, 10, 39: Success
+  travel: rested at kiln -124, 10, 172 (Block{unfading_dawn:hearth}), seat -124, 10, 171: Success
+  travel: rested at granary -114, 10, 83 (Block{unfading_dawn:hearth}), seat -114, 10, 82: Success
+  travel: rested at brink 50, -43, 191 (Block{unfading_dawn:hearth}), seat 50, -43, 190: Success
+  travel: rested at works 188, -41, 143 (Block{unfading_dawn:hearth}), seat 188, -41, 142: Success
+  travel: rested at tear 203, -41, 159 (Block{unfading_dawn:hearth}), seat 203, -41, 158: Success
+  travel: rested at grove 54, 10, -225 (Block{unfading_dawn:hearth}), seat 54, 10, -226: Success
+  travel: everything: open are yard lodge keeper smithy sacristy terrace maw sump breach ferry mill grove old_fir skete reliquary harbour karbas lighthouse balk kiln granary brink works tear rift; 23 of 23 hearths on the map
+  travel: the light of the yard clicked: true
+  travel: now at -7, 10, -1, 1 from the yard's hearth, time 18000
+game errors: none
+
+== AGAINST THE RUN BEFORE (lines by topic, pictures by name, the server checks with numbers left out)
+  new in client#shots: n1_folk n2_folk_side n2_folk_voice n2_lord_cry
+  client:a: 0 -> 2 lines
+  client:done: 0 -> 1 lines
+  client:in: 0 -> 1 lines
+  client:menu: 0 -> 1 lines
+  client:only: 0 -> 1 lines
+  client:shot: 0 -> 4 lines
+  client:voices: 0 -> 3 lines
+  client:waiting: 0 -> 2 lines
+  map:biomes: 0 -> 1 lines
+  map:blocks: 0 -> 1 lines
+  map:cleared: 0 -> 1 lines
+  map:light: 0 -> 86 lines
+  map:plan: 0 -> 1 lines
+  map:rules: 0 -> 1 lines
+  map:saved: 0 -> 1 lines
+  map:what: 0 -> 1 lines
+  new in mapclient#shots: m00_first_sight m970_travel_screen_begun m971_travel_screen_list m972_travel_screen_under m9731_travel_screen_grove m9732_travel_screen_mill m973_travel_screen_quarry m974_travel_screen_under_all m975_travel_screen_all m976_travel_screen_near m98_after_travel m99_forge_screen
+  mapclient:after: 0 -> 1 lines
+  mapclient:done: 0 -> 1 lines
+  mapclient:in: 0 -> 1 lines
+  mapclient:menu: 0 -> 1 lines
+  mapclient:on: 0 -> 1 lines
+  mapclient:shot: 0 -> 12 lines
+  mapclient:the: 0 -> 1 lines
+  mapclient:time: 0 -> 19 lines
+  mapclient:travel: 0 -> 35 lines
+  gone from server#checks:
+      chaplain killed: alive=false drops=[unfading_dawn:overseer_soul, unfading_dawn:flask_shard, minecraft:iron_ingot, minecraft:poppy, minecraft:poppy, minecraft:iron_ingot, minecraft:poppy, minecraft:iron_ingot, unfading_dawn:chaplain_soul, unfading_dawn:prayer_beads, unfading_dawn:mend, unfading_dawn:
+      coop: bolt against two: turned N, held N/N, longest N, hurt N/N, all at once N, moves {N=N, N=N, N=N, N=N, N=N, N=N, N=N, N=N} fights both=true
+      coop: chaplain against two: turned N, held N/N, longest N, hurt N/N, all at once N, moves {N=N, N=N, N=N, N=N, N=N} fights both=true
+      coop: coming against two: turned N, held N/N, longest N, hurt N/N, all at once N, moves {N=N, N=N, N=N, N=N, N=N, N=N, N=N} fights both=true
+      coop: elder against two: turned N, held N/N, longest N, hurt N/N, all at once N, moves {N=N, N=N, N=N, N=N, N=N, N=N, N=N} fights both=true
+      coop: helmsman against two: turned N, held N/N, longest N, hurt N/N, all at once N, moves {N=N, N=N, N=N, N=N, N=N, N=N} fights both=true
+      coop: hollow_miller against two: turned N, held N/N, longest N, hurt N/N, all at once N, moves {N=N, N=N, N=N, N=N, N=N, N=N, N=N, N=N} fights both=true
+      coop: ho ...
+  new in server#checks:
+      chaplain was already dead
+      coop: bolt against two: turned N, held N/N, longest N, hurt N/N, all at once N, moves {N=N, N=N, N=N, N=N, N=N, N=N, N=N} fights both=true
+      coop: chaplain against two: turned N, held N/N, longest N, hurt N/N, all at once N, moves {N=N, N=N, N=N, N=N, N=N, N=N} fights both=true
+      coop: coming against two: turned N, held N/N, longest N, hurt N/N, all at once N, moves {N=N, N=N, N=N, N=N, N=N, N=N, N=N, N=N} fights both=true
+      coop: elder against two: turned N, held N/N, longest N, hurt N/N, all at once N, moves {N=N, N=N, N=N, N=N, N=N, N=N, N=N, N=N} fights both=true
+      coop: helmsman against two: turned N, held N/N, longest N, hurt N/N, all at once N, moves {N=N, N=N, N=N, N=N, N=N} fights both=true
+      coop: hollow_miller against two: turned N, held N/N, longest N, hurt N/N, all at once N, moves {N=N, N=N, N=N, N=N, N=N, N=N, N=N, N=N, N=N} fights both=true
+      coop: hollow_miller alone: turned N, held N/N, longest N, hurt N/N, all at once N, moves {N=N, N=N, N=N, N=N, N=N, N=N} as before=true
+      coop: shatun against two: turned N, held N/N, longest N, hurt N/N, all at once N, moves {N=N, N=N, N=N, N=N, N=N, N=N} fights both=t ...
