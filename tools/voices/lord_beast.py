@@ -4,7 +4,8 @@ grains of noise laid over the voice: they sound like a radio.
 
 The cries are voiced as voice_lines.py does it: lords.txt, the references refs/<who>.flac (for shouts of the chaplain, chaplain_shout.flac), the direction
 before the text. Learnt: the reference gives the loudness and the height, so a shout needs a reference that shouts but is low (above 330 Hz a man
-sounds like a woman); words drawn out with hyphens are read letter by letter; a dying man must be quieter than he shouted (LOUD).
+sounds like a woman); words drawn out with hyphens are read letter by letter; a dying man must be quieter than he shouted
+(LOUD), and is the same man only if the reference of his last words is one of his own shouts, not a quiet reference.
 
 python lord_beast.py TAKES OUT     TAKES/<who>__<topic.n>.wav -> OUT/<who>/<topic.n>.ogg
 """
@@ -84,6 +85,6 @@ if __name__=='__main__':
   for f in sorted(glob.glob(sys.argv[1]+'/*__*.wav')):
     w,k=os.path.basename(f)[:-4].split('__');y,_=librosa.load(f,sr=SR)
     if (w,k)==('elder','fight.0'): y=ff(y,'atempo=1.55')          # (he took thirteen seconds over it)
-    y,_=librosa.effects.trim(pick.clean(y.astype(float)),top_db=42);z=level(beast(y,w,1 if k[0]=='p' else 0),k,w)*1.22;z=np.tanh(z/.95)*.95
+    y,_=librosa.effects.trim(pick.clean(y.astype(float)),top_db=42);z=level(beast(y,w,1 if k[0]=='p' or (w,k) in (('overseer','death.0'),('taskmaster','death.0')) else 0),k,w)*1.22;z=np.tanh(z/.95)*.95
     z,_=librosa.effects.trim(z,top_db=48);z=np.pad(z,(600,2400));os.makedirs(f'{sys.argv[2]}/{w}',exist_ok=True)
     subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-ar','32000','-c:a','libvorbis','-q:a','3',f'{sys.argv[2]}/{w}/{k}.ogg'],input=z.astype('<f4').tobytes(),check=True)

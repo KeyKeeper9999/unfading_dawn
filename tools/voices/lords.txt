@@ -16,7 +16,7 @@ fight.2|Раз! Два! Два! Два! Опять два!|low hoarse male voice
 fight.3|Сидеть! До рассвета сидеть! Сидеть!|low hoarse male voice, furious shouted order
 phase.0|Побег! Побег! Запереть! Всех запереть!|hoarse male voice, shouting the alarm, furious, losing his mind
 kill.0|Один! Один есть! Сошлось!|low hoarse male voice, triumphant shout
-death.0|Не сходится... Не сходится... Одного нет...|hoarse male voice, exhausted, muttering low to himself, confused, dying
+death.0|Не сходится... Не сходится... Одного нет...|low hoarse rasping male voice, exhausted, bitter, dying (the reference is a shout of his own: else another man dies)
 @chaplain|tender while he is agreed with, then he snaps
 meet.0|Дитя... Подойди. Скажи: рассвет.|tender, slow, almost singing, sick smile
 fight.0|Скажи: рассвет. Ну скажи... Скажи! Скажи со мной!|tender and slow, almost singing, then suddenly shouting in anger
@@ -52,4 +52,4 @@ fight.2|Похоже... Похоже! Нет! Не похоже!|low raspy male 
 fight.3|Не спать! Кто спит? Кто?!|low raspy male growl, sudden fury
 phase.0|Вспомнил! Вспомнил! Держите его! Вырежу!|low raspy male roar, throat tearing, mad
 kill.0|Треснуло... Опять треснуло!|low raspy male growl, bitter, frustrated
-death.0|А моё? Моё какое было?|quiet, low, hoarse, puzzled, dying
+death.0|А моё? Моё какое было?|low hoarse growling male voice, dying, out of breath, puzzled (the reference is a cry of his own)
