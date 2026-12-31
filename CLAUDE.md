@@ -166,6 +166,9 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
   They are made outside the build, by `tools/voices/`: `voice_lines.py` (the model VoxCPM2 acts each line, several takes; a video card or patience) ->
   `pick.py` (measures, cleans and picks; `picks.txt` overrules it) -> `finish.py PICKED src/main/resources/assets/unfading_dawn/sounds/voice ogg`, then `SOUNDS_NEW=1` `gen_sounds.py`.
   A line whose text changes needs a new take; `check_assets.py` asks only that every line has some file. Plain living speech, no riddles: the owner judged the old lines dead.
+- `Cries` - what the lords who still have words cry in a fight: when he sees who came, at most four lines far apart, at his second phase, dying, now and then over
+  a player he killed; heard by all within 48 blocks, written over the hotbar while it sounds (`client/Voices`). Texts `tools/voices/lords.txt` and `lords_en.txt`, the sound by
+  `tools/voices/lord_beast.py` (its head says what was learnt); a lord is given words by his id in `Cries.WHO`, eight lines and eight files.
 - `Shop` - the lists of the keykeeper and five of the folk: a thing, its price, and the lord who has to fall before it is laid out
   (`Ware.after`). `Net.OpenShop` carries whose list it is and what of it is out; `Net.Buy` names the trader's entity and the place in the whole
   list, and the server checks both. Every trader also buys (`Shop.gives`, `Net.Sell`, the second tab of `ShopScreen`). A new material or a thing in neither list needs its price in `Shop.worth`. A new ware is a line there; a new trader also needs a title, `screen.unfading_dawn.shop.<id>`.

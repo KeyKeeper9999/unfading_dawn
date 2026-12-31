@@ -30,6 +30,8 @@ public final class Voices {
     private static final int GAP = 8;
     /** How far off the speaker is still listened to, blocks. */
     private static final double HEARD = 20.0;
+    /** The same for a lord, whose cries ({@link com.keykeeper.dushi.Cries}) are for everybody in the fight. */
+    private static final double HEARD_LORD = 48.0;
 
     private static final boolean TOLD = System.getenv("DUSHI_CLIENTTEST") != null;
 
@@ -37,6 +39,10 @@ public final class Voices {
     private static int speaker;
     private static Line playing;
     private static int wait;
+    /** Whoever speaks now, kept: a lord is gone from the world before his last words are over. */
+    private static Entity mouth;
+    /** What a lord cries, over the hotbar for as long as it sounds. */
+    private static net.minecraft.network.chat.Component written;
 
     private Voices() {}
 
@@ -66,14 +72,22 @@ public final class Voices {
     static void speak(Net.Speak said) {
         hush();
         speaker = said.entity();
+        mouth = Minecraft.getInstance().level == null ? null : Minecraft.getInstance().level.getEntity(speaker);
+        // His roar as the second phase begins and his fall are heard first, his words after them.
+        wait = lord(said.topic()) && said.topic().endsWith(".death") ? 30 : said.topic().endsWith(".phase") ? 14 : 0;
         for (int n = said.first(); n < said.first() + said.count(); n++) {
             lines.add(said.topic() + "." + n);
         }
     }
 
+    private static boolean lord(String line) {
+        return com.keykeeper.dushi.Cries.who().contains(line.substring(0, line.indexOf('.')));
+    }
+
     private static void hush() {
         lines.clear();
         wait = 0;
+        written = null;
         if (playing != null) {
             playing.cut();
             playing = null;
@@ -91,18 +105,21 @@ public final class Voices {
             return;
         }
         if (playing != null) {
-            if (minecraft.player.distanceToSqr(playing.getX(), playing.getY(), playing.getZ()) > HEARD * HEARD) {
+            if (minecraft.player.distanceToSqr(playing.getX(), playing.getY(), playing.getZ()) > (written != null ? HEARD_LORD * HEARD_LORD : HEARD * HEARD)) {
                 hush();
             } else if (++playing.age > 10 && !minecraft.getSoundManager().isActive(playing)) {
                 playing = null;
+                written = null;
                 wait = GAP;
+            } else if (written != null && playing.age % 30 == 0) {
+                minecraft.player.sendOverlayMessage(written);
             }
             return;
         }
         if (--wait > 0) {
             return;
         }
-        Entity who = minecraft.level.getEntity(speaker);
+        Entity who = mouth != null ? mouth : minecraft.level.getEntity(speaker);
         if (who == null) {
             hush();
             return;
@@ -110,6 +127,10 @@ public final class Voices {
         String line = lines.poll();
         if (TOLD) {
             System.out.println("DUSHI VOICE " + line + " at " + System.currentTimeMillis() % 1000000 + " ms");
+        }
+        if (lord(line)) {
+            written = net.minecraft.network.chat.Component.translatable("dialogue.unfading_dawn." + line).withStyle(net.minecraft.ChatFormatting.GOLD, net.minecraft.ChatFormatting.ITALIC);
+            minecraft.player.sendOverlayMessage(written);
         }
         playing = new Line(line, who);
         minecraft.getSoundManager().play(playing);
@@ -128,6 +149,12 @@ public final class Voices {
         }
         for (Folk.Topic topic : Folk.KEEPER_TOPICS) {
             known += count(Folk.KEEPER + "." + topic.id(), topic.lines(), missing);
+        }
+        for (String lord : com.keykeeper.dushi.Cries.who()) {
+            known += count(lord + ".fight", com.keykeeper.dushi.Cries.FIGHT, missing);
+            for (String when : new String[] {"meet", "phase", "kill", "death"}) {
+                known += count(lord + "." + when, 1, missing);
+            }
         }
         Entity nearest = null;
         for (Entity entity : minecraft.level.entitiesForRendering()) {
@@ -152,6 +179,17 @@ public final class Voices {
             }
         }
         return known;
+    }
+
+    /** For the test: the nearest of the lords cries the first line of {@code topic}. */
+    static String cry(String topic) {
+        for (Entity entity : Minecraft.getInstance().level.entitiesForRendering()) {
+            if (entity instanceof com.keykeeper.dushi.entity.SoulsMob mob && mob.isBoss()) {
+                speak(new Net.Speak(entity.getId(), topic, 0, 1));
+                return topic + " begins";
+            }
+        }
+        return "nobody to cry it";
     }
 
     static String now() {

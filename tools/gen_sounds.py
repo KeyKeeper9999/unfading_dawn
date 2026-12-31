@@ -2170,6 +2170,8 @@ if __name__ == '__main__':
         sounds[f'music.{track}'] = {'sounds': [{'name': f'{MOD}:music/{track}', 'stream': True}]}
     for who, line, _, _ in voice_text.lines():                                 # (the folk's voices: tools/voices; what they say is in the chat)
         sounds[f'voice.{who}.{line}'] = {'sounds': [{'name': f'{MOD}:voice/{who}/{line}', 'stream': True}]}
+    for who, line, _, _ in voice_text.lines('lords'):                          # (a lord's cry is heard across his hall)
+        sounds[f'voice.{who}.{line}'] = {'sounds': [{'name': f'{MOD}:voice/{who}/{line}', 'stream': True, 'attenuation_distance': 40}]}
     with open(f'{A}/sounds.json', 'w') as fh:
         json.dump(sounds, fh, indent=2)
         fh.write('\n')

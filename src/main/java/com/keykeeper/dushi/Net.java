@@ -390,6 +390,12 @@ public final class Net {
             who.ambientSoundTime = -200 * count - who.getAmbientSoundInterval();
             net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, new Speak(who.getId(), topic, first, count));
         }
+
+        /** A lord's cry ({@link Cries}): nothing in the chat, the client writes it over the hotbar while it sounds. */
+        static void cry(net.minecraft.world.entity.Mob who, net.minecraft.server.level.ServerPlayer player, String topic, int n) {
+            who.ambientSoundTime = -200 - who.getAmbientSoundInterval();
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, new Speak(who.getId(), topic, n, 1));
+        }
     }
 
     /** Server to client: the player fell and now watches a partner from behind ({@code on}), or no longer does. */

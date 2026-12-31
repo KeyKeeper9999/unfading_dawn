@@ -194,8 +194,8 @@ FOLK = {
     'bellman': ('Звонарь', 'The Bellman'),
 }
 MOBS += tuple((who, *name) for who, name in FOLK.items())
-in_english = english()
-for who, line, ru, _ in talk_lines():
+in_english = english() | english('lords')                    # (the lords' cries, Cries.java: lords.txt and lords_en.txt)
+for who, line, ru, _ in (*talk_lines(), *talk_lines('lords')):
     t(f'dialogue.{M}.{who}.{line}', ru, in_english.pop((who, line)))
 assert not in_english, f'English lines nobody says in Russian: {list(in_english)}'
 

@@ -76,6 +76,9 @@ public abstract class SoulsMob extends Monster {
     private int tier;
 
     private ServerBossEvent bossBar;
+    /** What a lord who has words cries out; null for all others. Made when first asked for. */
+    private com.keykeeper.dushi.Cries cries;
+    private boolean criesKnown;
 
     /** A blow on its way to a place on the ground: a rock coming down from the roof, a crack running along the floor. */
     private record Pending(Vec3 at, int due, double radius, float damage, boolean fromAbove) {}
@@ -505,7 +508,19 @@ public abstract class SoulsMob extends Monster {
     }
 
     protected void setPhase(int phase) {
+        boolean rises = phase >= 2 && this.phase() < 2 && this.tickCount > 20 && !this.level().isClientSide() && this.isAlive();
         this.entityData.set(PHASE, phase);
+        if (rises && this.cries() != null) {
+            this.cries().phase();
+        }
+    }
+
+    public com.keykeeper.dushi.Cries cries() {
+        if (!this.criesKnown) {
+            this.criesKnown = true;
+            this.cries = com.keykeeper.dushi.Cries.of(this);
+        }
+        return this.cries;
     }
 
     /** Puts the mob in a phase outright: for the tests, which look at every phase without fighting their way to it. */
@@ -585,6 +600,9 @@ public abstract class SoulsMob extends Monster {
         this.clock++;
         if (this.isBoss()) {
             this.crowdTick(level);
+            if (this.cries() != null) {
+                this.cries().tick();
+            }
         }
         if (!this.pending.isEmpty()) {
             this.pendingTick(level);
@@ -655,6 +673,9 @@ public abstract class SoulsMob extends Monster {
     /** A boss has fully recovered after losing its target. */
     protected void onReset() {
         this.setPhase(1);
+        if (this.cries() != null) {
+            this.cries().forget();
+        }
         this.pending.clear();
         this.grudges.clear();
         this.crowd = List.of();

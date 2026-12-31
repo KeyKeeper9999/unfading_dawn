@@ -117,6 +117,9 @@ public final class SoulMechanics {
         }
         if (victim instanceof ServerPlayer player) {
             onPlayerDeath(level, player);
+            if (event.getSource().getEntity() instanceof SoulsMob slayer && slayer.cries() != null) {
+                slayer.cries().killed();
+            }
             return;
         }
         MobMarkBlockEntity.mobDied(victim);
@@ -131,6 +134,9 @@ public final class SoulMechanics {
         }
         if (victim instanceof SoulsMob mob && mob.isBoss()) {
             Clock.bossSlain(level, victim);
+            if (mob.cries() != null) {
+                mob.cries().died();
+            }
             Coop.lordSlain(level, mob);
             Score.slain(level, mob);
             for (ServerPlayer player : heirs) {

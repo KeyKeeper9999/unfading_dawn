@@ -1,0 +1,45 @@
+@gravedigger
+meet.0|Another one! Another! How many of you are there?!
+fight.0|Lie down! Lie down, I said! Lie down!
+fight.1|Hold still! The pit is narrow! Hold still!
+fight.2|I dug it for you! For you! Get in!
+fight.3|I buried them! All of them! And they get up! They get up!
+phase.0|You won't lie down? All of them! I'll raise them all! All of them!
+kill.0|He's down! He's down! Stay there!
+death.0|Ah... Soft... So soft...
+@overseer
+meet.0|Halt! Halt! Who let you out?!
+fight.0|One at a time! One at a time, I said! No crowding!
+fight.1|Hands! Show me your hands! Hands!
+fight.2|One! Two! Two! Two! Two again!
+fight.3|Sit! You sit till dawn! Sit!
+phase.0|Escape! Escape! Lock it! Lock them all in!
+kill.0|One! I have one! It adds up!
+death.0|It doesn't add up... It doesn't add up... One is missing...
+@chaplain
+meet.0|Child... Come closer. Say it: dawn.
+fight.0|Say it: dawn. Go on, say it... Say it! Say it with me!
+fight.1|Don't close your eyes! Look! Look!
+fight.2|But I love you! I love you all! All of you!
+fight.3|Who said "sunset"? Who? Who?!
+phase.0|Dawn! It is the dawn! Look, the dawn!
+kill.0|Hush, hush, hush... There, now it is dawn.
+death.0|It's dark... Why is it dark? Why is it dark?
+@elder
+meet.0|Who is asleep? Who is sleeping here?!
+fight.0|No sleeping! No sleeping! Your eyes! Open your eyes!
+fight.1|Eyes! Open your eyes! Open your eyes!
+fight.2|Till morning! Till morning! Till morning!
+fight.3|What was I... Ah! No sleeping!
+phase.0|I'm not asleep! Not asleep! Not asleep!
+kill.0|Asleep... This one's asleep. And I mustn't!
+death.0|Five minutes... Just five...
+@helmsman
+meet.0|Alive! Lads, he's alive! Ha-ha-ha!
+fight.0|Overboard! The rat goes overboard! Ha-ha-ha!
+fight.1|She's rolling! Ha-ha! Hold on!
+fight.2|Catch the anchor! Catch!
+fight.3|Full ahead! Why are we stopped? Why are we stopped?!
+phase.0|We're sinking! We're sinking, lads! Ha-ha-ha! Sinking at last!
+kill.0|Glug-glug-glug! Ha-ha-ha!
+death.0|Land! Lads, land!

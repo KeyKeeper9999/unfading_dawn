@@ -1,0 +1,46 @@
+# What the lords cry in a fight (Cries.java): topic.n|text|how it is acted. English in lords_en.txt.
+@gravedigger|wants one thing: that they all lie down at last
+meet.0|Ещё один! Ещё! Да сколько же вас!|very deep low male voice, slow heavy bellow, exhausted rage
+fight.0|Лежать! Лежать, я сказал! Лежать!|very deep low male voice, slow heavy bellow, tired rage
+fight.1|Не вертись! Яма узкая! Не вертись!|very deep low male voice, bellowing with effort
+fight.2|Я тебе выкопал! Тебе! Ложись!|very deep low male voice, bellowing, mad
+fight.3|Закопал! Всех закопал! А они встают! Встают!|very deep low male voice, desperate mad bellow
+phase.0|Не хотите лежать? Всех! Всех подниму! Всех!|very deep low male voice, slow bellow growing louder, mad
+kill.0|Лёг! Лёг! Лежи!|very deep low male voice, gasping, triumphant
+death.0|Ах... Мягко... Мягко-то как...|very deep low male voice, very quiet, breathing out with relief
+@overseer|dreamt of an escape: barks orders and counts
+meet.0|Стоять! Стоять! Кто выпустил?!|low hoarse male voice, short clipped furious shout
+fight.0|По одному! По одному, я сказал! Не толпиться!|hoarse male voice, short clipped furious orders, shouting across a yard
+fight.1|Руки! Руки покажи! Руки!|low hoarse male voice, short clipped furious shout
+fight.2|Раз! Два! Два! Два! Опять два!|low hoarse male voice, counting blows, shouting, losing his mind
+fight.3|Сидеть! До рассвета сидеть! Сидеть!|low hoarse male voice, furious shouted order
+phase.0|Побег! Побег! Запереть! Всех запереть!|hoarse male voice, shouting the alarm, furious, losing his mind
+kill.0|Один! Один есть! Сошлось!|low hoarse male voice, triumphant shout
+death.0|Не сходится... Не сходится... Одного нет...|hoarse male voice, exhausted, muttering low to himself, confused, dying
+@chaplain|tender while he is agreed with, then he snaps
+meet.0|Дитя... Подойди. Скажи: рассвет.|tender, slow, almost singing, sick smile
+fight.0|Скажи: рассвет. Ну скажи... Скажи! Скажи со мной!|tender and slow, almost singing, then suddenly shouting in anger
+fight.1|Не закрывай глаза! Смотри! Смотри!|male voice, mad shout, pleading and furious
+fight.2|Я же люблю вас! Всех люблю! Всех!|male voice, sobbing, shouting with mad love
+fight.3|Кто сказал «закат»? Кто? Кто?!|male voice, begins low and menacing, then shouts in fury
+phase.0|Рассвет! Это рассвет! Смотрите, рассвет!|shouting in holy ecstasy, chanting, voice breaking
+kill.0|Тише, тише, тише... Вот и рассвет.|very tender, soothing, almost singing a lullaby
+death.0|Темно... Почему темно? Почему темно?|frightened whisper, short of breath, dying
+@elder|has not slept for three thousand days
+meet.0|Кто спит? Кто здесь спит?!|very old male voice, low hoarse croak, suspicious, then furious
+fight.0|Не спать! Не спать! Глаза! Глаза открой!|very old male voice, low hoarse croak, furious, quick
+fight.1|Глаза! Глаза открой! Открой глаза!|very old male voice, low hoarse croak, furious, gasping
+fight.2|До утра! До утра! До утра!|very old male voice, low hoarse croak, fanatical, louder and louder
+fight.3|О чём я... А! Не спать!|very old male voice, mumbling, dozing off, then a sudden croaking shout
+phase.0|Я не сплю! Не сплю! Не сплю!|very old cracked male voice, terrified, straining, voice giving out
+kill.0|Спит... Этот спит. А мне нельзя!|very old male voice, envious, bitter, croaking
+death.0|Пять минуточек... Только пять...|very old male voice, soft, falling asleep
+@helmsman|the worse it gets, the merrier he is
+meet.0|Живой! Ребята, живой! Ха-ха-ха!|deep hoarse male voice, shouting over a storm, delighted laugh
+fight.0|За борт! За борт крысу! Ха-ха-ха-ха!|deep hoarse male voice, shouting over a storm, merry and mad, huge laugh
+fight.1|Качает! Ха-ха! Держись!|deep hoarse male voice, shouting over a storm, mad joy
+fight.2|Лови якорь! Лови!|deep hoarse male voice, roar with huge effort
+fight.3|Полный вперёд! Чего стоим? Чего мы стоим?!|deep hoarse male voice, shouted command that turns into despair
+phase.0|Тонем! Тонем, ребята! Ха-ха-ха! Наконец-то тонем!|deep hoarse male voice, roaring with mad joy, huge laugh
+kill.0|Буль-буль-буль! Ха-ха-ха!|deep hoarse male voice, mocking, laughing
+death.0|Земля! Ребята, земля!|deep hoarse male voice, shouting with sudden joy, voice breaking

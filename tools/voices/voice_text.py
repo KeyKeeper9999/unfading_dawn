@@ -1,11 +1,11 @@
-"""The lines of talk.txt: who says it, which line, the text, how to act it."""
+"""The lines of talk.txt (the folk) and lords.txt (the lords in a fight): who says it, which line, the text, how to act it."""
 import pathlib
 
 HERE = pathlib.Path(__file__).parent
 
-def lines():
+def lines(name='talk'):
     who = None
-    for l in open(HERE / 'talk.txt', encoding='utf-8'):
+    for l in open(HERE / f'{name}.txt', encoding='utf-8'):
         l = l.rstrip('\n')
         if l.startswith('@'): who = l[1:].split('|')[0].strip()
         elif l and l[0] != '#':
@@ -13,10 +13,10 @@ def lines():
             yield who, k, text, how
 
 
-def english():
-    """{(who, topic.n): the English text} of talk_en.txt."""
+def english(name='talk'):
+    """{(who, topic.n): the English text} of talk_en.txt or lords_en.txt."""
     out = {}
-    for l in (HERE / 'talk_en.txt').read_text(encoding='utf-8').splitlines():
+    for l in (HERE / f'{name}_en.txt').read_text(encoding='utf-8').splitlines():
         if l.startswith('@'):
             who = l[1:].strip()
         elif l.strip():

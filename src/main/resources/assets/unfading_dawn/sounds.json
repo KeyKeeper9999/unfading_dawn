@@ -3779,5 +3779,365 @@
         "stream": true
       }
     ]
+  },
+  "voice.gravedigger.meet.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/gravedigger/meet.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.gravedigger.fight.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/gravedigger/fight.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.gravedigger.fight.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/gravedigger/fight.1",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.gravedigger.fight.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/gravedigger/fight.2",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.gravedigger.fight.3": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/gravedigger/fight.3",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.gravedigger.phase.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/gravedigger/phase.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.gravedigger.kill.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/gravedigger/kill.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.gravedigger.death.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/gravedigger/death.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.overseer.meet.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/overseer/meet.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.overseer.fight.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/overseer/fight.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.overseer.fight.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/overseer/fight.1",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.overseer.fight.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/overseer/fight.2",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.overseer.fight.3": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/overseer/fight.3",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.overseer.phase.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/overseer/phase.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.overseer.kill.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/overseer/kill.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.overseer.death.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/overseer/death.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.chaplain.meet.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/chaplain/meet.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.chaplain.fight.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/chaplain/fight.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.chaplain.fight.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/chaplain/fight.1",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.chaplain.fight.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/chaplain/fight.2",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.chaplain.fight.3": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/chaplain/fight.3",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.chaplain.phase.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/chaplain/phase.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.chaplain.kill.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/chaplain/kill.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.chaplain.death.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/chaplain/death.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.elder.meet.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/elder/meet.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.elder.fight.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/elder/fight.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.elder.fight.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/elder/fight.1",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.elder.fight.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/elder/fight.2",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.elder.fight.3": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/elder/fight.3",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.elder.phase.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/elder/phase.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.elder.kill.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/elder/kill.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.elder.death.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/elder/death.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.helmsman.meet.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/helmsman/meet.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.helmsman.fight.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/helmsman/fight.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.helmsman.fight.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/helmsman/fight.1",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.helmsman.fight.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/helmsman/fight.2",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.helmsman.fight.3": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/helmsman/fight.3",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.helmsman.phase.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/helmsman/phase.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.helmsman.kill.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/helmsman/kill.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.helmsman.death.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/helmsman/death.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
   }
 }
