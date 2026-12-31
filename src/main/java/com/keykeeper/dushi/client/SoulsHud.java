@@ -12,6 +12,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -20,7 +21,7 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 
 /**
- * What the mod adds to the screen: the stamina bar in the top left corner, the souls carried and the flask in the bottom
+ * What the mod adds to the screen: the bars of health, stamina and food in the top left corner (the game's hearts and food are hidden by {@link Look}), the souls carried and the flask in the bottom
  * right one, and the big lines of text that mark a victory or a lit hearth.
  */
 @EventBusSubscriber(modid = Dushi.MODID, value = Dist.CLIENT)
@@ -31,6 +32,8 @@ public final class SoulsHud {
     /** Pixels of bar per point of stamina, and the longest the bar may get. */
     private static final float BAR_SCALE = 0.9F;
     private static final int BAR_MAX_WIDTH = 240;
+    private static final int HEALTH_HEIGHT = 7;
+    private static final int FOOD_HEIGHT = 3;
     private static final int FRAME = 0xFF16120E;
     private static final int FRAME_LIGHT = 0xFF6B5A40;
     private static final int BAR_BACK = 0xC0100C08;
@@ -50,6 +53,10 @@ public final class SoulsHud {
 
     /** The yellow tail that shows how much stamina has just been spent. */
     private static float trail;
+    /** The same of health: what the last blows took, there for a moment before it runs out. */
+    private static float wound;
+    private static int woundHeld;
+    private static float healthBefore;
     private static int shownSouls = -1;
     private static int gained;
     private static int gainedAge;
@@ -79,6 +86,16 @@ public final class SoulsHud {
         }
         PlayerSoul soul = PlayerSoul.of(player);
         trail = soul.stamina >= trail ? soul.stamina : Math.max(soul.stamina, trail - 2.5F);
+        float health = player.getHealth();
+        if (health < healthBefore) {
+            woundHeld = 14;
+        }
+        healthBefore = health;
+        if (health >= wound || player.isDeadOrDying()) {
+            wound = health;
+        } else if (--woundHeld <= 0) {
+            wound = Math.max(health, wound - Math.max(0.2F, player.getMaxHealth() * 0.02F));
+        }
         // The counter runs up to the real number instead of jumping, and the last gain floats above it for a while.
         if (shownSouls < 0) {
             shownSouls = soul.souls;
@@ -110,7 +127,7 @@ public final class SoulsHud {
             return;
         }
         if (SoulMechanics.plays(player)) {
-            staminaBar(event.getGuiGraphics(), PlayerSoul.of(player));
+            bars(event.getGuiGraphics(), minecraft.font, player, PlayerSoul.of(player));
         }
     }
 
@@ -132,22 +149,52 @@ public final class SoulsHud {
         }
     }
 
-    private static void staminaBar(GuiGraphicsExtractor graphics, PlayerSoul soul) {
-        float max = soul.maxStamina();
-        int width = Math.min(BAR_MAX_WIDTH, Math.round(max * BAR_SCALE));
-        int filled = Math.round(width * Mth.clamp(soul.stamina / max, 0.0F, 1.0F));
-        int tail = Math.round(width * Mth.clamp(trail / max, 0.0F, 1.0F));
-        graphics.fill(BAR_X - 2, BAR_Y - 2, BAR_X + width + 2, BAR_Y + BAR_HEIGHT + 2, FRAME);
-        graphics.fill(BAR_X - 1, BAR_Y - 1, BAR_X + width + 1, BAR_Y + BAR_HEIGHT + 1, FRAME_LIGHT);
-        graphics.fill(BAR_X, BAR_Y, BAR_X + width, BAR_Y + BAR_HEIGHT, BAR_BACK);
-        if (tail > filled) {
-            graphics.fill(BAR_X + filled, BAR_Y, BAR_X + tail, BAR_Y + BAR_HEIGHT, STAMINA_TRAIL);
+    /** A frame, the bar in it, and the tail behind the bar; every bar ends before the place of a lord's bar in the middle of the screen. */
+    private static void frame(GuiGraphicsExtractor graphics, int y, int width, int height, float share, float tail, int color, int light, int tailColor) {
+        int filled = Math.round(width * Mth.clamp(share, 0.0F, 1.0F));
+        int tailed = Math.round(width * Mth.clamp(tail, 0.0F, 1.0F));
+        graphics.fill(BAR_X - 2, y - 2, BAR_X + width + 2, y + height + 2, FRAME);
+        graphics.fill(BAR_X - 1, y - 1, BAR_X + width + 1, y + height + 1, FRAME_LIGHT);
+        graphics.fill(BAR_X, y, BAR_X + width, y + height, 0xFF100C08);
+        if (tailed > filled) {
+            graphics.fill(BAR_X + filled, y, BAR_X + tailed, y + height, tailColor);
         }
         if (filled > 0) {
-            boolean low = soul.stamina < 20.0F;
-            graphics.fill(BAR_X, BAR_Y, BAR_X + filled, BAR_Y + BAR_HEIGHT, low ? STAMINA_LOW : STAMINA);
-            graphics.fill(BAR_X, BAR_Y, BAR_X + filled, BAR_Y + 1, low ? STAMINA_TRAIL : STAMINA_LIGHT);
+            graphics.fill(BAR_X, y, BAR_X + filled, y + height, color);
+            graphics.fill(BAR_X, y, BAR_X + filled, y + 1, light);
         }
+    }
+
+    private static void bars(GuiGraphicsExtractor graphics, Font font, LocalPlayer player, PlayerSoul soul) {
+        int most = Mth.clamp(graphics.guiWidth() / 2 - 91 - 8 - BAR_X, 90, BAR_MAX_WIDTH);
+        float maxHealth = Math.max(1.0F, player.getMaxHealth());
+        int width = Math.min(most, Math.round(72.0F + maxHealth * 1.1F));
+        int y = BAR_Y;
+        // what is wrong with the blood is seen in its colour
+        int color = 0xFF96221C;
+        int light = 0xFFD05442;
+        if (player.hasEffect(MobEffects.WITHER)) {
+            color = 0xFF3A3236;
+            light = 0xFF6E6268;
+        } else if (player.hasEffect(MobEffects.POISON)) {
+            color = 0xFF6F7A1E;
+            light = 0xFFA9B544;
+        } else if (player.isFullyFrozen()) {
+            color = 0xFF4A7FA0;
+            light = 0xFF9CCBE2;
+        }
+        frame(graphics, y, width, HEALTH_HEIGHT, player.getHealth() / maxHealth, wound / maxHealth, color, light, 0xFFD9A05A);
+        if (player.getAbsorptionAmount() > 0.0F) {
+            int gold = Math.max(1, Math.round(width * Mth.clamp(player.getAbsorptionAmount() / maxHealth, 0.0F, 1.0F)));
+            graphics.fill(BAR_X, y + HEALTH_HEIGHT - 2, BAR_X + gold, y + HEALTH_HEIGHT, 0xFFE0B83C);
+        }
+        y += HEALTH_HEIGHT + 5;
+        float max = soul.maxStamina();
+        boolean low = soul.stamina < 20.0F;
+        frame(graphics, y, Math.min(most, Math.round(max * BAR_SCALE)), BAR_HEIGHT, soul.stamina / max, trail / max, low ? STAMINA_LOW : STAMINA, low ? STAMINA_TRAIL : STAMINA_LIGHT, STAMINA_TRAIL);
+        y += BAR_HEIGHT + 5;
+        boolean hungry = player.hasEffect(MobEffects.HUNGER);
+        frame(graphics, y, 60, FOOD_HEIGHT, player.getFoodData().getFoodLevel() / 20.0F, 0.0F, hungry ? 0xFF7A7A2E : 0xFFB07832, hungry ? 0xFFA8A850 : 0xFFDEAA5A, 0);
     }
 
     private static void souls(GuiGraphicsExtractor graphics, Font font, LocalPlayer player, PlayerSoul soul) {

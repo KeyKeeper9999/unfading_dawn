@@ -1,4 +1,6 @@
 {
-  "deathScreen.title": "YOU CROAKED",
-  "deathScreen.title.hardcore": "YOU CROAKED"
+  "deathScreen.title": "The light is out",
+  "deathScreen.title.hardcore": "The light is out",
+  "deathScreen.respawn": "Rise at the hearth",
+  "deathScreen.titleScreen": "Leave for the menu"
 }

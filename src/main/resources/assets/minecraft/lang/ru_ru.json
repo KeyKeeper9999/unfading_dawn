@@ -1,4 +1,6 @@
 {
-  "deathScreen.title": "ТЫ ПОМЕР",
-  "deathScreen.title.hardcore": "ТЫ ПОМЕР"
+  "deathScreen.title": "Свет угас",
+  "deathScreen.title.hardcore": "Свет угас",
+  "deathScreen.respawn": "Подняться у очага",
+  "deathScreen.titleScreen": "В главное меню"
 }

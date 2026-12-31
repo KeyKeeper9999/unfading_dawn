@@ -1,0 +1,14 @@
+time 18000
+do tp @p -161 10 -64
+time 18000
+do setblock -163 10 -66 unfading_dawn:hearth[lit=true,site=old_fir]
+do fill -163 10 -66 -157 11 -60 air replace minecraft:barrel
+do summon unfading_dawn:old_lanky -168.5 10 -64.5 {NoAI:1b,Rotation:[-105f,0f]}
+do summon unfading_dawn:wakeful -160.3 10 -69.6 {NoAI:1b,Rotation:[8f,0f]}
+do summon unfading_dawn:wakeful -156.4 10 -60.4 {NoAI:1b,Rotation:[128f,0f]}
+pano_menu -161.00 11.05 -64.00 -170.00 11.05 -65.80
+do tp @p -162.3 10 -61.5 165 5
+look hud
+look pause
+look options
+look death

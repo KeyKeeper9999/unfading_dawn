@@ -6,6 +6,7 @@ export PYTHONPATH=tools
 P="$1"
 [ -n "$P" ] && mkdir -p "$P"
 python3 tools/gen_lang.py
+python3 tools/gen_menu.py
 python3 tools/gen_withered.py ${P:+$P/withered.png}
 python3 tools/gen_knight.py ${P:+$P/knight.png}
 python3 tools/gen_keykeeper.py ${P:+$P/keykeeper.png}

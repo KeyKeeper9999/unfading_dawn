@@ -742,10 +742,10 @@ if __name__ == '__main__':
             json.dump({k: v[index] for k, v in T.items()}, f, ensure_ascii=False, indent=2)
             f.write('\n')
     # The words on the death screen are the game's own text: replace them in both languages.
-    for lang, text in (('ru_ru', 'ТЫ ПОМЕР'), ('en_us', 'YOU CROAKED')):
+    for lang, text, rise, leave in (('ru_ru', 'Свет угас', 'Подняться у очага', 'В главное меню'), ('en_us', 'The light is out', 'Rise at the hearth', 'Leave for the menu')):
         path = f'{A}/minecraft/lang/{lang}.json'
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, 'w', encoding='utf-8') as f:
-            json.dump({'deathScreen.title': text, 'deathScreen.title.hardcore': text}, f, ensure_ascii=False, indent=2)
+            json.dump({'deathScreen.title': text, 'deathScreen.title.hardcore': text, 'deathScreen.respawn': rise, 'deathScreen.titleScreen': leave}, f, ensure_ascii=False, indent=2)
             f.write('\n')
     print(len(T), 'texts')

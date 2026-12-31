@@ -117,9 +117,13 @@ public final class MapSelfTest {
         Screen screen = minecraft.gui.screen();
         switch (stage) {
             case 0 -> {
-                if (screen != null && minecraft.isGameLoadFinished() && minecraft.gui.overlay() == null && waited > 40) {
+                if (screen != null && minecraft.isGameLoadFinished() && minecraft.gui.overlay() == null && waited > (ONLY.equals("pano") ? 120 : 40)) {
                     for (String line : Files.readAllLines(Path.of(VIEWS))) {
                         String[] p = line.trim().split("\\s+");
+                        if (p[0].equals("do") || p[0].equals("look")) {
+                            LIST.add(new View(line.trim(), 0, 0, 0, 0, 0, 0));       // ("do": a command of the game, map/menu.txt lights its hearth so; "look": one of the screens, see stage 31)
+                            continue;
+                        }
                         if (p.length == 2 && p[0].equals("time")) {
                             LIST.add(new View("time", Double.parseDouble(p[1]), 0, 0, 0, 0, 0));
                         } else if (p.length == 5 && p[0].equals("hearth")) {
@@ -132,6 +136,9 @@ public final class MapSelfTest {
                             LIST.add(new View(p[0], Double.parseDouble(p[1]), Double.parseDouble(p[2]), Double.parseDouble(p[3]),
                                     Double.parseDouble(p[4]), Double.parseDouble(p[5]), Double.parseDouble(p[6])));
                         }
+                    }
+                    if (minecraft.options.languageCode.startsWith("ru") || !ONLY.isEmpty()) {
+                        shot(minecraft, "m00_menu");
                     }
                     say("menu reached, " + LIST.size() + " views, opening " + WORLD);
                     minecraft.options.pauseOnLostFocus = false;
@@ -227,7 +234,7 @@ public final class MapSelfTest {
             }
             case 3 -> {
                 // only some places asked for: the others' views, the levers and the lords are passed over, and so is the travelling after
-                while (!ONLY.isEmpty() && next < LIST.size() && !LIST.get(next).name.equals("time")
+                while (!ONLY.isEmpty() && next < LIST.size() && !LIST.get(next).name.equals("time") && !LIST.get(next).name.startsWith("do ") && !LIST.get(next).name.startsWith("look ")
                         && (LIST.get(next).name.equals("gate") || LIST.get(next).name.startsWith("kill ") || !wanted(LIST.get(next).name, next + 1))) {
                     next++;
                 }
@@ -237,6 +244,21 @@ public final class MapSelfTest {
                 }
                 View view = LIST.get(next);
                 MinecraftServer server = minecraft.getSingleplayerServer();
+                if (view.name.startsWith("look ")) {
+                    if (minecraft.gui.hud.isHidden()) {
+                        minecraft.gui.hud.toggle();
+                    }
+                    look(minecraft, view.name.substring(5));
+                    stage = 31;
+                    wait = 45;
+                    return;
+                }
+                if (view.name.startsWith("do ")) {
+                    server.execute(() -> server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), view.name.substring(3)));
+                    next++;
+                    wait = 5;
+                    return;
+                }
                 if (view.name.startsWith("kill ")) {
                     // a lord of the place falls: the seal he kept must lift
                     String type = view.name.substring(5);
@@ -411,6 +433,15 @@ public final class MapSelfTest {
                 stage = 4;
                 wait = view.name.equals("clock_rope") ? 100 : view.name.equals("clock_seat_a") ? 60 : 110;
             }
+            case 31 -> {
+                shot(minecraft, "m" + String.format("%02d", next + 1) + "_screen_" + LIST.get(next).name.substring(5));
+                if (screen != null && !(screen instanceof DeathScreen)) {
+                    minecraft.gui.setScreen(null);
+                }
+                next++;
+                stage = 3;
+                wait = 6;
+            }
             case 4 -> {
                 if (!minecraft.gui.hud.isHidden()) {
                     minecraft.gui.hud.toggle();
@@ -447,10 +478,18 @@ public final class MapSelfTest {
                     }
                     say(LIST.get(next).name + ": " + eyes + " eyes in the rock" + seen);
                 }
+                if (LIST.get(next).name.startsWith("pano_")) {
+                    // the six sides of the menu's background (tools/gen_menu.py makes the textures of them)
+                    java.io.File folder = new java.io.File(minecraft.gameDirectory, LIST.get(next).name);
+                    folder.mkdirs();
+                    minecraft.grabPanoramixScreenshot(folder);
+                    say("panorama " + LIST.get(next).name);
+                    wait = 40;
+                }
                 shot(minecraft, "m" + String.format("%02d", next + 1) + "_" + LIST.get(next).name);
                 next++;
                 stage = 3;
-                wait = 4;
+                wait = Math.max(wait, 4);
             }
             case 5 -> {
                 // from hearth to hearth: a rest in the yard by night, a rest in the gatehouse by evening, and back
@@ -725,6 +764,30 @@ public final class MapSelfTest {
             Object result = state.useWithoutItem(level, player, new BlockHitResult(Vec3.atCenterOf(hearth), Direction.UP, hearth, false));
             say("travel: rested at " + name + " " + hearth.toShortString() + " (" + state.getBlock() + "), seat " + seat.toShortString() + ": " + result);
         });
+    }
+
+    /** The screens that wear the mod's looks (client/Look), put up one after another. */
+    private static void look(Minecraft minecraft, String what) {
+        MinecraftServer server = minecraft.getSingleplayerServer();
+        ServerPlayer player = server.getPlayerList().getPlayers().get(0);
+        switch (what) {
+            case "hud" -> server.execute(() -> {
+                player.setGameMode(GameType.ADVENTURE);
+                player.getFoodData().setFoodLevel(15);
+                player.setHealth(player.getMaxHealth() * 0.7F);
+                player.getInventory().add(new net.minecraft.world.item.ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(Dushi.id("longsword"))));
+            });
+            case "pause" -> minecraft.gui.setScreen(new net.minecraft.client.gui.screens.PauseScreen(true));
+            case "options" -> minecraft.gui.setScreen(new net.minecraft.client.gui.screens.options.OptionsScreen(null, minecraft.options));
+            case "video" -> minecraft.gui.setScreen(new net.minecraft.client.gui.screens.options.SoundOptionsScreen(null, minecraft.options));
+            case "worlds" -> minecraft.gui.setScreen(new net.minecraft.client.gui.screens.worldselection.SelectWorldScreen(minecraft.gui.screen()));
+            case "death" -> server.execute(() -> {
+                player.setGameMode(GameType.ADVENTURE);
+                player.setHealth(0.0F);
+                player.die(player.damageSources().generic());
+            });
+            default -> say("no such screen: " + what + " FAILED");
+        }
     }
 
     private static void shot(Minecraft minecraft, String name) {

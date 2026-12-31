@@ -34,7 +34,7 @@ A new place gets a new file in `docs/places/`.
 
 The owner allowed the cloud containers the NeoForge and Mojang servers (2026-12-30), so a build and both tests run there too, when GitHub gives no machine:
 `apt-get install openjdk-25-jdk-headless`, `./gradlew build --no-daemon`, then the commands of the workflow (`eula.txt` as there; for the client `earlyWindowControl = false`
-in `run/config/fml.toml` and `+extension GLX +render` for xvfb; under two minutes for a few pictures). What is handed over is still checked by the build in GitHub Actions
+in `run/config/fml.toml` and `+extension GLX +render` for xvfb, and `SDL_VIDEO_FORCE_EGL=1` if it says "Couldn't find matching GLX visual"; under two minutes for a few pictures). What is handed over is still checked by the build in GitHub Actions
 (`.github/workflows/build.yml`) on every push to `main`. The repository is public (`KeyKeeper9999/unfading_dawn`), which is what makes the hosted minutes free:
 it must stay public, or go back to a runner of the owner's own. Branches `claude/**` and `sounds**` are built too, each into its own `ci-out-<branch, / as ->` and `ci-shots-<...>`, and cancel only their own runs. A push cancels the run before it, so changes are gathered and pushed together, and nothing is
 pushed while a run is awaited. The workflow publishes its results to the `ci-out` branch:
@@ -248,6 +248,12 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
   the lord for its owner: `RootEntity`, `GearEntity` (the Bolt's wheels and weights), `TendrilEntity` (the Coming's arms), `WallEyeEntity` (the eyes in the rock of its hall).
   A part of a lord that is far from the box it is struck by can be struck where it is: `FaceEntity` (the Coming's disc) hands a blow on to its lord.
   Summoned by hand such a thing strikes nobody and stays to be looked at (the pictures do that).
+- `client/Look` - the mod's looks for the game's own screens, in every world: `MenuScreen` (the main menu: the game's buttons said as lines, before a
+  hearth at night under the old fir of the Black Firwood) and `FallenScreen` (death; the world goes grey by `post_effect/grey.json`) stand in for the game's by
+  `ScreenEvent.Opening`, the pause gets its word, the hearts and the food are hidden for the bars of `SoulsHud` (which end before a lord's bar in the
+  middle). Buttons, fields, sliders, tabs, checkboxes, lists and the hotbar are only pictures under `assets/minecraft/textures/gui`, all by `tools/gen_menu.py`; so are the
+  words, one picture to a language. The six sides of the menu's background are taken by the game: `DUSHI_MAPTEST=map/menu.txt DUSHI_MAPONLY=pano` (the figures round the hearth are
+  summoned there), then `gen_menu.py run/pano_menu/screenshots`. The same run photographs the menu, the pause, the bars and the death.
 - `client/` - models, renderers, `SoulsHud`, `HearthScreen`, `ShopScreen`, the roll key.
 - `tools/` - everything generated is generated from here; run `sh tools/build_assets.sh [preview dir]` from the repo root:
   - `modelkit.py` - entity models described once in Python: texture layout, the mesh part of the Java model class (written
