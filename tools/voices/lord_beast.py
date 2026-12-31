@@ -1,5 +1,6 @@
 """What makes the lords' cries more than a man's. The human voice stays clean on top; under it goes something quiet of his own, louder in the
-second phase; only the gravedigger is a beast through and through. No effect may sound electronic (Key's word): no ringing, no shifted choirs.
+second phase; only the gravedigger is a beast through and through. No effect may sound electronic (Key's word): no ringing, no shifted choirs, and no
+grains of noise laid over the voice: they sound like a radio.
 
 The cries are voiced as voice_lines.py does it: lords.txt, the references refs/<who>.flac (for shouts of the chaplain, chaplain_shout.flac), the direction
 before the text. Learnt: the reference gives the loudness and the height, so a shout needs a reference that shouts but is low (above 330 Hz a man
@@ -54,7 +55,12 @@ def beast_through(y,who):
   sub=low(growl(down(y,-12,False),f*.7,sd,rng,w),900);z=mix((1,growl(drive(y,g),f,d,rng,w)),(s,later(sub,lag) if lag else sub),(b[0],breath(y,rng,b[1],b[2])))
   z=dark*low(z,3200)+(1-dark)*z;z=hall(z,h[0],h[1],h[2],rng);c=fit(high(y,2200),len(z));return unit(z)+.2*unit(c)
 
+def millstone(y,m):       # nobody human left: the throat is a millstone and turns with every word, a second one under it; not a grain of noise
+  rng=np.random.default_rng(9);y=np.pad(y/(abs(y).max()+1e-9),(2400,4800));y=tape(y,.78-.04*m)
+  a=growl(drive(y,1.5+.4*m),27,.4+.08*m,rng,.5);sub=band(growl(down(y,-12,False),17,.85,rng,.6),45,900);under=later(down(y,-5,False),28)
+  z=hall(unit(a)+(.5+.12*m)*unit(sub)+(.36+.1*m)*unit(under),.8,.08,1800,rng);return unit(z)+.12*unit(fit(high(y,2200),len(z)))
 def beast(y,who,m=0):
+  if who=='taskmaster': return millstone(y,m)
   if who=='gravedigger': return beast_through(y,who)          # he alone is a beast through and through
   rng=np.random.default_rng(5);y=np.pad(y/(abs(y).max()+1e-9),(2400,4800))
   if who=='chaplain':          # someone very low repeats after him, under the vault, and grows closer
@@ -70,6 +76,7 @@ def beast(y,who,m=0):
     return hall(unit(y)+(.22+.22*m)*unit(b),1.5,.12+.04*m,1700,rng)
 LOUD=dict(fight=0.,phase=0.,meet=-3.,kill=-3.,death=-11.)      # dB: a dying man does not talk as loud as he shouted
 def level(y,k,who=''):
+  if who=='taskmaster' and k[0]=='d': return level(y,k)*.6      # (he growls even dying: quieter still, or it is not heard as quiet)
   if who=='helmsman' and k[0]=='d': k='fight.0'       # he alone dies shouting
   r=np.sqrt((y[:len(y)//2400*2400].reshape(-1,2400)**2).mean(1));y=y*(.13*10**(LOUD[k.split('.')[0]]/20)/np.sqrt((np.sort(r)[-len(r)//4:]**2).mean()));return np.tanh(y/.95)*.95 if abs(y).max()>.9 else y
 

@@ -43,3 +43,12 @@ fight.3|Full ahead! Why are we stopped? Why are we stopped?!
 phase.0|We're sinking! We're sinking, lads! Ha-ha-ha! Sinking at last!
 kill.0|Glug-glug-glug! Ha-ha-ha!
 death.0|Land! Lads, land!
+@taskmaster
+meet.0|A face! A face! Give me that face!
+fight.0|What a face... Stop! Hold still! You'll spoil it!
+fight.1|Too much! Too much! Cut it all away!
+fight.2|It's like him... Like him! No! Not like him!
+fight.3|No sleeping! Who is asleep? Who?!
+phase.0|I remember! I remember! Hold him! I'll carve it!
+kill.0|Cracked... Cracked again!
+death.0|And mine? What was mine like?

@@ -4139,5 +4139,77 @@
         "attenuation_distance": 40
       }
     ]
+  },
+  "voice.taskmaster.meet.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/taskmaster/meet.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.taskmaster.fight.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/taskmaster/fight.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.taskmaster.fight.1": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/taskmaster/fight.1",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.taskmaster.fight.2": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/taskmaster/fight.2",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.taskmaster.fight.3": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/taskmaster/fight.3",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.taskmaster.phase.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/taskmaster/phase.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.taskmaster.kill.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/taskmaster/kill.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "voice.taskmaster.death.0": {
+    "sounds": [
+      {
+        "name": "unfading_dawn:voice/taskmaster/death.0",
+        "stream": true,
+        "attenuation_distance": 40
+      }
+    ]
   }
 }

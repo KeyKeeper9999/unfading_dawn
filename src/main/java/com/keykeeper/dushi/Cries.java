@@ -18,7 +18,7 @@ import net.minecraft.util.RandomSource;
  * and now and then one over a player he has killed. The lines are in tools/voices/lords.txt. Kept with the lord, not saved.
  */
 public final class Cries {
-    private static final Set<String> WHO = Set.of("gravedigger", "overseer", "chaplain", "elder", "helmsman");
+    private static final Set<String> WHO = Set.of("gravedigger", "overseer", "chaplain", "taskmaster", "elder", "helmsman");
     /** How many lines each has for the fight itself. */
     public static final int FIGHT = 4;
     /** Ticks between two lines of a fight: this, and up to as much again. */

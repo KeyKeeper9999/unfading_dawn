@@ -44,3 +44,12 @@ fight.3|Полный вперёд! Чего стоим? Чего мы стоим
 phase.0|Тонем! Тонем, ребята! Ха-ха-ха! Наконец-то тонем!|deep hoarse male voice, roaring with mad joy, huge laugh
 kill.0|Буль-буль-буль! Ха-ха-ха!|deep hoarse male voice, mocking, laughing
 death.0|Земля! Ребята, земля!|deep hoarse male voice, shouting with sudden joy, voice breaking
+@taskmaster|every blow is work on your face; no laughter
+meet.0|Лицо! Лицо! Дай сюда лицо!|low raspy male growl through clenched teeth, hungry
+fight.0|Какое лицо... Стой! Не шевелись! Испортишь!|low raspy male growl through clenched teeth, hungry, then a sudden roar
+fight.1|Лишнее! Лишнее! Всё лишнее!|low raspy male roar, with every blow
+fight.2|Похоже... Похоже! Нет! Не похоже!|low raspy male growl, hopeful, then a furious roar
+fight.3|Не спать! Кто спит? Кто?!|low raspy male growl, sudden fury
+phase.0|Вспомнил! Вспомнил! Держите его! Вырежу!|low raspy male roar, throat tearing, mad
+kill.0|Треснуло... Опять треснуло!|low raspy male growl, bitter, frustrated
+death.0|А моё? Моё какое было?|quiet, low, hoarse, puzzled, dying

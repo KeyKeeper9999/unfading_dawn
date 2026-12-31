@@ -429,9 +429,9 @@ public final class ClientSelfTest {
         client(() -> say("voices, some seconds later: " + Voices.now()));
         shot("n2_folk_voice");
         // a lord's cry: written over the hotbar while it sounds
-        command(gone, look(0.5, -0.5, 0, 0), summon("gravedigger", 0.5, 5.5, ""));
+        command(gone, look(0.5, -0.5, 0, 0), summon("taskmaster", 0.5, 5.5, ""));
         pause(20);
-        client(() -> say("a lord's cry: " + Voices.cry("gravedigger.phase")));
+        client(() -> say("a lord's cry: " + Voices.cry("taskmaster.fight")));
         pause(50);
         client(() -> say("a lord's cry: " + Voices.now()));
         shot("n2_lord_cry");

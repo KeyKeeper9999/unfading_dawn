@@ -183,13 +183,18 @@ public final class Voices {
 
     /** For the test: the nearest of the lords cries the first line of {@code topic}. */
     static String cry(String topic) {
+        Entity nearest = null;
         for (Entity entity : Minecraft.getInstance().level.entitiesForRendering()) {
-            if (entity instanceof com.keykeeper.dushi.entity.SoulsMob mob && mob.isBoss()) {
-                speak(new Net.Speak(entity.getId(), topic, 0, 1));
-                return topic + " begins";
+            if (entity instanceof com.keykeeper.dushi.entity.SoulsMob mob && mob.isBoss() && mob.isAlive()
+                    && (nearest == null || mob.distanceToSqr(Minecraft.getInstance().player) < nearest.distanceToSqr(Minecraft.getInstance().player))) {
+                nearest = mob;
             }
         }
-        return "nobody to cry it";
+        if (nearest == null) {
+            return "nobody to cry it";
+        }
+        speak(new Net.Speak(nearest.getId(), topic, 0, 1));
+        return topic + " begins";
     }
 
     static String now() {
