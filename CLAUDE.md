@@ -297,6 +297,8 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
 
 - Item icons are 16x16 in the style of the game's own; 32x32 only for the two-handed weapons. Mobs and blocks are models.
 - A weapon's damage, speed and reach are ordinary item attributes; stamina cost, scaling and backstab live in `WeaponItem`.
+- The left mouse button is 1 in this version, not 0 (middle 2, right 3): write `InputConstants.MOUSE_BUTTON_LEFT`, and let a test of a click go through `minecraft.mouseHandler`
+  (`onMove`, `onButton`) - one that called the screen with a button of its own making passed while no click of a player's worked (1.2.0 to 1.4.1).
 - A block state property needs two values at least (the game refuses to register a block otherwise).
 - In this version a loot entry's functions are written under the key `modifier` and a pool's conditions under
   `condition` (see `gen_data.py`); `functions`/`conditions` are silently ignored.
