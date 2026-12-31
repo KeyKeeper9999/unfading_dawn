@@ -168,7 +168,7 @@ moving to a new Minecraft version: names change a lot between versions); `.ci/re
   A line whose text changes needs a new take; `check_assets.py` asks only that every line has some file. Plain living speech, no riddles: the owner judged the old lines dead.
 - `Cries` - what the lords who still have words cry in a fight: when he sees who came, at most four lines far apart, at his second phase, dying, now and then over
   a player he killed; heard by all within 48 blocks, written over the hotbar while it sounds (`client/Voices`). Texts `tools/voices/lords.txt` and `lords_en.txt`, the sound by
-  `tools/voices/lord_beast.py` (its head says what was learnt); a lord is given words by his id in `Cries.WHO`, eight lines and eight files.
+  `tools/voices/lord_beast.py` (its head says what was learnt); a lord is given words by his id in `Cries.WHO`, eight lines and eight files. How loud a voice is lives in its file alone (the game plays nothing above 1): `LORD_DB` in `lord_beast.py`, `FOLK_DB` in `finish.py`; the music is not turned down under a voice (the owner's word).
 - `Shop` - the lists of the keykeeper and five of the folk: a thing, its price, and the lord who has to fall before it is laid out
   (`Ware.after`). `Net.OpenShop` carries whose list it is and what of it is out; `Net.Buy` names the trader's entity and the place in the whole
   list, and the server checks both. Every trader also buys (`Shop.gives`, `Net.Sell`, the second tab of `ShopScreen`). A new material or a thing in neither list needs its price in `Shop.worth`. A new ware is a line there; a new trader also needs a title, `screen.unfading_dawn.shop.<id>`.

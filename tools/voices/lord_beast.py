@@ -14,6 +14,7 @@ import librosa
 import numpy as np
 from scipy.signal import butter,sosfiltfilt
 import pick
+from finish import loud
 SR=48000
 def ff(y,af):
   p=subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',af,'-f','f32le','-'],input=y.astype('<f4').tobytes(),capture_output=True,check=True);return np.frombuffer(p.stdout,'<f4').astype(float)
@@ -75,6 +76,7 @@ def beast(y,who,m=0):
   if who=='helmsman':          # water in the lungs: the low body of the voice chokes and rolls
     y=tape(y,.95-.06*m);b=low(growl(down(y,-12,False)+.6*low(y,500),8.5,.95,rng,.8),900)
     return hall(unit(y)+(.22+.22*m)*unit(b),1.5,.12+.04*m,1700,rng)
+LORD_DB=11                                       # the owner heard nothing of them in a fight: at least twice as loud (10 dB) over iron and music, which stays as it is
 LOUD=dict(fight=0.,phase=0.,meet=-3.,kill=-3.,death=-11.)      # dB: a dying man does not talk as loud as he shouted
 def level(y,k,who=''):
   if who=='taskmaster' and k[0]=='d': return level(y,k)*.6      # (he growls even dying: quieter still, or it is not heard as quiet)
@@ -86,5 +88,5 @@ if __name__=='__main__':
     w,k=os.path.basename(f)[:-4].split('__');y,_=librosa.load(f,sr=SR)
     if (w,k)==('elder','fight.0'): y=ff(y,'atempo=1.55')          # (he took thirteen seconds over it)
     y,_=librosa.effects.trim(pick.clean(y.astype(float)),top_db=42);z=level(beast(y,w,1 if k[0]=='p' or (w,k) in (('overseer','death.0'),('taskmaster','death.0')) else 0),k,w)*1.22;z=np.tanh(z/.95)*.95
-    z,_=librosa.effects.trim(z,top_db=48);z=np.pad(z,(600,2400));os.makedirs(f'{sys.argv[2]}/{w}',exist_ok=True)
+    z,_=librosa.effects.trim(z,top_db=48);z=loud(np.pad(z,(600,2400)),10 if k[0]=='d' and w!='helmsman' else LORD_DB);os.makedirs(f'{sys.argv[2]}/{w}',exist_ok=True)
     subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-ar','32000','-c:a','libvorbis','-q:a','3',f'{sys.argv[2]}/{w}/{k}.ogg'],input=z.astype('<f4').tobytes(),check=True)

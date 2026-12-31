@@ -2504,7 +2504,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/first.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2512,7 +2513,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/first.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2520,7 +2522,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/first.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2528,7 +2531,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/first.3",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2536,7 +2540,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/idle.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2544,7 +2549,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/idle.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2552,7 +2558,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/idle.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2560,7 +2567,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/idle.3",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2568,7 +2576,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/idle.4",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2576,7 +2585,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/idle.5",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2584,7 +2594,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/idle.6",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2592,7 +2603,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/idle.7",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2600,7 +2612,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/idle.8",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2608,7 +2621,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/idle.9",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2616,7 +2630,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/clock.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2624,7 +2639,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/clock.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2632,7 +2648,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/clock.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2640,7 +2657,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/gravedigger.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2648,7 +2666,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/gravedigger.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2656,7 +2675,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/overseer.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2664,7 +2684,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/overseer.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2672,7 +2693,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/chaplain.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2680,7 +2702,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/chaplain.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2688,7 +2711,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/stone_eater.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2696,7 +2720,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/stone_eater.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2704,7 +2729,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/mother.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2712,7 +2738,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/mother.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2720,7 +2747,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/mother.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2728,7 +2756,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/elder.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2736,7 +2765,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/elder.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2744,7 +2774,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/capsized.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2752,7 +2783,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/capsized.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2760,7 +2792,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/miller.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2768,7 +2801,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/miller.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2776,7 +2810,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/started.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2784,7 +2819,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/started.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2792,7 +2828,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/raised.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2800,7 +2837,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/raised.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2808,7 +2846,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/seat.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2816,7 +2855,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/keykeeper/seat.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2824,7 +2864,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/first.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2832,7 +2873,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/first.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2840,7 +2882,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/first.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2848,7 +2891,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/gravedigger.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2856,7 +2900,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/gravedigger.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2864,7 +2909,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/chaplain.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2872,7 +2918,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/chaplain.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2880,7 +2927,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/mother.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2888,7 +2936,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/mother.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2896,7 +2945,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/elder.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2904,7 +2954,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/elder.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2912,7 +2963,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/coming.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2920,7 +2972,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/coming.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2928,7 +2981,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/started.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2936,7 +2990,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/raised.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2944,7 +2999,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/raised.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2952,7 +3008,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/seat.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2960,7 +3017,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/seat.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2968,7 +3026,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/idle.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2976,7 +3035,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/idle.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2984,7 +3044,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/idle.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -2992,7 +3053,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/idle.3",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3000,7 +3062,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/candlewife/idle.4",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3008,7 +3071,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/first.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3016,7 +3080,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/first.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3024,7 +3089,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/first.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3032,7 +3098,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/overseer.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3040,7 +3107,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/overseer.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3048,7 +3116,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/chaplain.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3056,7 +3125,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/chaplain.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3064,7 +3134,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/mother.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3072,7 +3143,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/mother.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3080,7 +3152,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/wharf.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3088,7 +3161,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/coming.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3096,7 +3170,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/coming.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3104,7 +3179,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/started.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3112,7 +3188,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/started.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3120,7 +3197,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/seat.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3128,7 +3206,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/seat.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3136,7 +3215,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/idle.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3144,7 +3224,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/idle.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3152,7 +3233,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/idle.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3160,7 +3242,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/idle.3",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3168,7 +3251,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/debtor/idle.4",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3176,7 +3260,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/carver/first.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3184,7 +3269,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/carver/first.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3192,7 +3278,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/carver/first.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3200,7 +3287,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/carver/taskmaster.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3208,7 +3296,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/carver/taskmaster.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3216,7 +3305,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/carver/stone_eater.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3224,7 +3314,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/carver/stone_eater.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3232,7 +3323,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/carver/coming.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3240,7 +3332,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/carver/coming.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3248,7 +3341,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/carver/coming.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3256,7 +3350,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/carver/started.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3264,7 +3359,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/carver/raised.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3272,7 +3368,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/carver/raised.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3280,7 +3377,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/carver/seat.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3288,7 +3386,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/carver/idle.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3296,7 +3395,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/carver/idle.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3304,7 +3404,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/carver/idle.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3312,7 +3413,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/carver/idle.3",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3320,7 +3422,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/carver/idle.4",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3328,7 +3431,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/ferryman/first.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3336,7 +3440,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/ferryman/first.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3344,7 +3449,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/ferryman/first.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3352,7 +3458,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/ferryman/wallower.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3360,7 +3467,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/ferryman/wallower.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3368,7 +3476,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/ferryman/mother.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3376,7 +3485,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/ferryman/mother.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3384,7 +3494,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/ferryman/mother.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3392,7 +3503,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/ferryman/elder.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3400,7 +3512,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/ferryman/elder.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3408,7 +3521,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/ferryman/helmsman.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3416,7 +3530,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/ferryman/helmsman.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3424,7 +3539,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/ferryman/coming.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3432,7 +3548,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/ferryman/started.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3440,7 +3557,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/ferryman/seat.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3448,7 +3566,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/ferryman/idle.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3456,7 +3575,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/ferryman/idle.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3464,7 +3584,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/ferryman/idle.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3472,7 +3593,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/ferryman/idle.3",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3480,7 +3602,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/ferryman/idle.4",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3488,7 +3611,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/hangman/first.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3496,7 +3620,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/hangman/first.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3504,7 +3629,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/hangman/first.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3512,7 +3638,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/hangman/mother.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3520,7 +3647,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/hangman/mother.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3528,7 +3656,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/hangman/mother.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3536,7 +3665,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/hangman/idle.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3544,7 +3674,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/hangman/idle.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3552,7 +3683,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/hangman/idle.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3560,7 +3692,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/hangman/idle.3",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3568,7 +3701,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/cellarer/first.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3576,7 +3710,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/cellarer/first.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3584,7 +3719,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/cellarer/first.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3592,7 +3728,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/cellarer/shatun.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3600,7 +3737,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/cellarer/mother.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3608,7 +3746,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/cellarer/mother.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3616,7 +3755,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/cellarer/elder.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3624,7 +3764,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/cellarer/elder.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3632,7 +3773,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/cellarer/wharf.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3640,7 +3782,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/cellarer/wharf.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3648,7 +3791,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/cellarer/coming.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3656,7 +3800,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/cellarer/started.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3664,7 +3809,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/cellarer/seat.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3672,7 +3818,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/cellarer/idle.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3680,7 +3827,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/cellarer/idle.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3688,7 +3836,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/cellarer/idle.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3696,7 +3845,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/cellarer/idle.3",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3704,7 +3854,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/bellman/first.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3712,7 +3863,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/bellman/first.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3720,7 +3872,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/bellman/first.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3728,7 +3881,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/bellman/seat.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3736,7 +3890,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/bellman/seat.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3744,7 +3899,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/bellman/idle.0",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3752,7 +3908,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/bellman/idle.1",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3760,7 +3917,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/bellman/idle.2",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3768,7 +3926,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/bellman/idle.3",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3776,7 +3935,8 @@
     "sounds": [
       {
         "name": "unfading_dawn:voice/bellman/idle.4",
-        "stream": true
+        "stream": true,
+        "attenuation_distance": 32
       }
     ]
   },
@@ -3785,7 +3945,7 @@
       {
         "name": "unfading_dawn:voice/gravedigger/meet.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3794,7 +3954,7 @@
       {
         "name": "unfading_dawn:voice/gravedigger/fight.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3803,7 +3963,7 @@
       {
         "name": "unfading_dawn:voice/gravedigger/fight.1",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3812,7 +3972,7 @@
       {
         "name": "unfading_dawn:voice/gravedigger/fight.2",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3821,7 +3981,7 @@
       {
         "name": "unfading_dawn:voice/gravedigger/fight.3",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3830,7 +3990,7 @@
       {
         "name": "unfading_dawn:voice/gravedigger/phase.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3839,7 +3999,7 @@
       {
         "name": "unfading_dawn:voice/gravedigger/kill.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3848,7 +4008,7 @@
       {
         "name": "unfading_dawn:voice/gravedigger/death.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3857,7 +4017,7 @@
       {
         "name": "unfading_dawn:voice/overseer/meet.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3866,7 +4026,7 @@
       {
         "name": "unfading_dawn:voice/overseer/fight.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3875,7 +4035,7 @@
       {
         "name": "unfading_dawn:voice/overseer/fight.1",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3884,7 +4044,7 @@
       {
         "name": "unfading_dawn:voice/overseer/fight.2",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3893,7 +4053,7 @@
       {
         "name": "unfading_dawn:voice/overseer/fight.3",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3902,7 +4062,7 @@
       {
         "name": "unfading_dawn:voice/overseer/phase.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3911,7 +4071,7 @@
       {
         "name": "unfading_dawn:voice/overseer/kill.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3920,7 +4080,7 @@
       {
         "name": "unfading_dawn:voice/overseer/death.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3929,7 +4089,7 @@
       {
         "name": "unfading_dawn:voice/chaplain/meet.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3938,7 +4098,7 @@
       {
         "name": "unfading_dawn:voice/chaplain/fight.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3947,7 +4107,7 @@
       {
         "name": "unfading_dawn:voice/chaplain/fight.1",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3956,7 +4116,7 @@
       {
         "name": "unfading_dawn:voice/chaplain/fight.2",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3965,7 +4125,7 @@
       {
         "name": "unfading_dawn:voice/chaplain/fight.3",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3974,7 +4134,7 @@
       {
         "name": "unfading_dawn:voice/chaplain/phase.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3983,7 +4143,7 @@
       {
         "name": "unfading_dawn:voice/chaplain/kill.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -3992,7 +4152,7 @@
       {
         "name": "unfading_dawn:voice/chaplain/death.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4001,7 +4161,7 @@
       {
         "name": "unfading_dawn:voice/elder/meet.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4010,7 +4170,7 @@
       {
         "name": "unfading_dawn:voice/elder/fight.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4019,7 +4179,7 @@
       {
         "name": "unfading_dawn:voice/elder/fight.1",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4028,7 +4188,7 @@
       {
         "name": "unfading_dawn:voice/elder/fight.2",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4037,7 +4197,7 @@
       {
         "name": "unfading_dawn:voice/elder/fight.3",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4046,7 +4206,7 @@
       {
         "name": "unfading_dawn:voice/elder/phase.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4055,7 +4215,7 @@
       {
         "name": "unfading_dawn:voice/elder/kill.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4064,7 +4224,7 @@
       {
         "name": "unfading_dawn:voice/elder/death.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4073,7 +4233,7 @@
       {
         "name": "unfading_dawn:voice/helmsman/meet.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4082,7 +4242,7 @@
       {
         "name": "unfading_dawn:voice/helmsman/fight.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4091,7 +4251,7 @@
       {
         "name": "unfading_dawn:voice/helmsman/fight.1",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4100,7 +4260,7 @@
       {
         "name": "unfading_dawn:voice/helmsman/fight.2",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4109,7 +4269,7 @@
       {
         "name": "unfading_dawn:voice/helmsman/fight.3",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4118,7 +4278,7 @@
       {
         "name": "unfading_dawn:voice/helmsman/phase.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4127,7 +4287,7 @@
       {
         "name": "unfading_dawn:voice/helmsman/kill.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4136,7 +4296,7 @@
       {
         "name": "unfading_dawn:voice/helmsman/death.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4145,7 +4305,7 @@
       {
         "name": "unfading_dawn:voice/taskmaster/meet.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4154,7 +4314,7 @@
       {
         "name": "unfading_dawn:voice/taskmaster/fight.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4163,7 +4323,7 @@
       {
         "name": "unfading_dawn:voice/taskmaster/fight.1",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4172,7 +4332,7 @@
       {
         "name": "unfading_dawn:voice/taskmaster/fight.2",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4181,7 +4341,7 @@
       {
         "name": "unfading_dawn:voice/taskmaster/fight.3",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4190,7 +4350,7 @@
       {
         "name": "unfading_dawn:voice/taskmaster/phase.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4199,7 +4359,7 @@
       {
         "name": "unfading_dawn:voice/taskmaster/kill.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   },
@@ -4208,7 +4368,7 @@
       {
         "name": "unfading_dawn:voice/taskmaster/death.0",
         "stream": true,
-        "attenuation_distance": 40
+        "attenuation_distance": 100
       }
     ]
   }
