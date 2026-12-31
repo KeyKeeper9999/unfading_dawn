@@ -636,14 +636,21 @@ public final class MapSelfTest {
                 wait = 8;
             }
             case 54 -> {
-                // the way itself: the button of the mouse goes down and up on the light of the yard
+                // the way itself, by the road a real mouse takes: the game's own handler is told that the cursor moved and the button went down and up
                 boolean clicked = false;
                 if (minecraft.gui.screen() instanceof TravelMapScreen map) {
                     map.turnTo(com.keykeeper.dushi.TravelMap.GROUND);
                     double[] at = map.lightOf("yard");
                     if (at != null) {
-                        var press = new net.minecraft.client.input.MouseButtonEvent(at[0] + 1.0, at[1] - 1.0, new net.minecraft.client.input.MouseButtonInfo(0, 0));
-                        clicked = map.mouseClicked(press, false) && map.mouseReleased(press);
+                        var window = minecraft.getWindow();
+                        double x = (at[0] + 1.0) * window.getScreenWidth() / window.getGuiScaledWidth();
+                        double y = (at[1] - 1.0) * window.getScreenHeight() / window.getGuiScaledHeight();
+                        var left = new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0);
+                        minecraft.mouseHandler.onMove(window.handle(), x - 1.0, y, 0.0, 0.0);
+                        minecraft.mouseHandler.onMove(window.handle(), x, y, 0.0, 0.0);
+                        minecraft.mouseHandler.onButton(window.handle(), left, 1);
+                        minecraft.mouseHandler.onButton(window.handle(), left, 0);
+                        clicked = minecraft.gui.screen() == null;   // (the map closes behind whoever sets out)
                     }
                 }
                 say("travel: the light of the yard clicked: " + clicked + (clicked ? "" : " FAILED"));

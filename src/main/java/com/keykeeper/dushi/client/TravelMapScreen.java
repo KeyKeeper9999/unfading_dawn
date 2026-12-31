@@ -7,6 +7,7 @@ import java.util.Set;
 import com.keykeeper.dushi.Dushi;
 import com.keykeeper.dushi.Net;
 import com.keykeeper.dushi.TravelMap;
+import com.mojang.blaze3d.platform.InputConstants;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -195,7 +196,7 @@ public class TravelMapScreen extends Screen {
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (event.button() == 0 && this.inView(event.x(), event.y())) {
+        if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && this.inView(event.x(), event.y())) {
             this.pressed = this.stopAt(event.x(), event.y());
             this.holding = true;
             this.dragged = 0.0;
@@ -221,7 +222,7 @@ public class TravelMapScreen extends Screen {
 
     @Override
     public boolean mouseReleased(MouseButtonEvent event) {
-        if (this.holding && event.button() == 0) {
+        if (this.holding && event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
             this.holding = false;
             int stop = this.pressed;
             this.pressed = -1;
