@@ -1,0 +1,4 @@
+map_borough_01.jpg: m00_first_sight m00_menu
+map_screens_01.jpg: m98_after_travel m99_forge_screen m970_travel_screen_begun m971_travel_screen_list m972_travel_screen_under m973_travel_screen_quarry m974_travel_screen_under_all m975_travel_screen_all m976_travel_screen_near
+map_screens_02.jpg: m9731_travel_screen_grove m9732_travel_screen_mill
+mobs_folk_01.jpg: n1_folk n2_folk_side n2_folk_voice n2_lord_cry
